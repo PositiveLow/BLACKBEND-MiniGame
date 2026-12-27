@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blackbend: the city between two walls</title>
+<style>
+:root{--bg:#1b1d27;--deep:#12141b;--panel:#262936;--line:#3f4457;--ink:#ebe6db;--dim:#b3b0a6;--lamp:#f0c987}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Bahnschrift,system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{max-width:1240px;margin:0 auto;padding:22px 20px 50px}
+h1{font-size:30px;font-weight:600;margin:0 0 6px;line-height:1.15}h2{font-size:21px;font-weight:600;margin:20px 0 6px}p{margin:0 0 10px;max-width:75ch}
+.dim,figcaption{color:var(--dim)}
+button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:3px;padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--lamp)}button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+button[aria-pressed=true]{background:var(--lamp);color:#1b1d27;border-color:var(--lamp)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+svg{display:block;width:100%;height:auto;background:var(--deep)}svg text{font-family:Bahnschrift,system-ui,-apple-system,Roboto,"Segoe UI",sans-serif}
+figure{margin:0 0 16px}figcaption{padding:8px 0}
+.now{border-left:5px solid #5f93b8;background:var(--deep);padding:12px 16px;margin-bottom:16px;min-height:88px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 28px;margin:0}dt{font-weight:600}dd{margin:0;color:var(--dim)}
+/* phone layout */
+main{max-width:760px;padding:calc(14px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+h1{font-size:25px}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#wea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}#wea button{min-height:48px;padding:4px;font-size:15px;line-height:1.2;text-align:center}
+.frame{position:relative;overflow:hidden;background:var(--deep);touch-action:pan-y;user-select:none;-webkit-user-select:none}.frame.in{touch-action:none;cursor:grab}
+.tools{display:flex;gap:8px;margin:8px 0 12px}.tools button{min-height:46px;min-width:56px;text-align:center}.tools button:disabled{opacity:.45}.tools [data-zoom="0"]{flex:1}
+.now{min-height:0;padding:10px 14px}.wide{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.wide svg{width:auto;height:250px;aspect-ratio:420/120;max-width:none}
+dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+@media(hover:none){button:hover{border-color:var(--line)}button[aria-pressed=true]:hover{border-color:var(--lamp)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Blackbend, the city between two walls</h1>
+<p class="dim">Pick what's happening, and see what goes underwater. Only the Stacks ever flood badly.</p>
+<div class="row" id="wea"></div>
+<figure id="map"><div class="frame" id="frame"></div><div class="tools"><button data-zoom="-1" aria-label="Zoom out">&minus;</button><button data-zoom="0">Whole city</button><button data-zoom="1" aria-label="Zoom in">+</button></div></figure>
+<div class="now" id="now" aria-live="polite"></div>
+<p class="dim" id="key"></p>
+<figure id="side"></figure>
+<h2>The parts of the city</h2>
+<dl>
+<div><dt>The Crescent (corporate center)</dt><dd>The highest ground, in the middle, with the river on three sides. Everything else is built around it.</dd></div>
+<div><dt>The Blocks (residential)</dt><dd>Apartment blocks across the river from the towers.</dd></div>
+<div><dt>The Foundry (manufacturing)</dt><dd>Factories on a ship canal, close to the harbor. It makes the city's power.</dd></div>
+<div><dt>The Stacks (poor section)</dt><dd>The lowest ground, trapped between the Old Wall and the New Wall.</dd></div>
+<div><dt>The Harbor and shipyard</dt><dd>Outside both walls, because ships need the sea.</dd></div>
+<div><dt>The farmland</dt><dd>Upriver, where the water is cleaner.</dd></div>
+<div><dt>The Bare Miles (the divide)</dt><dd>Miles of flattened, empty ground around the land side of the city. One guarded road crosses it on each side.</dd></div>
+<div><dt>The Spill (outskirts)</dt><dd>Far out, where the waste pipes end and the armies camp.</dd></div>
+</dl>
+</main>
+<script>
+(() => {
+// sea, wet = the Stacks, back = streets by the river behind the New Wall. All are heights in the side view; smaller is higher.
+const S = [
+ { n: "Normal day", sea: 84, d: "dry", roofs: 1, t: "Dry, but only because the pumps never stop. The streets in the Stacks are lower than the sea. The river gate is open, and the river runs out to sea between its banks." },
+ { n: "Very high tide", sea: 79, wet: 90, d: "ankle deep", roofs: 1, t: "Waves slop over the Old Wall. The Stacks are ankle deep for a few hours, then the pumps clear it." },
+ { n: "Big storm", sea: 69, wet: 79, d: "bottom floors underwater", roofs: .6, shut: 1, t: "The City shuts the river gate to keep the sea out. The sea still comes over the Old Wall, and the New Wall traps it in the Stacks. Everyone else is dry." },
+ { n: "Gate stays shut", sea: 69, wet: 79, d: "bottom floors underwater", roofs: .6, back: 73, shut: 1, t: "Hours later, the river has nowhere to go. It piles up behind the shut gate and floods the streets beside it, in the Blocks and the Foundry. The companies start losing money." },
+ { n: "Gate opens", sea: 69, wet: 69, d: "only roofs left", roofs: .16, open: 1, t: "Someone opens the gate. All that river water rushes out into the Stacks. The Blocks and the Foundry dry out, and the Stacks go under." },
+ { n: "Pumps stop", sea: 84, wet: 85, d: "waist deep", roofs: .9, off: 1, t: "No storm needed. Water comes up through the drains in the Stacks, waist deep and rising, until someone starts the pumps again." }
+];
+let w = 0;
+const R = (x, y, a, b, c, o) => `<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${c}"${o ? ` opacity="${o}"` : ""}/>`;
+const rnd = s => () => (s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff) / 0x7fffffff;
+const T = (x, y, s, z, a, c) => `<text x="${x}" y="${y}" text-anchor="${a || "middle"}" font-size="${z}" fill="${c || "#fff"}" font-weight="600" stroke="#12141b" stroke-width="${z / 4}" paint-order="stroke">${s}</text>`;
+function map() {
+  const s = S[w], P = (p, c, o) => `<polygon points="${p}" fill="${c}" fill-opacity="${o || .5}" stroke="${c}" stroke-width="3"/>`, r = rnd(11), river = "M790 0 C795 95 790 175 690 195 S 500 235 492 370 S 560 548 650 556 S 700 575 700 610 L700 780";
+  let o = R(0, 0, 1400, 860, "#22232a");
+  // the Bare Miles: old street lines and nothing on them
+  for (let i = 0; i < 26; i++) { const l = r() < .5, x = l ? 165 + r() * 190 : 1030 + r() * 190, y = 60 + r() * 620; o += R(Math.round(x), Math.round(y), r() < .5 ? 34 : 2, 2, "#3d3e47"); }
+  // the Spill, far out, with army camps
+  const L = "0,0 135,0 110,120 140,260 105,400 135,560 100,700 0,745", Q = "1400,0 1265,0 1292,130 1258,270 1298,420 1262,570 1300,705 1400,745"; o += P(L, "#a39a4e") + P(Q, "#a39a4e");
+  [[45, 120], [75, 330], [40, 560], [1345, 110], [1320, 350], [1355, 590]].forEach(([x, y]) => o += `<path d="M${x - 12} ${y + 9} L${x} ${y - 9} L${x + 12} ${y + 9} Z" fill="#6f7f5c" stroke="#12141b" stroke-width="2"/>`);
+  // roads, guard posts, and the waste pipe
+  o += `<path d="M120 330 L400 330 M1000 330 L1275 330" stroke="#777a86" stroke-width="7"/><path d="M985 470 L1280 500" stroke="#b7c24a" stroke-width="4" stroke-dasharray="10 8"/>`; [180, 290, 385, 1012, 1110, 1220].forEach(x => o += R(x - 6, 320, 12, 20, "#c9594b"));
+  // sea and farmland
+  o += R(0, 775, 1400, 85, "#2c5a7a") + P("520,12 758,12 760,96 526,104", "#8a8a4a") + P("825,12 985,12 980,110 824,98", "#8a8a4a");
+  // the city: homes to the west and north, factories to the east, the center in the middle
+  o += P("400,190 510,165 748,158 700,172 560,200 480,245 460,370 500,500 590,570 400,580", "#8a93a0") + P("905,215 990,235 1000,590 730,585 742,565 830,545 905,470", "#b3683f");
+  o += P("570,235 700,222 800,190 885,205 890,455 815,530 700,540 590,500 527,420 527,320", "#5f7fd6", .62);
+  for (let i = 0; i < 90; i++) { const x = 560 + r() * 310, y = 235 + r() * 275, d = Math.hypot((x - 715) / 165, (y - 372) / 145); if (d < .98) { const z = Math.round(9 + (1 - d) * 17); o += R(Math.round(x - z / 2), Math.round(y - z / 2), z, z, d < .45 ? "#a9c0ff" : "#7f98dc", .55); } }
+  o += P("405,612 672,612 672,690 440,690", "#b06a90") + P("728,612 995,612 962,690 728,690", "#b06a90") + P("500,712 672,712 672,772 500,772", "#3f8f8c") + P("728,712 900,712 900,772 728,772", "#3f8f8c");
+  // water
+  const blue = "#3f9bd0", L1 = "405,612 672,612 672,690 440,690", L2 = "728,612 995,612 962,690 728,690";
+  if (s.wet) { const f = s.wet < 72 ? "#0f4f86" : blue, a = s.wet > 88 ? .3 : s.wet > 82 ? .5 : s.wet > 72 ? .75 : .95; o += `<polygon points="${L1}" fill="${f}" opacity="${a}"/><polygon points="${L2}" fill="${f}" opacity="${a}"/>`; }
+  // rooftops: the deeper the water, the fewer are left
+  const h = rnd(17); for (let i = 0; i < 84; i++) { const left = i % 2, x = left ? 446 + h() * 212 : 736 + h() * 212, y = 618 + h() * 56, z = 6 + Math.round(h() * 4), show = h() < s.roofs; if (show) o += `<rect x="${Math.round(x)}" y="${Math.round(y)}" width="${z}" height="${z}" fill="${["#8b6a55", "#7b7f8c", "#93764f"][i % 3]}" stroke="#12141b" stroke-width="1.5"/>`; }
+  if (s.sea < 81) o += R(490, 708, 420, 72, blue, s.sea < 75 ? .75 : .4);
+  o += `<path d="${river}" stroke="#2c5a7a" stroke-width="44" fill="none"/><path d="M700 578 L985 575" stroke="#2c5a7a" stroke-width="14" fill="none"/>`;
+  if (s.back) o += `<path d="M385 330 L385 370 Q425 535 560 562 T700 572 L975 572" stroke="${blue}" stroke-width="58" opacity=".85" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${river}" stroke="${blue}" stroke-width="58" opacity=".55" fill="none"/>`.replace("M385 330 L385 370 Q425 535 560 562 T700 572 L975 572", "M486 300 Q474 470 570 540 T700 572 L975 572");
+  [["M760 160 L826 166"], ["M610 180 L625 235"], ["M462 330 L526 330"], ["M478 440 L545 420"], ["M590 575 L615 520"]].forEach(([d]) => o += `<path d="${d}" stroke="#a9adb5" stroke-width="11"/>`);
+  // walls, gate, pumps
+  o += `<path d="M385 600 L1015 600" stroke="#d3d6dd" stroke-width="15"/><path d="M398 600 L436 700 L966 700 L1002 600" stroke="#8d857d" stroke-width="8" fill="none"/>`;
+  o += `<path d="M700 690 L700 712" stroke="#2c5a7a" stroke-width="44"/>` + R(676, 586, 48, 28, s.open ? "#74b566" : s.shut ? "#c9594b" : "#f0c987") + `<rect x="676" y="586" width="48" height="28" fill="none" stroke="#12141b" stroke-width="3"/>`;
+  if (s.open) { o += `<polygon points="700,600 660,700 740,700" fill="#bfe3f5" opacity=".9"/><path d="M690 620 Q668 636 646 638 M710 620 Q732 636 754 638" stroke="#bfe3f5" stroke-width="12" fill="none"/><path d="M648 622 L620 639 L648 656 Z M752 622 L780 639 L752 656 Z" fill="#bfe3f5"/>`; }
+  [470, 600, 800, 930].forEach(x => o += `<rect x="${x - 9}" y="668" width="18" height="18" fill="${s.off ? "#c9594b" : "#74b566"}" stroke="#12141b" stroke-width="3"/>`);
+  return `<svg viewBox="0 0 1400 860" role="img" aria-label="Map of the city: ${s.n}">${o}<g id="names"></g></svg>`; }
+const KEY = `Pinch the map or press + to zoom in and see more names. Drag it to move around.<br><br>From above. The square on the New Wall is the river gate: yellow is a normal day, red is shut, green is opened in a flood. The small boxes in the Stacks are rooftops still above water. The green squares are pumps, red when they stop. Triangles are army camps, and the red marks on the roads are guard posts.`;
+// ---------- phone: names that stay readable, and zooming ----------
+// x, y, lines, size on screen, shown from this zoom, color, side
+const NAMES = s => [[712, 372, "The Crescent", 14, 1], [440, 402, "The|Blocks", 12, 1], [950, 400, "The|Foundry", 12, 1], [264, 232, "The Bare|Miles", 12, 1], [1140, 232, "The Bare|Miles", 12, 1], [64, 232, "The|Spill", 12, 1], [1334, 232, "The|Spill", 12, 1], [536, 650, "The Stacks", 12, 1], [864, 650, "The Stacks", 12, 1], [586, 744, "Harbor", 12, 1], [814, 744, "Shipyard", 12, 1], [700, 822, "The sea", 12, 1], [640, 58, "Farmland", 12, 1], [904, 58, "Farmland", 12, 1],
+  [712, 412, "corporate center", 11, 1.9], [536, 678, s.d, 11, 1.9, "#d5edf8"], [864, 678, s.d, 11, 1.9, "#d5edf8"], [264, 300, "nothing, on purpose", 11, 1.9, "#b3b0a6"], [1140, 300, "nothing, on purpose", 11, 1.9, "#b3b0a6"], [395, 610, "New Wall", 12, 1.9, "", "end"], [428, 705, "Old Wall", 12, 1.9, "", "end"], [1130, 462, "waste pipe", 11, 1.9, "#d9e06f"], [1010, 572, "ship canal", 11, 1.9, "", "start"], [786, 60, "river", 11, 1.9]]
+  .concat(s.back ? [[432, 530, "streets flooded", 11, 1.9, "#d5edf8"], [900, 540, "streets flooded", 11, 1.9, "#d5edf8"]] : s.open ? [[432, 530, "dry again", 11, 1.9, "#d5edf8"], [925, 520, "dry again", 11, 1.9, "#d5edf8"]] : [], s.shut || s.open ? [[700, 645, s.shut ? "shut" : "open", 11, 2.6]] : []);
+const W = 1400, H = 860, MOST = 5, frame = document.getElementById("frame"), V = { z: 1, x: 0, y: 0 }; // x, y: the top left corner of what you see
+function view() {
+  V.z = Math.min(MOST, Math.max(1, V.z)); V.x = Math.min(W - W / V.z, Math.max(0, V.x)); V.y = Math.min(H - H / V.z, Math.max(0, V.y));
+  const svg = frame.firstElementChild, px = W / V.z / (frame.clientWidth || 360); svg.setAttribute("viewBox", [V.x, V.y, W / V.z, H / V.z].map(n => n.toFixed(2)).join(" "));
+  svg.querySelector("#names").innerHTML = NAMES(S[w]).filter(n => V.z >= n[4]).map(([x, y, t, z, , c, a]) => { const q = t.split("|"), f = z * px; return q.map((l, i) => T(x, (y + f * .35 + (i - (q.length - 1) / 2) * f * 1.08).toFixed(1), l, +f.toFixed(2), a, c)).join(""); }).join("");
+  frame.classList.toggle("in", V.z > 1.01); document.querySelectorAll("[data-zoom]").forEach(b => b.disabled = b.dataset.zoom === "1" ? V.z >= MOST - .01 : V.z <= 1.01);
+}
+const at = (cx, cy) => { const r = frame.getBoundingClientRect(); return [(cx - r.left) / r.width, (cy - r.top) / r.height]; };
+// zoom to z while the spot (u, v) of the frame stays where it is
+function zoom(z, u, v) { z = Math.min(MOST, Math.max(1, z)); V.x += u * W * (1 / V.z - 1 / z); V.y += v * H * (1 / V.z - 1 / z); V.z = z; view(); }
+const P = new Map();
+frame.addEventListener("pointerdown", e => { P.set(e.pointerId, [e.clientX, e.clientY]); if (V.z > 1.01) try { frame.setPointerCapture(e.pointerId); } catch (x) {} });
+frame.addEventListener("pointermove", e => {
+  const o = P.get(e.pointerId); if (!o) return; const n = [e.clientX, e.clientY], r = frame.getBoundingClientRect();
+  if (P.size === 1) { if (V.z > 1.01) { V.x -= (n[0] - o[0]) / r.width * W / V.z; V.y -= (n[1] - o[1]) / r.height * H / V.z; view(); } }
+  else { const q = [...P].find(([i]) => i !== e.pointerId)[1], d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m0 = at((o[0] + q[0]) / 2, (o[1] + q[1]) / 2), m1 = at((n[0] + q[0]) / 2, (n[1] + q[1]) / 2); V.x -= (m1[0] - m0[0]) * W / V.z; V.y -= (m1[1] - m0[1]) * H / V.z; zoom(V.z * d(n, q) / d(o, q), m1[0], m1[1]); }
+  P.set(e.pointerId, n);
+});
+["pointerup", "pointercancel"].forEach(t => window.addEventListener(t, e => P.delete(e.pointerId)));
+// two fingers zoom the map, not the whole page
+frame.addEventListener("touchmove", e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false }); frame.addEventListener("gesturestart", e => e.preventDefault());
+document.addEventListener("click", e => { const b = e.target.closest("[data-zoom]"); if (!b) return; const k = +b.dataset.zoom; if (!k) { V.z = 1; view(); } else zoom(V.z * (k > 0 ? 1.6 : 1 / 1.6), .5, V.z < 1.01 ? .62 : .5); });
+window.addEventListener("resize", () => view());
+function side() {
+  const s = S[w], r = rnd(7), dirt = "#2f2b2c", lit = "#f0c987", storm = s.sea < 75, blue = "#3f7ea6"; let o = R(0, 0, 420, 120, storm ? "#23272f" : "#171a24");
+  const rain = rnd(23); if (storm) for (let i = 0; i < 130; i++) o += R(Math.floor(rain() * 418), Math.floor(rain() * 78), 1, 3, "#6f8299", .5);
+  // ground: harbor, Stacks, city, center, city, Bare Miles, Spill
+  o += R(0, 104, 420, 16, dirt) + R(28, 81, 35, 39, dirt) + R(62, 92, 59, 28, dirt) + R(127, 80, 293, 40, dirt); [[160, 76, 128], [170, 71, 108], [178, 66, 92]].forEach(([x, y, a]) => o += R(x, y, a, 120 - y, dirt));
+  o += R(6, s.sea - 6, 20, 5, "#54393a") + R(9, s.sea - 10, 6, 4, "#8a8579") + R(38, 58, 2, 23, "#59606f") + R(30, 58, 20, 2, "#59606f") + R(31, 60, 1, 8, "#59606f"); [[44, 77, "#7a463a"], [50, 77, "#3e6270"], [47, 73, "#75683d"]].forEach(([x, y, c]) => o += R(x, y, 6, 4, c));
+  for (let x = 66; x < 114; x += 7) { let y = 92; const n = 5 + Math.floor(r() * 2); for (let i = 0; i < n; i++) { y -= 5; o += R(x + Math.floor(r() * 2), y, 6, 5, ["#5b4a42", "#4a4d57", "#604f3a", "#51434d"][Math.floor(r() * 4)]); const on = r() > .45; if (on && !s.off) o += R(x + 2, y + 1, 1, 2, lit); } }
+  const block = (x, g) => { const h = 10 + Math.floor(r() * 9); o += R(x, g - h, 7, h, "#3a3f4e"); for (let y = g - h + 2; y < g - 2; y += 4) if (r() > .5) o += R(x + 2, y, 1, 2, lit); };
+  for (let x = 131; x < 158; x += 9) block(x, 80); for (let x = 291; x < 312; x += 9) block(x, 80);
+  for (let i = 0; i < 11; i++) { const x = 163 + i * 11, d = Math.abs(i - 5), g = i < 1 || i > 9 ? 76 : i < 2 || i > 8 ? 71 : 66, h = Math.round(56 - d * 6 + r() * 5), top = Math.max(3, g - h); o += R(x, top, 9, g - top, d < 2 ? "#54628a" : "#46506a"); for (let y = top + 2; y < g - 2; y += 3) for (let k = 1; k < 8; k += 2) if (r() > .4) o += R(x + k, y, 1, 1, r() > .8 ? "#7fd6ea" : lit); }
+  // the far wasteland under its haze
+  [[384, 6], [391, 10], [399, 5], [407, 9]].forEach(([x, h]) => o += R(x, 80 - h, 8, h, "#3d3a2b")); o += R(380, 40, 40, 40, "#a39a4e", .28) + R(386, 72, 5, 2, "#c9594b");
+  // walls, pump, pipes
+  o += R(121, 48, 7, 72, "#8b8f98") + R(120, 46, 9, 2, "#a9adb5") + R(58, 74, 4, 46, "#77706a") + R(62, 110, 226, 4, "#0b0c11") + R(300, 98, 83, 2, "#8d9436") + R(63, 86, 5, 6, s.off ? "#6b3b36" : "#5c8a62") + R(65, 92, 1, 20, "#5c8a62");
+  // water
+  o += R(0, s.sea, 28, 104 - s.sea, blue, .8); if (s.sea < 81) o += R(28, s.sea, 30, 81 - s.sea, blue, .75); if (s.wet) o += R(62, s.wet, 59, 92 - s.wet, blue, .75) + R(62, 110, 59, 4, blue, .8); if (s.back) o += R(128, s.back, 30, 80 - s.back, blue, .8); if (storm) o += R(57, 69, 6, 4, "#b9d6e4") + R(62, 72, 2, 3, "#b9d6e4");
+  const t = (x, y, q, a) => T(x, y, q, 5.6, a, "#ebe6db"); o += t(14, 100, "The sea") + t(43, 54, "Harbor") + t(92, 104, "The Stacks") + t(92, 109.3, s.d).replace('font-size="5.6"', 'font-size="4.8"') + t(124, 42, "New Wall") + t(57, 70, "Old Wall", "end") + t(222, 92, "The Crescent, on the high ground") + t(350, 72, "The Bare Miles") + t(400, 36, "The Spill") + t(344, 107, "waste pipe") + t(200, 118.5, "tunnels") + (s.back ? t(150, 90, "streets flooded") : "");
+  return `<div class="wide" tabindex="0"><svg viewBox="0 0 420 120" shape-rendering="crispEdges" role="img" aria-label="The city from the side: ${s.n}">${o}</svg></div><figcaption>Swipe it sideways to see the rest. From the side, not to scale. The sea is on the left. The far wasteland is on the right.</figcaption>`;
+}
+function draw() {
+  document.getElementById("wea").innerHTML = S.map((s, i) => `<button data-wea="${i}" aria-pressed="${i === w}">${s.n}</button>`).join("");
+  document.getElementById("now").innerHTML = `<b>${S[w].n}</b><br>${S[w].t}`; frame.innerHTML = map(); view(); const old = document.querySelector(".wide"), sx = old ? old.scrollLeft : 0; document.getElementById("side").innerHTML = side(); document.querySelector(".wide").scrollLeft = sx;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-wea]"); if (!b) return; w = +b.dataset.wea; draw(); document.querySelector(`[data-wea="${w}"]`).focus(); });
+document.getElementById("key").innerHTML = KEY;
+draw();
+})();
+</script>
+</body>
+</html>
