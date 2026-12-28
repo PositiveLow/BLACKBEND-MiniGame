@@ -173,7 +173,7 @@ Rules: { note: "The main numbers. Change the middle column.", cols: ["Name", "Va
   ["heatWanted", 50, "From here, you're wanted, and jobs get harder"],
   ["watchedHarder", 0.4, "How much harder jobs get while you're watched"],
   ["wantedHarder", 1.3, "How much harder while you're wanted"],
-  ["heatHunted", 75, "From here, the City raids you"],
+  ["heatHunted", 75, "From here, the Curfew raids you"],
   ["signTrust", 35, "Trust needed to sign with a faction"],
   ["signPay", 350, "What it pays you each week"],
   ["quitTrust", 30, "Trust lost if you quit"],
@@ -308,13 +308,13 @@ Traits: { note: "Strengths and flaws. Amount is how strong it is. A flaw that tu
 ]},
 Factions: { note: "Careful: 1 means they only trust you if you stay hidden and nobody dies. Pays: 1 is normal.",
   cols: ["Id", "Name", "Kind", "Color", "Start trust", "Pays", "Careful", "Home", "Main rival", "Dark edge"], rows: [
-  ["corvane","Corvane Mutual","corporation","#7fa8cc",0,1.15,0,"blocks","orrin","Sells implants on credit. Miss a payment and they'll take the arm back."],
+  ["corvane","Vantry Systems","corporation","#7fa8cc",0,1.15,0,"blocks","orrin","Sells implants on credit. Miss a payment and they'll take the arm back."],
   ["orrin","Orrin-Vask","corporation","#9a86c4",0,1.15,0,"foundry","corvane","Sells weapons to both sides of every war. Their factory workers have to swap their own hands for machines to keep their jobs."],
   ["choir","The Low Choir","gang","#c77b9f",0,0.9,0,"stacks","tally","A gang that runs the funerals in the poor part of the city, and steals implants from the dead."],
   ["tally","The Tally","gang","#b8895a",0,1.0,0,"stacks","choir","Loan sharks. People who can't pay them back have to work it off, and the debt never gets any smaller."],
   ["pier","Pier Forty","local","#4aa5a0",5,0.9,0,"harbor","orrin","Dock workers who protect each other and run the harbor. They also smuggle people in shipping containers."],
   ["lazaret","The Lazaret","scientists","#d5dbd2",-5,1.0,1,"spill","choir","Scientists who study what toxic waste does to people. Not all of their patients volunteered."],
-  ["city","The City","city","#8a93a0",0,1.0,0,"blocks","tally","The city government. It keeps order by force, and people it arrests tend to disappear."]
+  ["city","The City","city","#8a93a0",0,1.0,0,"blocks","tally","The city government. Its soldiers are called the Curfew, and people they arrest tend to disappear."]
 ]},
 Areas: { note: "Whoever holds an area decides who gets its perk.",
   cols: ["Id", "Name", "Perk", "Amount", "What the holder's friends get"], rows: [
@@ -350,7 +350,7 @@ Gear: { note: "Slot: gun, armor or implant. One gun and one armor each, and as m
   ["doctorkit","Surgeon's kit","lazaret",15,450,"gun",0,0,0,3,0,"","Carried instead of a gun",0],
   ["nighteye","Night eyes","lazaret",35,1280,"implant",0,3,1,0,0,"night","Lets them see in the dark. They were tested on people who didn't agree to it",3],
   ["lace","Nerve lace","lazaret",60,2100,"implant",2,2,2,2,0,"","Makes them better at everything",5],
-  ["badge","City rifle","city",35,900,"gun",2,1,0,0,0,"","Standard issue for the City's own force",0]
+  ["badge","City rifle","city",35,900,"gun",2,1,0,0,0,"","Standard issue for the Curfew",0]
 ]},
 Perks: { note: "Things trust unlocks that aren't gear.",
   cols: ["Id", "Faction", "Trust", "Amount", "What you get"], rows: [
@@ -481,7 +481,7 @@ C.goals=[
 // Events. who: the thing it needs. Each choice has effects, and risk is the chance someone is hurt or lost.
 C.events=[
 {id:"blackout",kind:"city",text:"The power is out across the city, and it will be two days before it's back.",choices:[["Use the blackout to go unseen",{flag:["blackout",2]}],["Rent out your generator",{cash:260,moodAll:-3}]]},
-{id:"curfew",kind:"city",need:"heat",text:"The City has called a curfew. The patrols carry a list of people to look for, and you've heard that your name is on it.",choices:[["Pay to be left off it",{cash:-280,heat:-10}],["Let them look",{heat:6}]]},
+{id:"curfew",kind:"city",need:"heat",text:"The City's soldiers, the Curfew, have a list of people to look for, and you've heard that your name is on it.",choices:[["Pay to be left off it",{cash:-280,heat:-10}],["Let them look",{heat:6}]]},
 {id:"strike",kind:"city",alive:["orrin","pier"],text:"Factory workers in the Foundry have gone on strike, and Pier Forty is backing them. Orrin-Vask offers you money to stand at the factory gates and scare them.",choices:[["Stand at the gates",{cash:420,trust:{orrin:7,pier:-8},moodAll:-5}],["Bring the strikers food",{cash:-150,trust:{orrin:-6,pier:8},moodAll:6}]]},
 {id:"rain",kind:"city",alive:["lazaret"],text:"The rain is coming down yellow, and breathing it wears people out. The Lazaret is handing out filters, and writing down who asks for one.",choices:[["Take the filters",{trust:{lazaret:4},tiredAll:-10,moodAll:-2}],["Stay inside",{actions:-1}]]},
 {id:"feast",kind:"city",text:"It's the Day of Lamps, the one holiday the whole city keeps. Everyone will be out in the streets tonight.",choices:[["Give everyone the night off and some money to spend",{cash:-180,moodAll:14}],["Work through the Day of Lamps",{moodAll:-6,cash:120}]]},
@@ -507,7 +507,7 @@ C.events=[
 // How each answer to an event turned out, shown on screen. An empty one means nothing happens, and the player already knows that.
 const TOLD = {
 blackout: ["The lights and cameras are out, so it's easier to go unseen.", "A clinic takes your generator for two days."],
-curfew: ["The patrol crosses your name off the list.", "The patrols go door to door, asking about you."],
+curfew: ["The Curfew crosses your name off the list.", "The Curfew goes door to door, asking about you."],
 strike: ["You stand at the gates, and the strikers keep their distance.", "You hand out food at the gates. Orrin-Vask's guards write down your name."],
 rain: ["Everyone gets a filter. The Lazaret writes down every name.", "You stay inside and watch it come down."],
 feast: ["Your people are out the door before you've finished talking.", "Nobody says much about it."],
@@ -622,7 +622,8 @@ function build(SHEETS, C) {
   const usd = n => "$" + Math.round(n).toLocaleString("en-US");
   // "The Stacks" is "the Stacks" inside a sentence. One rule, used for everything the player reads.
   const THE = new RegExp("([a-z0-9,;)'%] )The (" + [...Object.values(N.F), ...Object.values(N.A)].map(x => x.name).filter(x => x.startsWith("The ")).map(x => x.slice(4).replace(/[^\w ]/g, "\\$&")).join("|") + ")(?![\\w])", "g");
-  const tidy = t => String(t).replace(THE, "$1the $2");
+  // The company is "Vantry Systems", and what belongs to it is "Vantry's".
+  const tidy = t => String(t).replace(THE, "$1the $2").replace(/\bVantry Systems's\b/g, "Vantry's");
   const say = (S, text, kind) => { S.log.push({ d: S.day, h: S.half, t: tidy(text), k: kind || "" }); };
   const news = (S, text) => { S.news.push({ d: S.day, t: tidy(text) }); if (S.news.length > 40) S.news.shift(); };
   const ready = p => !p.gone && !p.away && p.wound < 3;
@@ -904,7 +905,7 @@ function build(SHEETS, C) {
       if (p.flaw === "conscience" && j.dirty) out.push(["bad", p.name + " will hate this job"]);
     });
     ps.forEach(a => ps.forEach(b => { if (!a.cap && !b.cap && a !== b) { if (N.P[a.id].hates === b.id) out.push(["bad", a.name + " can't stand " + b.name]); if (N.P[a.id].likes === b.id) out.push(["good", a.name + " works better with " + b.name]); } }));
-    if (S.heat >= R.heatWanted) out.push(["bad", "You're wanted, so there are patrols"]); else if (S.heat >= R.heatWatched) out.push(["bad", "You're being watched"]);
+    if (S.heat >= R.heatWanted) out.push(["bad", "The Curfew is looking for you"]); else if (S.heat >= R.heatWatched) out.push(["bad", "You're being watched"]);
     if (S.half === 1 && plan === "loud") out.push(["bad", "Fighting in the dark"]);
     if (!D.known) out.push(["bad", "Not scouted yet, so this is an estimate"]);
     if (!out.length) out.push(["good", "No obvious problems"]);
@@ -1098,7 +1099,7 @@ function build(SHEETS, C) {
     if (S.rentMissed >= 2) broke(S, "rent"); else if (late) say(S, "You have one week to pay the landlord. If you miss the rent again, you could lose the company.", "bad");
     if (!S.last && !S.over) event(S);
   }
-  function repossess(S) { alive(S).forEach(p => { if (wears(p, "creditarm")) { p.gear.aug_creditarm = ""; p.wound = Math.max(p.wound, 3); say(S, "Corvane Mutual has repossessed " + (p.cap ? "your" : p.name + "'s") + " arm. " + (p.cap ? "You're hurt." : "They're too hurt to work for now."), "bad"); mood(S, p, -15, "Their arm was repossessed"); } }); }
+  function repossess(S) { alive(S).forEach(p => { if (wears(p, "creditarm")) { p.gear.aug_creditarm = ""; p.wound = Math.max(p.wound, 3); say(S, N.F.corvane.name + " has repossessed " + (p.cap ? "your" : p.name + "'s") + " arm. " + (p.cap ? "You're hurt." : "They're too hurt to work for now."), "bad"); mood(S, p, -15, "Their arm was repossessed"); } }); }
   function broke(S, why) { if (S.lastUsed) end(S, false, why === "debt" ? "You couldn't pay the debt." : "The company couldn't pay its rent."); else { S.last = { why }; say(S, (why === "debt" ? "You can't pay the debt." : "You've missed the rent twice in a row.") + " You have one last chance to save the company.", "big"); } }
   const lastJob = (S, area) => ({ id: 0, type: "raid", v: 0, size: 2, client: "", target: "city", area, title: "The job nobody else will take", text: "The client won't give a name. A lot of armed people are expecting you, which is why everyone else said no. It pays well.", time: "any", until: S.day + 2, pay: R.lastJobPay, loot: 300, heat: 14, dirty: 0, hard: 9.2 + week(S) * 0.4, off: 0, known: true, last: true, twist: "" });
   function lastChance(S, how) {
@@ -1148,7 +1149,7 @@ function build(SHEETS, C) {
     if (e.need === "feud") { const f = pick(S, feud); x.a = f[0]; x.b = f[1]; } else if (e.need === "tired") x.a = pick(S, tired).id; else if (e.need === "person") x.a = pick(S, cs).id; else if (e.need === "grave") x.dead = pick(S, S.graves).id;
     S.event = { id: e.id, x };
   }
-  const RAID = { id: "raid", kind: "company", text: "The City's officers surround your base before dawn. With this much heat on you, a raid was only a matter of time.", choices: [["Bribe the officer in charge", { cash: -700, heat: -18, told: "The officer takes the money, and they all leave." }], ["Let them arrest one of your people", { arrest: 4, heat: -25, moodAll: -8 }], ["Fight off the raid", { risk: 0.3, riskWho: "any", heat: 6, moodAll: 4 }]] };
+  const RAID = { id: "raid", kind: "company", text: "Soldiers from the Curfew surround your base before dawn. With this much heat on you, a raid was only a matter of time.", choices: [["Bribe the captain in charge", { cash: -700, heat: -18, told: "The captain takes the money, and they all leave." }], ["Let them arrest one of your people", { arrest: 4, heat: -25, moodAll: -8 }], ["Fight off the raid", { risk: 0.3, riskWho: "any", heat: 6, moodAll: 4 }]] };
   function eventView(S) {
     const e = S.event.id === "raid" ? RAID : C.events.find(q => q.id === S.event.id), x = S.event.x, w = {}; ["a", "b", "dead"].forEach(k => { if (x[k]) w[k] = N.P[x[k]].name; }); if (x.water) w.water = floodName(x.water); w.dry = S.base === "foundry" ? " Your base is still dry." : ""; if (x.area) { w.area = N.A[x.area].name; w.holder = N.F[x.holder].name; w.at = article(N.F[x.holder].name); w.rival = N.F[x.rival].name; }
     // Every effect says whether it's good for you (1), bad for you (-1) or could go either way (0), and the page colors it.
@@ -1156,7 +1157,7 @@ function build(SHEETS, C) {
       if (f.cash) put((f.cash > 0 ? "+" : "-") + usd(Math.abs(f.cash)), f.cash); if (f.trust) for (const k in f.trust) more(N.F[k].name, f.trust[k]); if (f.trustHolder) more(w.holder, f.trustHolder); if (f.trustRival) more(w.rival, f.trustRival); if (f.heat) put(f.heat > 0 ? "More heat" : "Less heat", -f.heat);
       if (f.moodAll) put(f.moodAll > 0 ? "Everyone's mood goes up" : "Everyone's mood goes down", f.moodAll); if (f.moodA) put(w.a + (f.moodA > 0 ? " is pleased" : " won't like it"), f.moodA); if (f.moodB) put(w.b + (f.moodB > 0 ? " is pleased" : " won't like it"), f.moodB); if (f.actions) put("One action fewer today", -1); if (f.tiredCap) put("You get more tired", -1); if (f.awayA) put(w.a + " is away " + f.awayA + " days", -1);
       if (f.ready) { put("Nothing gets ruined", 1); if (f.ready > 1) put("You can work as normal", 1); else if (storm) put(slow, -1); } if (f.leave) { put("You'll lose up to " + usd(R.floodLoss * (S.flood && S.flood.kind === "tide" ? 0.5 : 1)) + ", and everything in storage", -1); if (storm) put(slow, -1); }
-      if (f.gate) put("The Stacks stay flooded " + R.gateDays + " days longer" + (S.base === "stacks" ? ", and your base is down there" : ""), S.base === "stacks" ? -1 : 0); if (f.arrest) put("The City picks someone, who'll be away " + f.arrest + " days", -1); if (f.scoutAll) put("Every job is scouted", 1); if (f.flag) put("Stealth is easier for " + f.flag[1] + " days", 1); if (f.shift) put((f.shift > 0 ? w.holder : w.rival) + " gains ground in " + w.area, 0);
+      if (f.gate) put("The Stacks stay flooded " + R.gateDays + " days longer" + (S.base === "stacks" ? ", and your base is down there" : ""), S.base === "stacks" ? -1 : 0); if (f.arrest) put("The Curfew picks someone, who'll be away " + f.arrest + " days", -1); if (f.scoutAll) put("Every job is scouted", 1); if (f.flag) put("Stealth is easier for " + f.flag[1] + " days", 1); if (f.shift) put((f.shift > 0 ? w.holder : w.rival) + " gains ground in " + w.area, 0);
       if (f.raiseA) put(w.a + "'s wage goes up", -1); if (f.leaveA) put(w.a + " leaves for good", -1); if (f.gear) put("Goes into storage", 1); if (f.tiredAll) put(f.tiredAll < 0 ? "Everyone feels less tired" : "Everyone gets more tired", -f.tiredAll); if (f.tiredA) put(w.a + (f.tiredA < 0 ? " feels less tired" : " gets more tired"), -f.tiredA);
       return { label: fill(c[0], Object.assign({ cash: usd(Math.abs(f.cash || 0)) }, w)), bits, tones, risk: f.risk ? color(f.risk) : "", can: !(f.cash < 0 && S.cash < -f.cash) && !(f.arrest && !crew(S).some(p => !p.away)), why: f.cash < 0 && S.cash < -f.cash ? "You can't afford it" : "There's nobody to arrest" }; }) };
   }
@@ -1167,7 +1168,7 @@ function build(SHEETS, C) {
     if (f.ready && S.flood) S.flood.ready = f.ready; if (f.gate && S.flood) { S.flood.until += R.gateDays; S.flood.open = 1; S.jobs.forEach(j => { if (j.flood) j.until = S.flood.until - 1; }); news(S, "Someone opened the river gate. The Stacks are under even more water."); }
     if (f.gear) S.stash[f.gear] = (S.stash[f.gear] || 0) + 1; if (f.shift) f.shift > 0 ? push(S, x.area, x.holder, x.rival, f.shift, true) : push(S, x.area, x.rival, x.holder, -f.shift, true); if (f.scoutAll) S.jobs.forEach(j => j.known = true); if (f.tiredCap) who(S, "you").tired = clamp(who(S, "you").tired + f.tiredCap, 0, 100);
     if (f.moodA) mood(S, a, f.moodA, "You chose: " + v.choices[i].label); if (f.moodB) mood(S, b, f.moodB, "You chose: " + v.choices[i].label); if (f.raiseA) a.wage = round(a.wage * f.raiseA); if (f.tiredA) a.tired = clamp(a.tired + f.tiredA, 0, 100); if (f.awayA) a.away = f.awayA; if (f.leaveA) { a.gone = "left"; told.push([a.name + " shakes your hand and leaves.", ""]); }
-    if (f.arrest) { const p = pick(S, crew(S).filter(q => !q.away)); p.away = f.arrest; mood(S, p, -12, "You let the City arrest them"); told.push(["The City arrests " + p.name + ".", "bad"]); }
+    if (f.arrest) { const p = pick(S, crew(S).filter(q => !q.away)); p.away = f.arrest; mood(S, p, -12, "You let the Curfew arrest them"); told.push(["The Curfew arrests " + p.name + ".", "bad"]); }
     if (f.risk && next(S) < f.risk) { const p = f.riskWho === "a" ? a : pick(S, crew(S).length ? crew(S) : alive(S)); if (p && !p.cap && next(S) < 0.6) bury(S, p, f.died || "died in the City's raid", false, true); else if (p) { p.wound = Math.max(p.wound, 5); told.push([f.hurt ? fill(f.hurt, tx) : "You fight them off, but " + (p.cap ? "you're" : p.name + " is") + " badly hurt.", "bad"]); } } else if (f.risk) told.push([f.good ? fill(f.good, tx) : "You fight them off.", "good"]);
     told.forEach(l => say(S, l[0], l[1])); const dead = S.graves[S.graves.length - 1]; if (dead && dead.day === S.day && !dead.out && !dead.shown) { dead.shown = 1; told.push([dead.name + " " + dead.how + ".", "dead"]); }
     S.outcome = told.length ? { ask: v.text, chose: v.choices[i].label, lines: told.map(l => tidy(l[0])), kinds: told.map(l => l[1]), dead: dead && !dead.out && dead.day === S.day && dead.shown === 1 ? dead.id : "" } : null; if (dead && dead.shown) dead.shown = 2;
@@ -1466,7 +1467,9 @@ let noStore = false; const store = { get(k) { try { return JSON.parse(localStora
 // An older save or number sheet keeps its numbers, and gets today's words, rows and sheets.
 const heal = n => { if (!n) return n; const o = copy(ORIGINAL), two = k => k === "Events" || k === "Twists"; for (const k in o) { const was = n[k]; if (!was || JSON.stringify(was.cols) !== JSON.stringify(o[k].cols)) continue; o[k].rows.forEach(r => { const q = was.rows.find(w => w[0] === r[0] && (!two(k) || w[1] === r[1])); if (q) r.forEach((v, i) => { if (typeof v === "number" && typeof q[i] === "number") r[i] = q[i]; }); }); } for (const k in n) delete n[k]; Object.assign(n, o); return n; }, fits = n => heal(n) && n && Object.keys(ORIGINAL).every(k => n[k] && JSON.stringify(n[k].cols) === JSON.stringify(ORIGINAL[k].cols) && n[k].rows.length === ORIGINAL[k].rows.length && n[k].rows.every((r, i) => r[0] === ORIGINAL[k].rows[i][0]));
 const BEFORE = { days: 21, startCash: 2200, finalDebt: 13500, upkeepPerPerson: 40, stealthEasier: 2.4, lootBase: 0.2, hitsMessy: 1.35, loudAnywayPay: 0.5, eventChance: 0.3, gentleDays: 4, payGrowth: 0.28, hardGrowth: 1.6, levelFirst: 25, levelMore: 12 };
-let nums = store.get("numbers"); if (nums && nums.Rules && !nums.Bases) { nums.Rules.rows = nums.Rules.rows.filter(r => BEFORE[r[0]] !== r[1]); delete nums.People; delete nums.Gear; } if (!fits(nums)) nums = copy(ORIGINAL); let saved = store.get("save"), E, S = null, rec = null, D = null;
+// Factions that were renamed. An older save has the old names written in its reports, so they change when it opens. The ids stay the same.
+const RENAMED = { "Corvane Mutual's": "Vantry's", "Corvane Mutual": "Vantry Systems" }, rename = o => { if (!o) return o; let t = JSON.stringify(o); for (const k in RENAMED) t = t.split(k).join(RENAMED[k]); return JSON.parse(t); };
+let nums = store.get("numbers"); if (nums && nums.Rules && !nums.Bases) { nums.Rules.rows = nums.Rules.rows.filter(r => BEFORE[r[0]] !== r[1]); delete nums.People; delete nums.Gear; } if (!fits(nums)) nums = copy(ORIGINAL); let saved = rename(store.get("save")), E, S = null, rec = null, D = null;
 const ui = { cr: null, tab: "jobs", job: 0, team: ["you"], plan: "quiet", terms: { pay: 0, loot: 0, cover: 0 }, who: "", fac: "", skill: "guns", train: [], sheet: "Rules", view: "start", toast: "", result: null, tell: 0 };
 function engine(n) { try { E = buildEngine(copy(n), CONTENT); return true; } catch (e) { console.error(e); return false; } }
 if (!engine(nums)) { nums = copy(ORIGINAL); engine(nums); }
