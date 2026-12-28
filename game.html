@@ -63,7 +63,7 @@ button.map{display:block;width:100%;padding:0;margin:8px 0;background:var(--deep
 .f{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 2px}.f .sw{width:14px;height:14px}.f.out{opacity:.5}
 .tb{height:7px;background:var(--deep);position:relative;margin-top:3px}.tb i{position:absolute;top:0;bottom:0}.tb b{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--dim)}
 .log p{padding:4px 0;border-bottom:1px solid var(--line);font-size:15px}
-.note{background:var(--deep);padding:8px 12px;border-left:4px solid var(--lamp)}
+.total{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}.note{background:var(--deep);padding:8px 12px;border-left:4px solid var(--lamp)}
 .start{max-width:760px;margin:0 auto;padding:34px 20px;width:100%}.logo{display:block;width:100%;height:auto;aspect-ratio:320/150;object-fit:cover;object-position:50% 8%;image-rendering:pixelated;margin-bottom:20px}
 .nums{padding:14px 18px;overflow:auto;flex:1}.nums table{border-collapse:collapse;margin-top:10px}.nums th{position:sticky;top:0;background:var(--deep);text-align:left;padding:6px 8px;border:1px solid var(--line);font-weight:600}.nums td{border:1px solid var(--line);padding:0 8px;height:36px}.nums td.n{padding:0}.nums input[type=text]{width:92px;border:0;border-radius:0;background:var(--panel);text-align:right;padding:7px 8px}.nums input.ch{background:var(--lamp);color:#1b1d27}.nums input.err{background:var(--red);color:#1b1d27}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--lamp);color:#1b1d27;padding:10px 18px;border-radius:3px;max-width:90vw}
@@ -99,6 +99,7 @@ button:disabled[title]:not([aria-label]):after{content:attr(title);display:block
 .nums{min-height:0;padding:12px 14px calc(20px + env(safe-area-inset-bottom))}
 }
 @media(max-width:900px) and (max-height:480px){header{gap:2px 12px;padding-top:4px;padding-bottom:4px}header button.go,header button[data-act=rest]{flex:0 1 auto;min-height:40px;padding:4px 12px}#phonebar button{min-height:40px;padding:4px}.tabs{grid-template-columns:repeat(6,auto)}}
+.pantry{grid-template-columns:1fr;gap:8px}
 </style>
 </head>
 <body>
@@ -116,7 +117,18 @@ Rules: { note: "The main numbers. Change the middle column.", cols: ["Name", "Va
   ["startCash", 1000, "Money at the start"],
   ["finalDebt", 14500, "The debt you start with. It has to be gone by the last day"],
   ["interest", 0.04, "How much the debt grows each time the bills are due. 0.04 is 4%"],
-    ["upkeepPerPerson", 30, "Food and ammo for each person, every week"],
+    ["foodPerPerson", 50, "Food for each person, every week, at the usual price"],
+  ["waterPerPerson", 25, "Clean water for each person, every week, at the usual price"],
+  ["ammoPerPerson", 10, "Ammo for each person, every week"],
+  ["priceMoves", 0.16, "Chance each morning that something changes the price of food, and the same again for water"],
+  ["floodFood", 1.3, "How much more food costs while the Stacks are flooded"],
+  ["floodWater", 1.8, "How much more water costs while the Stacks are flooded"],
+  ["shortEats", 0.5, "How much people on short rations eat and drink. 0.5 is half"],
+  ["shortSleep", 0.3, "How much less a night's rest helps people on short rations. 0.3 is 30% less"],
+  ["shortTires", 0.2, "How much more a mission tires people on short rations. 0.2 is 20% more"],
+  ["shortMood", 3, "Mood everyone loses each night on short rations"],
+  ["unfedMood", 20, "Mood everyone loses at once when you can't pay for the food and water"],
+  ["hungerFloor", 20, "Going without food never takes anyone's mood below this, so nobody quits over food alone"],
   ["payPerPoint", 0.15, "Extra pay for each negotiating point spent on pay"],
   ["lootBase", 0.35, "Share of the loot you keep with no points spent"],
   ["lootPerPoint", 0.3, "Extra share of the loot for each point"],
@@ -517,6 +529,17 @@ floodhome: ["You carry it all up two floors.", "The pump comes on the back of a 
 floodwarn: ["You put mattresses down in the hallway. One of them fixes your kitchen sink.", "Some of them pay you in coins.", ""],
 gate: ["You open the gate. The river drops away from the Foundry, and the water in the Stacks rises.", "You stand at the gate until Orrin-Vask's people give up and leave.", ""] };
 C.events.forEach(e => e.choices.forEach((c, i) => { if (TOLD[e.id] && TOLD[e.id][i]) c[1].told = TOLD[e.id][i]; }));
+// Why the price of food or water moves: [what it's for, times the usual price, fewest days, most days, what people hear].
+C.prices = [
+  { id: "trucks", good: "food", x: 1.5, days: [4, 7], text: "Raiders are robbing the food trucks on the road from the farms." },
+  { id: "blight", good: "food", x: 1.35, days: [5, 8], text: "A disease has killed part of the crops outside the city." },
+  { id: "harvest", good: "food", x: 0.65, days: [4, 7], text: "The farms have sent in a big harvest, and the markets are full." },
+  { id: "grain", good: "food", x: 0.75, days: [3, 6], text: "A ship full of grain has docked, and the captain is selling it cheap." },
+  { id: "pump", good: "water", x: 1.6, days: [3, 6], text: "The pumps at the biggest water plant have broken down." },
+  { id: "waste", good: "water", x: 1.4, days: [4, 7], text: "Toxic waste has leaked into one of the water mains." },
+  { id: "rain", good: "water", x: 0.6, days: [3, 6], text: "Days of rain have filled the city's water tanks." },
+  { id: "filters", good: "water", x: 0.7, days: [4, 7], text: "The biggest water plant is back at full power, and it's cleaning more water than usual." }
+];
 if (typeof module !== "undefined") module.exports = C; else root.CONTENT = C;
 })(this);
 
@@ -533,6 +556,7 @@ function addSheets(SHEETS, C) {
   C.events.forEach(e => e.choices.forEach((c, i) => SHEETS.Events.rows.push([e.id, i + 1, plain(c[0]), c[1].cash || 0, c[1].heat || 0, c[1].moodAll || 0, c[1].risk || 0])));
   SHEETS.Twists = { note: "What each side of a mid-mission surprise does. Pay is a multiplier: 1 is no change.", cols: ["Id", "Side", "What you do", "Pay", "Harder", "Client's trust", "Target's trust", "Heat", "Squad's mood", "Extra loot"], rows: [] };
   C.twists.forEach(t => ["a", "b"].forEach(k => { const f = t[k][1]; SHEETS.Twists.rows.push([t.id, k, plain(t[k][0]), f.pay === undefined ? 1 : f.pay, f.hard || 0, f.client || 0, f.target || 0, f.heat || 0, f.mood || 0, f.loot || 0]); }));
+  SHEETS.Prices = { note: "What moves the price of food and water. Price is a multiplier: 1 is the usual price.", cols: ["Id", "What", "What people hear", "Price", "Fewest days", "Most days"], rows: C.prices.map(p => [p.id, p.good, p.text, p.x, p.days[0], p.days[1]]) };
   return SHEETS;
 }
 function build(SHEETS, C) {
@@ -556,6 +580,7 @@ function build(SHEETS, C) {
 
   C = JSON.parse(JSON.stringify(C));
   SHEETS.Goals.rows.forEach(r => { const g = C.goals.find(x => x.id === r[0]); g.day = +r[2]; g.target = +r[3]; g.cash = +r[4]; });
+  SHEETS.Prices.rows.forEach(r => { const p = C.prices.find(x => x.id === r[0]); p.x = +r[3]; p.days = [+r[4], +r[5]]; });
   const put = (o, k, v) => { if (v === "" || v === null || +v === 0) delete o[k]; else o[k] = +v; };
   SHEETS.Events.rows.forEach(r => { const f = C.events.find(x => x.id === r[0]).choices[+r[1] - 1][1]; put(f, "cash", r[3]); put(f, "heat", r[4]); put(f, "moodAll", r[5]); put(f, "risk", r[6]); });
   SHEETS.Twists.rows.forEach(r => { const f = C.twists.find(x => x.id === r[0])[r[1]][1]; if (+r[3] === 1) delete f.pay; else f.pay = +r[3]; ["hard", "client", "target", "heat", "mood", "loot"].forEach((k, i) => put(f, k, r[4 + i])); });
@@ -612,6 +637,8 @@ function build(SHEETS, C) {
     p.mood = clamp(p.mood + n, 0, 100);
     p.why.unshift({ t: tidy(why), n, d: S.day }); if (p.why.length > 5) p.why.pop();
   }
+  // Going hungry hurts mood badly, but it never makes anyone quit by itself. The player gets the chance to win them back.
+  function hunger(S, p, n, why) { const was = p.mood; if (p.cap || was <= R.hungerFloor) return; mood(S, p, n, why); if (p.mood < R.hungerFloor) { p.mood = R.hungerFloor; p.why[0].n = Math.round(p.mood - was); } }
   const moodAll = (S, n, why) => crew(S).forEach(p => mood(S, p, n, why));
   function trust(S, f, n) { if (!f || S.out[f]) return; S.trust[f] = clamp(Math.round(S.trust[f] + n), -100, 100); if (S.trust[f] <= -40) { S.jobs = S.jobs.filter(j => j.client !== f); if (S.signed === f) S.signed = ""; } }
   const heat = (S, n) => { S.heat = clamp(Math.round((S.heat + n) * 10) / 10, 0, 100); };
@@ -629,6 +656,7 @@ function build(SHEETS, C) {
   function newGame(seed) {
     const S = { v: 4, seed: seed >>> 0, rng: seed | 0, day: 1, half: 0, actions: R.actions, cash: R.startCash, debt: R.finalDebt, people: [], pool: [], candidates: [], jobs: [], trust: {}, rivals: {}, areas: {}, out: {}, backing: {}, heat: 5, signed: "", goal: null, goals: [], base: "blocks", grow: 1, floods: [], flood: null, dryUntil: 0, event: null, seen: [], mission: null, bills: null, last: null, lastUsed: false, loans: 0, rentMissed: 0, flags: {}, stash: {}, log: [], news: [], books: [], graves: [], over: null, extra: false, nextId: 1, stats: { jobs: 0, failed: 0, called: 0, earned: 0, spent: 0, deaths: 0, choices: 0, byType: {}, colors: [] } };
     for (let i = 0; i < 5; i++) next(S);
+    S.larder = { rng: S.seed ^ 0x5f0d1e, now: {}, have: { food: 0, water: 0 }, owed: { food: 0, water: 0 }, short: false, hungry: 0 };
     S.people.push({ id: "you", name: "You", cap: true, guns: 4, quiet: 3, tech: 2, medic: 1, st: { str: 5, ref: 5, sta: 5, brn: 5, chm: 5 }, level: 1, xp: 0, points: R.captainPoints, wage: 0, fee: 0, strength: "", flaw: "", turned: "", mood: 60, why: [], tired: 0, wound: 0, gear: {}, away: 0, gone: "", jobs: 0, since: 1, lucky: 0, stims: 0, crash: 0 });
     FI.forEach(f => { S.trust[f] = N.F[f].start; S.backing[f] = 0; const o = FI.filter(x => x !== f); S.rivals[f] = next(S) < 0.65 ? N.F[f].rival : pick(S, o); });
     AI.forEach(a => {
@@ -716,7 +744,7 @@ function build(SHEETS, C) {
       say(S, "The Stacks are flooded. Normal work there has stopped.", "news"); news(S, "The Stacks are flooded.");
       if (S.base === "stacks") {
         if (F.ready) say(S, "Water gets into your base, but nothing is ruined.", "good");
-        else { const lost = Math.min(Math.max(0, S.cash), round(R.floodLoss * (F.kind === "storm" ? 1 : 0.5))), had = Object.values(S.stash).some(n => n > 0); S.stash = {}; if (lost) cash(S, -lost, "Ruined by the flood"); moodAll(S, -5, "The base flooded, and you weren't ready"); say(S, "Water gets into your base" + (lost || had ? ", and ruins " + [lost ? usd(lost) + " worth of supplies" : "", had ? "everything in storage" : ""].filter(Boolean).join(" and ") : "") + ".", "bad"); }
+        else { const lost = Math.min(Math.max(0, S.cash), round(R.floodLoss * (F.kind === "storm" ? 1 : 0.5))); let had = Object.values(S.stash).some(n => n > 0); S.stash = {}; if (S.larder && (S.larder.have.food || S.larder.have.water)) { had = true; S.larder.have = { food: 0, water: 0 }; } if (lost) cash(S, -lost, "Ruined by the flood"); moodAll(S, -5, "The base flooded, and you weren't ready"); say(S, "Water gets into your base" + (lost || had ? ", and ruins " + [lost ? usd(lost) + " worth of supplies" : "", had ? "everything in storage" : ""].filter(Boolean).join(" and ") : "") + ".", "bad"); }
       }
       floodJob(S);
     } else if (F.on && S.day >= F.until) {
@@ -898,7 +926,7 @@ function build(SHEETS, C) {
     // people
     M.c.forEach(x => {
       const p = who(S, x.id); if (x.dead) return;
-      p.tired = clamp(p.tired + (R.missionTired + x.tire) * (p.strength === "ironlungs" ? 1 - amt("ironlungs") : 1) * clamp(1 - over5(p, "sta") * R.toughRests, 0.6, 1.4), 0, 100); p.jobs++; S.worked[p.id] = 1;
+      p.tired = clamp(p.tired + (R.missionTired + x.tire) * (short(S) ? 1 + R.shortTires : 1) * (p.strength === "ironlungs" ? 1 - amt("ironlungs") : 1) * clamp(1 - over5(p, "sta") * R.toughRests, 0.6, 1.4), 0, 100); p.jobs++; S.worked[p.id] = 1;
       if (x.hurt) { const m = p.flaw === "slowheal" ? 1 + amt("slowheal") * (p.flawSet ? 1.4 : 1) : p.turned === "tough" ? amt("tough") : 1; p.wound = Math.min(R.woundMost, Math.round((p.wound + R.woundDays * (x.hurt > 1 ? 1.75 : 1) * m * clamp(1 - over5(p, "sta") * R.toughRests, 0.6, 1.4)) * 2) / 2); res.hurt.push(p.id); if (!p.cap) mood(S, p, -5, "Got hurt"); }
       if (x.saved && p.lucky) p.lucky = 0; else if (x.saved) { p.gear.aug_heart = ""; }
       const smart = clamp(1 + over5(p, "brn") * R.brainsLearn, 0.5, 1.6), mentor = smart * (team.some(q => q !== p && q.strength === "mentor") ? 1 + amt("mentor") : 1);
@@ -972,6 +1000,36 @@ function build(SHEETS, C) {
     });
   }
 
+  // ---------- food and water ----------
+  // Everyone eats and drinks once a day. It comes out of storage first, and the rest goes on the next bills at that day's price.
+  // Prices only move for a reason the player can read. They have their own luck, so they don't change anything else in the game.
+  const GOODS = ["food", "water"], usual = g => g === "food" ? R.foodPerPerson : R.waterPerPerson, lastBill = S => { let d = S.day; while (d > 1 && !isBill(d)) d--; return d; };
+  // A game saved before there was food starts with what its people have eaten since the last bills, at the usual price.
+  const larder = S => { if (S.larder) return S.larder; const n = alive(S).length * (S.day - lastBill(S)) / 7; return { rng: S.seed ^ 0x5f0d1e, now: {}, have: { food: 0, water: 0 }, owed: { food: n * usual("food"), water: n * usual("water") }, short: false, hungry: 0 }; };
+  function market(S, g) {
+    const s = larder(S).now[g], p = s && C.prices.find(x => x.id === s.id), x = wet(S) ? (g === "food" ? R.floodFood : R.floodWater) : p ? p.x : 1, price = Math.round(usual(g) * x);
+    return { price, usual: usual(g), way: Math.sign(price - usual(g)), why: wet(S) ? (g === "food" ? "The food trucks have to take the long way around the flood." : "Floodwater has gotten into the drinking water.") : p ? p.text : "" };
+  }
+  const short = S => larder(S).short || larder(S).hungry > S.day, eats = S => alive(S).length * (short(S) ? R.shortEats : 1), daysHeld = (S, g) => Math.floor(larder(S).have[g] / Math.max(0.1, eats(S)) + 1e-6);
+  function pricesMove(S) {
+    const L = S.larder;
+    GOODS.forEach(g => {
+      const roll = next(L), s = L.now[g], NM = g === "food" ? "Food" : "Water";
+      if (s && S.day >= s.until) { delete L.now[g]; if (!wet(S)) say(S, NM + " costs the usual price again.", "news"); return; }
+      if (s || roll >= R.priceMoves) return;
+      const p = pick(L, C.prices.filter(q => q.good === g && q.id !== (L.last || {})[g])); L.now[g] = { id: p.id, until: S.day + p.days[0] + Math.floor(next(L) * (p.days[1] - p.days[0] + 1)) }; (L.last = L.last || {})[g] = p.id;
+      if (!wet(S)) { say(S, p.text + " " + NM + " costs " + (p.x > 1 ? "more" : "less") + " for now.", "news"); news(S, p.text); }
+    });
+  }
+  function eat(S) {
+    const L = S.larder = larder(S), n = eats(S);
+    GOODS.forEach(g => { const own = Math.min(L.have[g], n); L.have[g] -= own; L.owed[g] += (n - own) * market(S, g).price / 7; });
+    if (short(S)) crew(S).forEach(p => hunger(S, p, -R.shortMood, "Short rations"));
+  }
+  // What food or water will add to the next bills if nothing changes. "now" is when the bills are being paid.
+  const goodBill = (S, g, now) => { const L = larder(S); return round(L.owed[g] + (now ? 0 : Math.max(0, eats(S) * nextBill(S) - L.have[g]) * market(S, g).price / 7)); };
+  const weekCost = (S, g) => round(alive(S).length * market(S, g).price), full = (S, g) => larder(S).have[g] > alive(S).length * 7;
+
   // ---------- time ----------
   // One click that lets time pass until something needs you, so a quiet stretch doesn't take ten of them.
   function rest(S) {
@@ -986,14 +1044,14 @@ function build(SHEETS, C) {
   }
   function endHalf(S) {
     alive(S).forEach(p => {
-      if (!S.worked[p.id]) { let r = R.restPerHalfDay * (S.half === 1 ? R.nightRest || 1.4 : 1); if (p.flaw === "drinker" || p.flaw === "burnout") r *= 1 - amt(p.flaw) * (p.flawSet ? 1.3 : 1); if (p.turned === "sober" || p.turned === "rested") r *= 1 + amt(p.turned); if (p.strength === "ironlungs") r *= 1.2; p.tired = clamp(p.tired - r, 0, 100); }
+      if (!S.worked[p.id]) { let r = R.restPerHalfDay * (S.half === 1 ? R.nightRest || 1.4 : 1); if (p.flaw === "drinker" || p.flaw === "burnout") r *= 1 - amt(p.flaw) * (p.flawSet ? 1.3 : 1); if (p.turned === "sober" || p.turned === "rested") r *= 1 + amt(p.turned); if (p.strength === "ironlungs") r *= 1.2; if (S.half === 1 && short(S)) r *= 1 - R.shortSleep; p.tired = clamp(p.tired - r, 0, 100); }
       if (p.wound > 0) p.wound = Math.max(0, p.wound - 0.5);
       if (p.away > 0) { p.away = Math.max(0, p.away - 0.5); if (!p.away && p.back) { if (p.back === "flaw") { turnOff(S, p); } p.back = ""; } }
       if (p.crash && --p.crash === 0) { p.tired = clamp(p.tired + R.stimLater * (1 - perk(S, "cleanstims")) , 0, 100); say(S, "The stim wears off, and " + (p.cap ? "you crash" : p.name + " crashes") + ".", "bad"); }
     });
     S.worked = {}; S.result = null; S.back = false;
     if (S.half === 0) { S.half = 1; S.actions = R.actions + (S.flags.oneLess === S.day ? -1 : 0); S.jobs = S.jobs.filter(j => j.until >= S.day); return; }
-    if (S.day >= R.days) { S.jobs = []; bills(S, true); return; }
+    eat(S); if (S.day >= R.days) { S.jobs = []; bills(S, true); return; }
     S.day++; S.half = 0; morning(S);
   }
   function turnOff(S, p) { say(S, p.name + " is back, and has overcome a flaw: " + N.T[p.flaw].name + ".", "good"); if (p.flaw === "greedy") p.wage = round(p.wage / (1 + amt("greedy"))); p.flaw = ""; mood(S, p, 12, "You paid to help them"); }
@@ -1009,27 +1067,33 @@ function build(SHEETS, C) {
     });
     alive(S).forEach(p => { const n = load(p) - cyber(p); if (n > 0) { if (p.cap) p.tired = clamp(p.tired + n * R.overMood, 0, 100); else mood(S, p, -n * R.overMood, "Over their cyber capacity"); } });
     cityMoves(S);
-    S.jobs = S.jobs.filter(j => j.until >= S.day && !S.out[j.client] && !S.out[j.target] && (j.last || S.trust[j.client] > -40)); if (S.day % 7 === 1) meet(S, 2); floodDay(S); if (soaked(S)) S.actions = Math.max(1, S.actions - 1); fillJobs(S, true);
+    S.jobs = S.jobs.filter(j => j.until >= S.day && !S.out[j.client] && !S.out[j.target] && (j.last || S.trust[j.client] > -40)); if (S.day % 7 === 1) meet(S, 2); floodDay(S); pricesMove(S); if (soaked(S)) S.actions = Math.max(1, S.actions - 1); fillJobs(S, true);
     if (S.day % 7 === 1) heat(S, R.heatPerWeek + Math.max(0, crew(S).length - 2) * 1.5); if (isBill(S.day)) bills(S, false);
     checkGoal(S);
     if (!S.bills && !S.over && !S.last) event(S);
   }
-  const billList = S => { const l = []; crew(S).forEach(p => l.push([p.name, p.wage])); l.push(["Rent", home(S).rent]); l.push(["Food and ammo", R.upkeepPerPerson * alive(S).length]); const arms = alive(S).filter(p => wears(p, "creditarm")).length, sp = alive(S).filter(p => wears(p, "spine")).length; if (arms) l.push(["Arms on credit", 110 * arms]); if (sp) l.push(["Care for quick spines", 40 * sp]); return l; };
-  const billTotal = S => billList(S).reduce((s, x) => s + x[1], 0);
+  const keep = (S, now) => [["Food", goodBill(S, "food", now)], ["Water", goodBill(S, "water", now)], ["Ammo", R.ammoPerPerson * alive(S).length]];
+  const billList = (S, now) => { now = now || !!S.bills; const l = []; crew(S).forEach(p => l.push([p.name, p.wage])); l.push(["Rent", home(S).rent]); keep(S, now).forEach(x => l.push(x)); const arms = alive(S).filter(p => wears(p, "creditarm")).length, sp = alive(S).filter(p => wears(p, "spine")).length; if (arms) l.push(["Arms on credit", 110 * arms]); if (sp) l.push(["Care for quick spines", 40 * sp]); return l; };
+  const billTotal = (S, now) => billList(S, now).reduce((s, x) => s + x[1], 0);
   const wagesOnly = S => crew(S).reduce((s, p) => s + p.wage, 0);
   function bills(S, final) {
     if (S.signed) cash(S, R.signPay, N.F[S.signed].name + "'s weekly fee");
     if (!final && S.grow && S.debt > 0) { const g = round(S.debt * R.interest); S.debt += g; say(S, "Your debt grew by " + usd(g) + ". You owe " + usd(S.debt) + " now.", "bad"); }
-    const total = billTotal(S);
+    const total = billTotal(S, true), kept = keep(S, true).reduce((s, x) => s + x[1], 0);
     S.stats.want = S.stats.want || []; S.stats.want.push([S.day, S.cash, total]);
     if (S.cash >= total) { cash(S, -total, "Weekly bills"); paid(S); say(S, "Bills paid: " + usd(total) + ".", ""); if (final) settle(S); return; }
-    S.bills = { final: !!final, total, wages: wagesOnly(S) }; say(S, "The bills are " + usd(total) + ", and you have " + usd(S.cash) + ".", "bad");
+    S.bills = { final: !!final, total, kept, wages: wagesOnly(S) }; say(S, "The bills are " + usd(total) + ", and you have " + usd(S.cash) + ".", "bad");
   }
-  function paid(S) { S.rentMissed = 0; crew(S).forEach(p => { p.missed = 0; mood(S, p, 3, "Paid on time"); }); }
+  const eaten = S => { S.larder = larder(S); S.larder.owed = { food: 0, water: 0 }; };
+  // If you can't pay for what your people ate, nobody sells you a full week.
+  const cantFeed = (S, how) => { const b = S.bills; return (how === "wages" ? S.cash - b.wages : S.cash) < (b.kept || 0); };
+  function unfed(S, final) { if (final) return; S.larder.hungry = S.day + nextBill(S); crew(S).forEach(p => hunger(S, p, -R.unfedMood, "You couldn't pay to feed them")); say(S, "You couldn't pay for all the food and water. Everyone is on short rations until the next bills" + (crew(S).length ? ", and your people's mood has dropped badly." : "."), "bad"); }
+  function paid(S) { eaten(S); S.rentMissed = 0; crew(S).forEach(p => { p.missed = 0; mood(S, p, 3, "Paid on time"); }); }
   function payBills(S, how) {
-    const b = S.bills, rest = b.total - b.wages, final = b.final; let late = how === "wages"; S.bills = null;
-    if (how === "wages" && S.cash >= b.wages) { cash(S, -b.wages, "Wages"); crew(S).forEach(p => p.missed = 0); S.rentMissed++; const left = Math.min(S.cash, rest); cash(S, -Math.min(left, R.upkeepPerPerson * alive(S).length), "Food and ammo"); say(S, crew(S).length ? "You paid your people, but not the landlord." : "You didn't pay the landlord.", "bad"); repossess(S); }
-    else { const pay = Math.min(S.cash, rest), k = Math.max(0, S.cash - rest) / Math.max(1, b.wages); if (S.cash < rest) { S.rentMissed++; late = true; repossess(S); } else S.rentMissed = 0; cash(S, -Math.min(S.cash, b.total), "What you could pay"); crew(S).forEach(p => { p.missed++; mood(S, p, (p.flaw === "greedy" ? -26 : -16) * (1 - k) * (p.missed > 1 ? 1.4 : 1), "Wasn't paid"); }); say(S, crew(S).length ? "You couldn't pay your people" + (k > 0 ? " in full." : ".") : "You couldn't pay the bills.", "bad"); }
+    const b = S.bills, rest = b.total - b.wages, final = b.final; let late = how === "wages", hungry = false; S.bills = null;
+    if (how === "wages" && S.cash >= b.wages) { cash(S, -b.wages, "Wages"); crew(S).forEach(p => p.missed = 0); S.rentMissed++; const left = Math.min(S.cash, rest), kept = b.kept || 0; cash(S, -Math.min(left, kept), "Food, water and ammo"); eaten(S); if (left < kept) hungry = true; say(S, crew(S).length ? "You paid your people, but not the landlord." : "You didn't pay the landlord.", "bad"); repossess(S); }
+    else { eaten(S); if (S.cash < (b.kept || 0)) hungry = true; const pay = Math.min(S.cash, rest), k = Math.max(0, S.cash - rest) / Math.max(1, b.wages); if (S.cash < rest) { S.rentMissed++; late = true; repossess(S); } else S.rentMissed = 0; cash(S, -Math.min(S.cash, b.total), "What you could pay"); crew(S).forEach(p => { p.missed++; mood(S, p, (p.flaw === "greedy" ? -26 : -16) * (1 - k) * (p.missed > 1 ? 1.4 : 1), "Wasn't paid"); }); say(S, crew(S).length ? "You couldn't pay your people" + (k > 0 ? " in full." : ".") : "You couldn't pay the bills.", "bad"); }
+    if (hungry) unfed(S, final);
     if (final) return settle(S);
     if (S.rentMissed >= 2) broke(S, "rent"); else if (late) say(S, "You have one week to pay the landlord. If you miss the rent again, you could lose the company.", "bad");
     if (!S.last && !S.over) event(S);
@@ -1139,6 +1203,8 @@ function build(SHEETS, C) {
     if (what === "home") { if (S.actions > 0 || S.extra) return no("Not now."); endHalf(S); return yes(); }
     if (what === "rest") { if (S.extra) return no("There's no time left."); return yes(rest(S)); }
     if (what === "pay") { const n = Math.min(Math.round(x.n || 0), S.debt); if (S.debt <= 0) return no("You don't owe anything."); if (!(n > 0)) return no("How much?"); if (S.cash < n) return no("You can't afford it."); cash(S, -n, "Paid toward the debt"); S.debt -= n; if (S.debt <= 0) say(S, "The debt is paid off. You can stop here, or keep going until day " + R.days + ".", "good"); return yes(S.debt > 0 ? "You owe " + usd(S.debt) + " now." : "The debt is paid off."); }
+    if (what === "stock") { const g = x.g; if (!GOODS.includes(g)) return no("Buy what?"); if (full(S, g)) return no("You have no room for more."); const c = weekCost(S, g); if (S.cash < c) return no("You can't afford it."); S.larder = larder(S); cash(S, -c, "A week of " + g); S.larder.have[g] += alive(S).length * 7; return yes(); }
+    if (what === "rations") { if (larder(S).hungry > S.day) return no("You can't get more until the next bills."); S.larder = larder(S); S.larder.short = !!x.short; return yes(x.short ? "Everyone is on short rations." : "Everyone gets full meals again."); }
     if (what === "finish") { if (S.debt > 0) return no("You still owe money."); end(S, true, "You paid off the debt, and stopped on day " + S.day + "."); return yes(); }
     if (what === "end") { if (S.extra) { end(S, false, "You couldn't pay the debt."); return yes(); } endHalf(S); return yes(); }
     if (what === "create") {
@@ -1181,7 +1247,7 @@ function build(SHEETS, C) {
     // When the water comes. Early enough to matter, and never too late to recover from.
     const mid = Math.round(R.days * 0.3), kind = () => next(S) < R.floodStorm ? "storm" : "tide"; if (next(S) < R.floodFirst) S.floods.push({ day: mid + Math.floor(next(S) * 6), kind: kind() }); if (next(S) < R.floodSecond) S.floods.push({ day: Math.round(R.days * 0.66) + Math.floor(next(S) * 5), kind: kind() });
     return S; }
-  return { nextBill, home, wet, floodName, soaked, N, C, newGame: newWrapped, act, blocked, danger, reasons, odds, bleed, color, points, eventView, billList, billTotal, feeOf, priceOf, canBuy, clinicCost, amendsCost, goalNow, trustWord, heatWord, effective, who, crew, alive, ready, isKnown, canGoNow, holds, cityShare, enemies, perk, areaPerk, week, clone, tidy, usd, article, list, served, mission0: C, ST, load, cyber, derived, parts, wears, needXp, noFit, leave, canSlipOut, goalBlocked, lastJob, convert, lastStep, words, kindWords: j => C.lines[C.kinds[j.type]], power, chance, skillNow, SKN, SK, FI, AI, nm, fill, makeMission, auto, next, twistOf: id => C.twists.find(t => t.id === id) };
+  return { GOODS, cantFeed, market, larder, short, daysHeld, weekCost, full, keep, nextBill, home, wet, floodName, soaked, N, C, newGame: newWrapped, act, blocked, danger, reasons, odds, bleed, color, points, eventView, billList, billTotal, feeOf, priceOf, canBuy, clinicCost, amendsCost, goalNow, trustWord, heatWord, effective, who, crew, alive, ready, isKnown, canGoNow, holds, cityShare, enemies, perk, areaPerk, week, clone, tidy, usd, article, list, served, mission0: C, ST, load, cyber, derived, parts, wears, needXp, noFit, leave, canSlipOut, goalBlocked, lastJob, convert, lastStep, words, kindWords: j => C.lines[C.kinds[j.type]], power, chance, skillNow, SKN, SK, FI, AI, nm, fill, makeMission, auto, next, twistOf: id => C.twists.find(t => t.id === id) };
 }
 build.addSheets = addSheets;
 if (typeof module !== "undefined") module.exports = build; else root.buildEngine = build;
@@ -1520,7 +1586,7 @@ function jobCard(j) {
 // Day or night, and what that changes. Two halves to a day, each with its own actions.
 function halfNote() {
   const R = E.N.R, k = t => S.jobs.filter(j => j.time === t).length, wait = S.half ? k("day") : k("night"), w = wait ? ` ${plural(wait, "job")} on offer ${wait > 1 ? "are" : "is"} for ${S.half ? "the daytime" : "night"} only.` : "";
-  return `<div class="halfnote"><b>${S.half ? "It's night" : "It's daytime"}</b><p>${S.half ? "Stealth is easier after dark, and going in loud is harder. Anyone who doesn't work tonight gets a good rest, and loses much more fatigue than by day." + (S.day < R.days ? " You get new actions in the morning." : " This is the last night.") : `You get ${plural(R.actions, "action")} by day and ${R.actions} more at night. Stealth is easier after dark.`}${w}</p></div>`;
+  return `<div class="halfnote"><b>${S.half ? "It's night" : "It's daytime"}</b><p>${S.half ? "Stealth is easier after dark, and going in loud is harder. Anyone who doesn't work tonight gets a good rest, and loses much more fatigue than by day." + (E.short(S) ? " Short rations weaken it." : "") + (S.day < R.days ? " You get new actions in the morning." : " This is the last night.") : `You get ${plural(R.actions, "action")} by day and ${R.actions} more at night. Stealth is easier after dark.`}${w}</p></div>`;
 }
 // The water: what's coming, how bad, and until when.
 function flood() { const F = S.flood; if (!F) return S.dryUntil >= S.day ? `<div class="note"><b>After the flood</b><p>Recruits will join for ${Math.round(E.N.R.floodHire * 100)}% less until day ${S.dryUntil}.</p></div>` : ""; const big = F.kind === "storm", home = S.base === "stacks"; return `<div class="note"><b>${F.on ? "The Stacks are flooded" : "Flood warning for the Stacks"}</b><p>Danger: ${col(big ? "red" : "yellow")}. ${F.on ? `The water should be gone on day ${F.until}. Only flood jobs are on offer there.` : `${esc(E.floodName(F.kind))} hits on day ${F.day}. Any jobs still on offer there will be canceled.`}${home ? (F.on ? (E.soaked(S) ? " Your base is flooded, so you have one action fewer each morning." : "") : F.ready ? " Your base is ready for it." : " Your base isn't ready for it.") : ""}</p></div>`; }
@@ -1530,7 +1596,20 @@ function debt() {
   const bill = E.billTotal(S), safe = Math.min(S.debt, Math.floor((S.cash - bill) / 10) * 10), w = E.nextBill(S), last = S.day + w > R.days, l = [500, 1000].filter(n => n < S.debt).map(n => btn("pay", "Pay " + money(n), { n }, "", S.cash < n ? "You can't afford it" : "")); if (safe >= 50 && safe < S.debt && ![500, 1000].includes(safe)) l.push(btn("pay", "Pay " + money(safe) + " and keep enough for the bills", { n: safe })); if (S.cash >= S.debt) l.push(btn("pay", "Pay it all off (" + money(S.debt) + ")", { n: S.debt }, "go"));
   return `<h2 id="debt" style="margin-top:18px">The debt</h2><p>You owe ${money(S.debt)}. ${last ? `It has to be paid by the end of day ${R.days}.` : `It grows by ${Math.round(R.interest * 100)}% every time the bills are due, next on day ${S.day + w}.`}</p><div class="wrap">${l.join("")}</div>`;
 }
-function jobs() { const a = S.actions < 1 ? "No actions left" : "", R = E.N.R, cs = E.crew(S).filter(p => !p.away).length; return `<div class="stack">${halfNote()}${whatsNew()}${flood()}${S.jobs.length ? S.jobs.map(jobCard).join("") : `<p>No jobs on offer${S.day >= R.days ? ", and no more are coming" : " right now. You can rest until one comes in"}.</p>`}${S.grow === undefined ? "" : debt()}<h2 style="margin-top:18px">Other actions</h2><div class="wrap">${btn("odd", "Do odd jobs for the rest of the " + (S.half ? "night" : "day") + " (" + tint("+" + money(R.oddJobPay * S.actions), 1) + ")", null, "", a)}${btn("low", "Lie low for the rest of the " + (S.half ? "night" : "day") + " (" + tint("-" + Math.min(Math.round(S.heat), Math.round(R.lieLowHeat * S.actions * (E.perk(S, "safehouse") || 1))) + " heat", 1) + ")", null, "", a || (S.heat < 1 ? "You have no heat to lose" : ""))}${btn("night", "Give everyone a night off (" + money(45 * cs) + ", 1 action)", null, "", a || (!cs ? "There's nobody to give it to" : S.cash < 45 * cs ? "You can't afford it" : ""))}</div><p class="dim">These don't use up an action:</p><div class="wrap">${btn("borrow", "Borrow $1,000 from the Tally (" + tint("adds $1,400 to your debt", -1) + ")", null, "", S.loans >= 3 ? "They won't lend you any more" : S.trust.tally <= -40 || S.out.tally ? "They refuse to deal with you" : "")}${S.heat >= 1 ? btn("bribe", "Bribe an official (" + money(Math.min(R.bribeHeat, S.heat) * R.bribeCost) + ", " + tint("-" + Math.round(Math.min(R.bribeHeat, S.heat)) + " heat", 1) + ")", null, "", S.cash < Math.min(R.bribeHeat, S.heat) * R.bribeCost ? "You can't afford it" : "") : ""}</div></div>`; }
+// What the next bills are made of. The food and water part is what's been eaten so far, plus the days left at today's prices.
+function nextBills() {
+  const w = E.nextBill(S), l = E.billList(S), pay = E.crew(S).reduce((s, p) => s + p.wage, 0), rows = [["Wages", pay]].concat(l.filter(x => !E.crew(S).some(p => p.name === x[0]))).filter(x => x[1] || x[0] !== "Wages");
+  return `<h2 id="bills" style="margin-top:18px">The next bills</h2><p>${S.day === E.N.R.days ? "Due tonight." : `Due in ${plural(w, "day")}. The cost of food and water is an estimate, because prices can change before then.`}</p><div>${rows.map(x => `<p class="row"><span>${esc(x[0])}</span><b>${money(x[1])}</b></p>`).join("")}<p class="row total"><span>Total</span><b>${money(E.billTotal(S))}</b></p></div>`;
+}
+// Food and water: what each costs today and why, what's in storage, and the two choices.
+function pantry() {
+  const R = E.N.R, n = E.alive(S).length, L = E.larder(S), broke = L.hungry > S.day, F = S.flood, pc = x => Math.round(x * 100) + "%";
+  const row = g => { const m = E.market(S, g), d = E.daysHeld(S, g), c = E.weekCost(S, g), W = g === "food" ? "Food" : "Water";
+    return `<div class="term pantry"><div><b>${W}: ${money(m.price)} a person each week</b>${eff([m.way ? [(m.way > 0 ? "More" : "Less") + " than the usual " + money(m.usual), -m.way] : null])}${m.way ? "" : `<p class="dim">The usual price.</p>`}${m.why ? `<p>${esc(m.why)}</p>` : ""}<p class="dim">${d ? `You have enough ${g} in storage for ${plural(d, "day")}.` : `You have no ${g} in storage.`}</p></div>${btn("stock", `Buy a week of ${g} (${money(c)})`, { g }, "", E.full(S, g) ? "You have no room for more" : S.cash < c ? "You can't afford it" : "")}</div>`; };
+  return `<h2 id="food" style="margin-top:18px">Food and water</h2><p>Your people eat and drink every day, and the cost goes on your bills. ${n > 1 ? `You're feeding ${n} people, counting yourself.` : "You're only feeding yourself."} If a price is low, you can buy ahead.</p>${F && !F.on ? `<p>${tint(`Food and water will cost more once the Stacks flood on day ${F.day}.`, -1)}</p>` : ""}${row("food")}${row("water")}
+  ${broke ? `<p class="bad">You couldn't pay for all the food and water, so everyone is on short rations until day ${L.hungry}. They tire faster, sleep badly, and lose mood every night. You can still raise their mood, such as with a night off.</p>` : L.short ? `<p class="bad">Everyone is on short rations. They tire faster, sleep badly, and lose mood every night.</p>${btn("rations", "Go back to full meals", { short: false })}` : btn("rations", `Put everyone on short rations<small>${eff([[`They eat and drink ${pc(1 - R.shortEats)} less`, 1], [`A night's rest takes away ${pc(R.shortSleep)} less fatigue`, -1], [`Missions tire everyone ${pc(R.shortTires)} more`, -1], ["Everyone's mood drops every night", -1]])}</small>`, { short: true }, "choice")}`;
+}
+function jobs() { const a = S.actions < 1 ? "No actions left" : "", R = E.N.R, cs = E.crew(S).filter(p => !p.away).length; return `<div class="stack">${halfNote()}${whatsNew()}${flood()}${S.jobs.length ? S.jobs.map(jobCard).join("") : `<p>No jobs on offer${S.day >= R.days ? ", and no more are coming" : " right now. You can rest until one comes in"}.</p>`}${S.grow === undefined ? "" : debt()}${nextBills()}${pantry()}<h2 style="margin-top:18px">Other actions</h2><div class="wrap">${btn("odd", "Do odd jobs for the rest of the " + (S.half ? "night" : "day") + " (" + tint("+" + money(R.oddJobPay * S.actions), 1) + ")", null, "", a)}${btn("low", "Lie low for the rest of the " + (S.half ? "night" : "day") + " (" + tint("-" + Math.min(Math.round(S.heat), Math.round(R.lieLowHeat * S.actions * (E.perk(S, "safehouse") || 1))) + " heat", 1) + ")", null, "", a || (S.heat < 1 ? "You have no heat to lose" : ""))}${btn("night", "Give everyone a night off (" + money(45 * cs) + ", 1 action)", null, "", a || (!cs ? "There's nobody to give it to" : S.cash < 45 * cs ? "You can't afford it" : ""))}</div><p class="dim">These don't use up an action:</p><div class="wrap">${btn("borrow", "Borrow $1,000 from the Tally (" + tint("adds $1,400 to your debt", -1) + ")", null, "", S.loans >= 3 ? "They won't lend you any more" : S.trust.tally <= -40 || S.out.tally ? "They refuse to deal with you" : "")}${S.heat >= 1 ? btn("bribe", "Bribe an official (" + money(Math.min(R.bribeHeat, S.heat) * R.bribeCost) + ", " + tint("-" + Math.round(Math.min(R.bribeHeat, S.heat)) + " heat", 1) + ")", null, "", S.cash < Math.min(R.bribeHeat, S.heat) * R.bribeCost ? "You can't afford it" : "") : ""}</div></div>`; }
 function hire() { return `<div class="stack">${S.candidates.length ? S.candidates.map(p => { const f = E.feeOf(S, p); return `<div class="job"><div class="person" style="border:0;padding:0">${face(p.id)}<div class="stack"><div class="row"><h3>${esc(p.name)}</h3><span>${money(f)} now, ${money(p.wage)} a week</span></div><p>"${esc(CONTENT.voices[p.id].hire)}"</p>${skills(p)}${stats(p)}${traits(p)}<p class="dim">Likes ${esc(E.nm(E.N.P[p.id].likes))}. Can't stand ${esc(E.nm(E.N.P[p.id].hates))}. From ${esc(E.N.A[E.N.P[p.id].home].name)}.</p>${btn("hire", "Hire", { id: p.id }, "go", S.cash < f ? "You can't afford it" : E.crew(S).length >= 7 ? "No room" : "")}</div></div></div>`; }).join("") : "<p>No recruits available right now.</p>"}${btn("look", S.candidates.length ? "Replace these with other recruits (1 action)" : "Look for recruits (1 action)", null, "", S.actions < 1 ? "No actions left" : !S.pool.length ? "There's nobody new" : "")}<p class="dim">New recruits arrive every week.</p></div>`; }
 const bonus = g => E.SK.filter(s => g[s]).map(s => tint((g[s] > 0 ? "+" : "") + g[s] + " " + SKW[s].toLowerCase(), g[s])).concat(g.armor ? [tint("makes hits less serious", 1)] : [], g.load ? ["takes " + g.load + " cyber capacity"] : []).join(", ");
 function shop() {
@@ -1557,7 +1636,7 @@ function outcome() { const o = ui.out; return `<div class="stack"><h2>What happe
 function whatsNew() { const l = S.log.filter(x => x.d === S.day && x.h === S.half && ["bad", "dead", "good", "news"].includes(x.k) && !/^(Mission|Left the mission|Gave up the job|Sold out)/.test(x.t)).slice(-6); return l.length ? `<div class="note"><b>${S.half ? "Tonight" : "Today"}</b>${l.map(x => `<p class="${x.k === "good" ? "good" : x.k === "news" ? "" : "bad"}">${esc(x.t)}</p>`).join("")}</div>` : ""; }
 function blockView(b) {
   if (b === "event") { const v = E.eventView(S); return `<div class="stack"><h2>${{ city: "In the city", area: "In the neighborhood", company: "In the company" }[v.kind]}</h2><p style="font-size:19px">${esc(v.text)}</p>${v.choices.map((c, i) => btn("event", `${esc(c.label)}<small>${c.risk ? `<span class="ef">Danger: ${col(c.risk)}</span>` : ""}${c.bits.length ? eff(c.bits.map((t, k) => [t, c.tones[k]])) : c.risk ? "" : "Nothing changes."}</small>`, { i }, "choice", c.can ? "" : c.why)).join("")}</div>`; }
-  if (b === "bills") { const B = S.bills; return `<div class="stack"><h2>You can't pay the bills</h2><p>You owe ${money(B.total)} this week, but you only have ${money(S.cash)}.</p>${E.billList(S).map(l => `<p class="row"><span>${esc(l[0])}</span><b>${money(l[1])}</b></p>`).join("")}${btn("borrow", `Borrow $1,000 from the Tally<small>${eff([["+$1,000", 1], ["The debt goes up $1,400", -1]])}</small>`, null, "choice", S.loans >= 3 ? "They won't lend you any more" : S.trust.tally <= -40 || S.out.tally ? "They refuse to deal with you" : "")}${btn("bills", `Pay your people first<small>${eff([["Your people get paid", 1], ["You miss the rent. " + (S.rentMissed ? "That's the second time, so you could lose the company" : "Miss it twice in a row and you could lose the company"), -1]])}</small>`, { how: "wages" }, "choice", S.cash < B.wages ? "Not enough for the wages" : "")}${btn("bills", S.cash < B.total - B.wages ? `Pay what you can<small>${eff([["Your people get nothing", -1], ["It won't cover the rent." + (S.rentMissed ? " That's the second time, so you could lose the company" : ""), -1]])}</small>` : `Pay the rent first<small>${eff([["The rent gets paid", 1], ["Your people get whatever is left, and their mood will drop", -1]])}</small>`, { how: "rent" }, "choice")}</div>`; }
+  if (b === "bills") { const B = S.bills, hungry = how => E.cantFeed(S, how) ? [["You can't pay for all the food and water, so everyone goes on short rations", -1], ["Everyone's mood drops a lot", -1]] : []; return `<div class="stack"><h2>You can't pay the bills</h2><p>You owe ${money(B.total)} this week, but you only have ${money(S.cash)}.</p>${E.billList(S).map(l => `<p class="row"><span>${esc(l[0])}</span><b>${money(l[1])}</b></p>`).join("")}${btn("borrow", `Borrow $1,000 from the Tally<small>${eff([["+$1,000", 1], ["The debt goes up $1,400", -1]])}</small>`, null, "choice", S.loans >= 3 ? "They won't lend you any more" : S.trust.tally <= -40 || S.out.tally ? "They refuse to deal with you" : "")}${btn("bills", `Pay your people first<small>${eff([["Your people get paid", 1], ["You miss the rent. " + (S.rentMissed ? "That's the second time, so you could lose the company" : "Miss it twice in a row and you could lose the company"), -1], ...hungry("wages")])}</small>`, { how: "wages" }, "choice", S.cash < B.wages ? "Not enough for the wages" : "")}${btn("bills", S.cash < B.total - B.wages ? `Pay what you can<small>${eff([["Your people get nothing", -1], ["It won't cover the rent." + (S.rentMissed ? " That's the second time, so you could lose the company" : ""), -1], ...hungry("rent")])}</small>` : `Pay the rent first<small>${eff([["The rent gets paid", 1], ["Your people get whatever is left, and their mood will drop", -1]])}</small>`, { how: "rent" }, "choice")}</div>`; }
   const rent = S.last.why === "rent", R = E.N.R; return `<div class="stack"><h2>Your last chance</h2><p style="font-size:19px">${rent ? "The landlord has changed the locks. You need money now, or the company is finished." : `The debt is ${money(S.debt)} and you have ${money(S.cash)}. The collectors are at the door.`}</p>${rent ? btn("last", `Take a dangerous loan<small>${eff([["+" + money(R.loanCash), 1], ["The debt goes up " + money(R.loanDebt), -1]])}</small>`, { how: "loan" }, "choice") : ""}${btn("last", `Take the job nobody else will take<small><span class="ef">Danger: ${(d => colors(d.lo, d.hi))((j => E.danger(S, j, best3(j, "loud"), "loud", 900))(E.lastJob(S, "blocks")))} with your best squad</span>${eff([["It pays " + money(R.lastJobPay), 1], !rent && S.cash + R.lastJobPay < S.debt && ["That won't be enough to clear the debt", -1], ["Fail it and it's over", -1]])}</small>`, { how: "job" }, "choice")}${btn("last", `Give up the company<small>${eff([["The game ends here", -1]])}</small>`, { how: "no" }, "choice")}</div>`;
 }
 const goalText = (d, g, on) => esc(E.fill(on ? d.active : d.text, { target: g.target, days: g.days, day: g.day }));
@@ -1575,7 +1654,7 @@ function right() { const g = S.goal && E.goalNow(S), d = g && E.C.goals.find(q =
 // ---------- whole page ----------
 function head() {
   const R = E.N.R, w = E.nextBill(S), bill = E.billTotal(S), sun = [`<svg width="24" height="24" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#cdd6e6" d="M3 1h3v1H5v4h2v1H3V6H2V2h1z"/></svg>`, `<svg width="24" height="24" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f0c987" d="M3 2h2v1h1v2H5v1H3V5H2V3h1zM3 0h2v1H3zM3 7h2v1H3zM0 3h1v2H0zM7 3h1v2H7z"/></svg>`];
-  return `<header class="sky"><span class="when"><span class="dn" aria-hidden="true"><i class="${S.half ? "" : "on"}">${sun[1]}</i><i class="${S.half ? "on" : ""}">${sun[0]}</i></span>${S.half ? "Night" : "Day"} ${S.day} of ${R.days}</span><span class="cash">${money(S.cash)}</span><span>Bills ${money(bill)} <span class="dim">${S.day === R.days ? "tonight" : "in " + plural(w, "day")}</span></span><span>${S.debt <= 0 ? "Debt paid off</span>" : (S.over || E.blocked(S) || needsCaptain() || S.grow === undefined ? `Debt ${money(S.debt)}` : btn("todebt", `Debt ${money(S.debt)}`, null, "plain")) + ` <span class="dim">by day ${R.days}</span></span>`}<span>Heat ${Math.round(S.heat)}, ${E.heatWord(S.heat).toLowerCase()}<span class="heat"><i style="width:${S.heat}%"></i>${[R.heatWatched, R.heatWanted, R.heatHunted].map(x => `<b style="left:${x}%"></b>`).join("")}</span></span><span class="pips" aria-label="${plural(S.actions, "action")} left">${Array.from({ length: Math.max(R.actions, S.actions) }, (_, i) => `<i class="${i < S.actions ? "on" : ""}"></i>`).join("")}<span class="txt"> ${plural(S.actions, "action")} left</span></span><span class="sp"></span>${btn("view", "Numbers", { v: "nums" }, "plain")}${btn("view", "Menu", { v: "start" }, "plain")}${S.over || E.blocked(S) || ui.result || ui.out || needsCaptain() ? "" : (S.extra ? "" : btn("rest", "Rest until needed").replace("<button", `<button title="Time passes until something needs you: a new job, the bills, a warning, or everyone being rested"`)) + (S.extra ? ui.quit ? `<span>This ends the company.</span>${btn("askquit", "Keep going", { on: false })}${btn("end", "Yes, give up", null, "danger")}` : btn("askquit", "Give up the company", { on: true }, "danger") : btn("end", S.half ? S.day >= R.days ? "End the last night" : "End the night, start day " + (S.day + 1) : `End the day<span class="next">, start the night</span>`, null, "go"))}</header>`;
+  return `<header class="sky"><span class="when"><span class="dn" aria-hidden="true"><i class="${S.half ? "" : "on"}">${sun[1]}</i><i class="${S.half ? "on" : ""}">${sun[0]}</i></span>${S.half ? "Night" : "Day"} ${S.day} of ${R.days}</span><span class="cash">${money(S.cash)}</span><span>${S.over || E.blocked(S) || needsCaptain() ? `Bills ${money(bill)}` : btn("tobills", `Bills ${money(bill)}`, null, "plain")} <span class="dim">${S.day === R.days ? "tonight" : "in " + plural(w, "day")}</span></span><span>${S.debt <= 0 ? "Debt paid off</span>" : (S.over || E.blocked(S) || needsCaptain() || S.grow === undefined ? `Debt ${money(S.debt)}` : btn("todebt", `Debt ${money(S.debt)}`, null, "plain")) + ` <span class="dim">by day ${R.days}</span></span>`}<span>Heat ${Math.round(S.heat)}, ${E.heatWord(S.heat).toLowerCase()}<span class="heat"><i style="width:${S.heat}%"></i>${[R.heatWatched, R.heatWanted, R.heatHunted].map(x => `<b style="left:${x}%"></b>`).join("")}</span></span><span class="pips" aria-label="${plural(S.actions, "action")} left">${Array.from({ length: Math.max(R.actions, S.actions) }, (_, i) => `<i class="${i < S.actions ? "on" : ""}"></i>`).join("")}<span class="txt"> ${plural(S.actions, "action")} left</span></span><span class="sp"></span>${btn("view", "Numbers", { v: "nums" }, "plain")}${btn("view", "Menu", { v: "start" }, "plain")}${S.over || E.blocked(S) || ui.result || ui.out || needsCaptain() ? "" : (S.extra ? "" : btn("rest", "Rest until needed").replace("<button", `<button title="Time passes until something needs you: a new job, the bills, a warning, or everyone being rested"`)) + (S.extra ? ui.quit ? `<span>This ends the company.</span>${btn("askquit", "Keep going", { on: false })}${btn("end", "Yes, give up", null, "danger")}` : btn("askquit", "Give up the company", { on: true }, "danger") : btn("end", S.half ? S.day >= R.days ? "End the last night" : "End the night, start day " + (S.day + 1) : `End the day<span class="next">, start the night</span>`, null, "go"))}</header>`;
 }
 function render() {
   const app = document.getElementById("app"), a = document.activeElement, fk = a && a.dataset ? a.dataset.act + (a.dataset.x || "") : "", sc = [...document.querySelectorAll("main>section")].map(s => s.scrollTop); let h = "";
@@ -1606,8 +1685,9 @@ function record() {
 }
 let lastT = Date.now(); function note(what, x) { const n = Date.now(), d = n - lastT; lastT = n; rec.ms += Math.min(d, 120000); rec.acts.push([S.day, S.half, Math.round(d / 1000), what, x || 0]); }
 function fresh() { ui.cr = { name: "", look: newLook(), bg: "drifter", base: "blocks", st: {} }; rec = { at: new Date().toLocaleString("en-US"), ms: 0, acts: [], nums: copy(nums) }; engine(nums); S = E.newGame((Math.random() * 1e9) | 0); Object.assign(ui, { tab: "jobs", job: 0, view: "game", result: null, out: null, sure: false, who: "", fac: "", train: [], top: true }); lastT = Date.now(); keep(); }
+function jump(id) { ui.tab = "jobs"; ui.job = 0; setTimeout(() => { const d = document.getElementById(id); if (d) d.scrollIntoView({ block: "start" }); }, 0); }
 function go(act, x) {
-  const local = { tab: () => { ui.tab = x.t; ui.top = true; }, who: () => { ui.who = ui.who === x.id ? "" : x.id; ui.firing = ""; }, askfire: () => { ui.firing = x.id; }, fac: () => ui.fac = ui.fac === x.f ? "" : x.f, sheet: () => ui.sheet = x.s, skill: () => ui.skill = x.s, close: () => { ui.result = null; ui.top = true; if (S.back && !S.extra && !E.blocked(S)) { E.act(S, "home"); ui.tab = "jobs"; ui.job = 0; ui.train = ui.train.filter(i => { const p = E.who(S, i); return p && E.ready(p); }); note("home"); } keep(); }, ack: () => { ui.out = null; ui.top = true; keep(); }, todebt: () => { ui.tab = "jobs"; ui.job = 0; setTimeout(() => { const d = document.getElementById("debt"); if (d) d.scrollIntoView({ block: "start" }); }, 0); }, record,
+  const local = { tab: () => { ui.tab = x.t; ui.top = true; }, who: () => { ui.who = ui.who === x.id ? "" : x.id; ui.firing = ""; }, askfire: () => { ui.firing = x.id; }, fac: () => ui.fac = ui.fac === x.f ? "" : x.f, sheet: () => ui.sheet = x.s, skill: () => ui.skill = x.s, close: () => { ui.result = null; ui.top = true; if (S.back && !S.extra && !E.blocked(S)) { E.act(S, "home"); ui.tab = "jobs"; ui.job = 0; ui.train = ui.train.filter(i => { const p = E.who(S, i); return p && E.ready(p); }); note("home"); } keep(); }, ack: () => { ui.out = null; ui.top = true; keep(); }, todebt: () => jump("debt"), tobills: () => jump("bills"), record,
     view: () => { ui.view = x.v; ui.sure = false; ui.about = false; if (x.v === "map") { ui.place = ""; CITY.start(); } }, about: () => { ui.about = x.on; }, place: () => { ui.place = x.a; }, openjob: () => { ui.view = "game"; ui.tab = "jobs"; ui.top = true; local.open(); setTimeout(() => { const j = document.querySelector(".job .gobar"), m = document.querySelector("#phonebar [data-pane=\"1\"]"); if (m) m.click(); if (j) j.closest(".job").scrollIntoView({ block: "start" }); }, 0); }, askquit: () => ui.quit = x.on, fresh: () => { if (S && !S.over && !(x && x.yes)) ui.sure = true; else fresh(); },
     open: () => { const j = S.jobs.find(q => q.id === x.id); ui.job = j ? j.id : 0; if (j) { const T = E.N.J[j.type]; ui.plan = T.best === "loud" || !T.quiet ? "loud" : "quiet"; ui.team = best3(j, ui.plan); ui.terms = { pay: 0, loot: 0, cover: 0 }; } },
     team: () => { if (ui.team.includes(x.id)) ui.team = ui.team.filter(i => i !== x.id); else if (ui.team.length < 4) ui.team.push(x.id); else toast("Four people is a full squad."); fit(); }, plan: () => ui.plan = x.p, term: () => ui.terms[x.k] = Math.max(0, ui.terms[x.k] + x.d),
@@ -1646,8 +1726,8 @@ let was = key(), job = 0; const look = () => { const S = M.state(), now = key();
   if (M.ui.job !== job) { job = M.ui.job; const g = job && document.querySelector(".job .gobar"); if (g) { const s = g.closest("section"); s.scrollTop += g.closest(".job").getBoundingClientRect().top - s.getBoundingClientRect().top - 10; } }
   p ? all[1].setAttribute("aria-label", "People, points to spend") : all[1].removeAttribute("aria-label"); };
 bar.addEventListener("click", e => { const b = e.target.closest("[data-pane]"); if (b) pick(b.dataset.pane); });
-// Before the game's own click, so its jump to the debt lands on a part you can see.
-document.addEventListener("click", e => { if (e.target.closest('[data-act="todebt"]')) pick(1); }, true);
+// Before the game's own click, so its jump to the debt or the bills lands on a part you can see.
+document.addEventListener("click", e => { if (e.target.closest('[data-act="todebt"],[data-act="tobills"]')) pick(1); }, true);
 new MutationObserver(look).observe(app, { childList: true }); pick(1); look();
 })();
 </script>
