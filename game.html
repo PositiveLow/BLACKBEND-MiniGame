@@ -34,7 +34,7 @@ main{display:grid;grid-template-columns:minmax(230px,310px) minmax(0,1fr) minmax
 .person{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.person svg{width:56px;height:56px;display:block}.person.gone{opacity:.55}
 .name{padding:0;border:0;background:none;font-size:17px;font-weight:600}.name:hover{color:var(--lamp)}
 .lb{display:grid;grid-template-columns:58px 1fr;align-items:center;font-size:14px;color:var(--dim)}.bar{height:8px;background:var(--deep);position:relative}.bar i{display:block;height:100%}
-.skills{display:flex;gap:10px;font-size:15px;flex-wrap:wrap}.skills b{font-weight:600}
+.skills{display:flex;gap:0 10px;font-size:15px;flex-wrap:wrap}.skills b{font-weight:600}
 .more{grid-column:1/-1;background:var(--panel);padding:10px 12px}
 .job{background:var(--panel);padding:12px 14px;border-left:7px solid var(--line)}.job.green{border-color:var(--green)}.job.yellow{border-color:var(--yellow)}.job.red{border-color:var(--red)}
 .c-green{color:var(--green);font-weight:600}.c-yellow{color:var(--yellow);font-weight:600}.c-red{color:var(--red);font-weight:600}
@@ -44,7 +44,7 @@ button[aria-pressed=true]:disabled{opacity:1}
 @media(max-width:1250px){body{font-size:15px}.heat,.pips .txt{display:none}@media(min-width:901px){main{grid-template-columns:235px minmax(0,1fr) 265px;gap:14px;padding:12px}}button{padding:7px 10px}.tell p{font-size:16px}header .when,header .cash{font-size:19px}header{gap:8px 16px}.person{grid-template-columns:44px 1fr}.person svg{width:44px;height:44px}.skills{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;font-size:14px}.job{padding:10px 12px}}
 .stats{margin-top:6px}.st{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);min-height:30px}.st small{grid-column:1/-1;font-size:14px;color:var(--dim)}.st small b{color:var(--ink);font-weight:600}.dv{display:inline-block;margin-right:14px}.st button{padding:1px 11px;border-color:var(--lamp)}.pm{display:flex;gap:6px}.stats.wide .st{padding:8px 0}
 .lvl{color:var(--lamp);font-size:15px;text-decoration:underline;text-underline-offset:3px}
-.maker{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}.maker .pic svg{width:150px;height:150px;display:block;margin-bottom:8px}.pickrow{display:grid;grid-template-columns:80px 1fr;gap:10px;align-items:center}.pickrow button{padding:5px 10px}.pickrow button.sw{padding:4px}.pickrow button.sw i{display:block;width:24px;height:24px}@media(max-width:1250px){.maker{grid-template-columns:96px 1fr;gap:12px}.maker .pic svg{width:96px;height:96px}.pickrow{grid-template-columns:62px 1fr}}
+.maker{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}.maker .pic svg{width:150px;height:150px;display:block;margin-bottom:8px}.pickrow{display:grid;grid-template-columns:80px 1fr;gap:10px;align-items:center}.pickrow button{padding:5px 10px}.pickrow button.sw{padding:4px;width:auto;height:auto}.pickrow button.sw i{display:block;width:24px;height:24px}@media(max-width:1250px){.maker{grid-template-columns:96px 1fr;gap:12px}.maker .pic svg{width:96px;height:96px}.pickrow{grid-template-columns:62px 1fr}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 ul.why{margin:6px 0 0;padding:0;list-style:none}ul.why li{padding-left:18px;position:relative}ul.why li:before{content:"";position:absolute;left:2px;top:9px;width:8px;height:3px;background:var(--red)}ul.why li.g:before{background:var(--green);height:8px;top:7px}
 .term{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.term .n{display:inline-block;min-width:26px;text-align:center;font-weight:600}
@@ -68,6 +68,8 @@ button.map{display:block;width:100%;padding:0;margin:8px 0;background:var(--deep
 .nums{padding:14px 18px;overflow:auto;flex:1}.nums table{border-collapse:collapse;margin-top:10px}.nums th{position:sticky;top:0;background:var(--deep);text-align:left;padding:6px 8px;border:1px solid var(--line);font-weight:600}.nums td{border:1px solid var(--line);padding:0 8px;height:36px}.nums td.n{padding:0}.nums input[type=text]{width:92px;border:0;border-radius:0;background:var(--panel);text-align:right;padding:7px 8px}.nums input.ch{background:var(--lamp);color:#1b1d27}.nums input.err{background:var(--red);color:#1b1d27}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--lamp);color:#1b1d27;padding:10px 18px;border-radius:3px;max-width:90vw}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.record { border-top: 1px solid var(--line); padding-top: 8px; }
+.scar { margin: 6px 0; }
 /* Phone layout only. Added after style.css by build-phone.js. The computer version doesn't use this file. */
 body{font-family:Bahnschrift,system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button{touch-action:manipulation}#phonebar{display:none}
@@ -108,7 +110,7 @@ button:disabled[title]:not([aria-label]):after{content:attr(title);display:block
 <script>
 // numbers.js
 // All the numbers. One sheet for each thing. The page, the made-up players and the Excel file all use these.
-// Skills run from 1 to 8. Money is in dollars.
+// Stats run from 1 to 10. Money is in dollars.
 (function (root) {
 const SHEETS = {
 Rules: { note: "The main numbers. Change the middle column.", cols: ["Name", "Value", "What it does"], rows: [
@@ -137,8 +139,8 @@ Rules: { note: "The main numbers. Change the middle column.", cols: ["Name", "Va
   ["foundOutPay", 0.7, "Share of the pay if you try stealth and get spotted"],
   ["loudAnywayPay", 0.6, "Share of the pay if the client wants stealth and you go in loud"],
   ["callOffPay", 0, "Share of the pay if you leave the mission"],
-  ["helpFromOthers", 0.35, "How much each extra person adds to a skill, next to the best one"],
-  ["luck", 1.6, "How much luck there is. Higher means skill matters less"],
+  ["helpFromOthers", 0.35, "How much each extra person adds to a step, next to the person who's best at it"],
+  ["luck", 1.6, "How much luck there is. Higher means it matters less how good your squad is"],
   ["nightQuiet", 1, "Stealth bonus at night"],
   ["nightLoud", 1, "Penalty for going in loud at night"],
   ["stealthEasier", 2.1, "How much easier each step is while nobody has spotted you"],
@@ -146,10 +148,10 @@ Rules: { note: "The main numbers. Change the middle column.", cols: ["Name", "Va
   ["missionTired", 58, "How tired a mission makes people"],
   ["restPerHalfDay", 11, "Fatigue that goes away each half-day of rest"],
   ["nightRest", 2.5, "How much better a night's rest is than half a day's. 2 is twice as good"],
-  ["tiredBad", 50, "From here, people are tired, and lose the skill below"],
-  ["badLoses", 1.5, "Skill lost when tired"],
-  ["tiredAwful", 75, "From here, people are worn out, and lose the skill below"],
-  ["awfulLoses", 3, "Skill lost when worn out"],
+  ["tiredBad", 50, "From here, people are tired, and get worse at everything by the number below"],
+  ["badLoses", 1.5, "How much worse they get when tired"],
+  ["tiredAwful", 75, "From here, people are worn out, and get worse at everything by the number below"],
+  ["awfulLoses", 3, "How much worse they get when worn out"],
   ["captainTired", 60, "From here, the captain has one action fewer the next day"],
   ["stimCost", 90, "Price of one stim"],
   ["stimNow", 45, "Fatigue a stim takes away now"],
@@ -162,6 +164,7 @@ Rules: { note: "The main numbers. Change the middle column.", cols: ["Name", "Va
   ["treatFlawLate", 1200, "Treating it after"],
   ["flawSetsIn", 9, "Days until an untreated flaw sets in"],
   ["trainCost", 80, "Training, for each person"],
+  ["trainGain", 0.34, "How far one round of training gets someone toward the next point in a stat. 1 is all the way"],
   ["trainTired", 18, "How tired training makes them"],
   ["scoutCost", 100, "Scouting a job"],
   ["oddJobPay", 60, "Odd work around the city, for each action you have left"],
@@ -186,8 +189,22 @@ Rules: { note: "The main numbers. Change the middle column.", cols: ["Name", "Va
   ["hitsMessy", 1.25, "Average number of hits when a step goes badly"],
   ["graze", 0.5, "Share of hits that are only grazes"],
   ["wound", 0.33, "Share that are wounds. The rest put someone down"],
-  ["bleedOut", 0.5, "Chance that someone who's down dies, before help"],
   ["pressOnRisk", 1.45, "How much worse that gets if you press on"],
+  ["neverSafe", 0.02, "However good someone's armor is, at least this share of hits still puts them down"],
+  ["helpMost", 0.85, "The most that medics and implants can take off the chance of dying. 0.85 is 85%"],
+  ["scarDown", 0.6, "Chance of a lasting scar once a wound heals, if it put them down"],
+  ["scarWound", 0.25, "The same chance, if they were shot but stayed on their feet"],
+  ["scarDoctor", 0.5, "What a doctor does to that chance. 0.5 cuts it in half"],
+  ["scarMost", 2, "The most harmful scars one person can have. Grit doesn't count"],
+  ["traumaDown", 0.25, "Chance of trauma after going down on a mission and living"],
+  ["traumaSaw", 0.2, "Chance of trauma after seeing someone on the squad die"],
+  ["gritDown", 0.25, "Chance of grit after going down on a mission and living"],
+  ["panicMood", 25, "Below this mood, someone with ordinary Nerve might panic when a squadmate goes down"],
+  ["nerveSteadies", 3, "How much lower someone's mood can fall before they might panic, for each point of Nerve over 5"],
+  ["traumaPanics", 60, "The same, for someone with trauma"],
+  ["traumaEased", 40, "The same, once their trauma has been treated"],
+  ["traumaCost", 300, "Treating someone's trauma, which eases it but doesn't remove it"],
+  ["limbBleeds", 0.2, "Chance that someone shot in an arm or leg bleeds to death if you press on, before help"],
   ["jobsOnOffer", 3, "The most jobs on offer at a time"],
   ["newJobs", 0.24, "Chance that a new job comes in each morning, when there's room for one"],
   ["emptyMost", 2, "The most mornings in a row with no job on offer"],
@@ -198,17 +215,16 @@ Rules: { note: "The main numbers. Change the middle column.", cols: ["Name", "Va
   ["twistChance", 0.45, "Chance that a job isn't quite what it seemed"],
   ["groundPerDay", 7, "How much ground changes hands in a day of fighting, on average"],
   ["stretched", 0.35, "How much harder each area past the second makes it to win more"],
-  ["statHelps", 0.4, "How much each stat point over or under 5 adds to the skills it helps"],
-  ["strengthLoot", 0.05, "Extra loot for each point of strength over 5"],
-  ["dodges", 0.06, "For each point of agility over 5, how much less often someone is hit"],
-  ["healthPerPoint", 6, "Health for each point of strength over 5. Ordinary is 100"],
-  ["healthHelps", 0.0037, "How much each point of health over 100 softens a hit"],
-  ["speedHelps", 0.09, "How much safer each point of stamina makes the way to the exit"],
-  ["charmMood", 0.25, "Mood everyone gains each day for each point of charm over 5, from the most charming person you have"],
-  ["toughRests", 0.05, "For each point of stamina over 5, how much less tired someone gets and how much faster they heal"],
-  ["brainsLearn", 0.1, "For each point of brains over 5, how much faster someone learns"],
-  ["charmFee", 0.04, "How much less people ask to join for each point of your own charm"],
-  ["talker", 7, "Charm someone on the squad needs to win one more negotiating point"],
+  ["strengthLoot", 0.05, "Extra loot for each point of Strength over 5"],
+  ["dodges", 0.06, "For each point of Agility over 5, how much less often someone is hit"],
+  ["healthPerPoint", 6, "Toughness for each point of Strength over 5. Ordinary is 100"],
+  ["healthHelps", 0.0037, "How much each point of toughness over 100 softens a hit"],
+  ["speedHelps", 0.09, "How much safer each point of Stamina makes the way to the exit"],
+  ["charmMood", 0.25, "Mood everyone gains each day for each point of Nerve over 5, from whoever has the most Nerve"],
+  ["toughRests", 0.05, "For each point of Stamina over 5, how much less tired someone gets and how much faster they heal"],
+  ["brainsLearn", 0.1, "For each point of Wits over 5, how much faster someone learns"],
+  ["charmFee", 0.04, "How much less people ask to join for each point of your own Nerve"],
+  ["talker", 7, "Nerve someone on the squad needs to win one more negotiating point"],
   ["xpJob", 10, "Experience from a finished job"],
   ["xpFail", 5, "Experience from a failed one"],
   ["levelFirst", 35, "Experience needed for level 2"],
@@ -237,45 +253,53 @@ Rules: { note: "The main numbers. Change the middle column.", cols: ["Name", "Va
   ["floodLoss", 400, "The most money a storm can ruin if your base is in the Stacks and you did nothing. A high tide ruins half"],
   ["floodHire", 0.3, "How much less recruits ask for in the week after a flood"]
 ]},
-Backgrounds: { note: "What your captain can start as.", cols: ["Id", "Name", "Guns", "Quiet", "Tech", "Medic", "What it means"], rows: [
-  ["drifter","Drifter",4,3,2,1,"A bit of everything"],
-  ["soldier","Soldier",5,2,2,1,"Best in a gunfight"],
-  ["thief","Thief",3,5,1,1,"Best at staying hidden"],
-  ["mechanic","Mechanic",4,2,5,1,"Best with locks and machines"],
-  ["medic","Medic",4,2,1,5,"Best at keeping people alive"]
+Backgrounds: { note: "What someone did before they joined you. Everyone has one, your captain too. It adds the numbers here, and it can't be trained.", cols: ["Id", "Name", "Shooting", "Stealth", "Tech work", "First aid", "What it means", "Used to"], rows: [
+  ["drifter","Drifter",0.5,0.5,0.5,0.5,"A little better at everything","drift from place to place"],
+  ["soldier","Soldier",1.5,0,0,0,"Better at shooting","be a soldier"],
+  ["thief","Thief",0,2,0,0,"Better at stealth","be a thief"],
+  ["mechanic","Mechanic",0,0,3,0,"Better with locks and machines","be a mechanic"],
+  ["medic","Medic",0,0,0,3,"Better at keeping people alive","patch people up for a living"],
+  ["clerk","Clerk",0,1,1.5,0,"Good with records and systems, and hard to notice","be a clerk"]
 ]},
 Bases: { note: "Where your company can live. You pick one at the start.", cols: ["Id", "Name", "Rent", "Perk", "Amount", "What it means"], rows: [
   ["stacks","The Stacks",300,"hire",0.15,"Cheap rent, and recruits ask for less. It floods"],
   ["blocks","The Blocks",450,"clinic",0.2,"Dry, and close to the doctors. Treatment costs less"],
   ["foundry","The Foundry",450,"gear",0.12,"Dry, and close to the factories. Gear costs less"]
 ]},
-Stats: { note: "The five main stats. You put points into these, and each one drives several things. 5 is ordinary. How strongly each one works is on the Rules sheet.", cols: ["Id", "Name", "What it does"], rows: [
-  ["str","Strength","Drives Guns, Health and Carrying. At 7, heavy gear stops hurting Stealth"],
-  ["ref","Agility","Drives Stealth and Dodging"],
-  ["sta","Stamina","Drives Endurance, Speed, Healing and Cyber capacity"],
-  ["brn","Brains","Drives Tech, Medic and Learning"],
-  ["chm","Charm","Drives Negotiating and Mood. Your own Charm also makes people cheaper to hire"]
+Stats: { note: "The five main stats. They're the only thing you can put points into or train, and each one affects several things. 5 is ordinary. How strongly each one works is on the Abilities and Rules sheets.", cols: ["Id", "Name", "What it does"], rows: [
+  ["str","Strength","Helps with shooting, taking hits and carrying loot. At 7, heavy gear stops hurting stealth"],
+  ["ref","Agility","Helps with shooting, stealth and dodging"],
+  ["sta","Stamina","Helps with shooting, endurance, reaching the exit, healing and cyber capacity"],
+  ["brn","Wits","Helps with stealth, tech work, first aid and learning"],
+  ["chm","Nerve","Helps with shooting, staying calm, negotiating and mood. Your own Nerve also makes people cheaper to hire"]
+]},
+Abilities: { note: "How good someone is at each part of a mission. Nobody trains these. They come from the five stats, what someone used to do, their gear and their scars. The first number is for someone with 5 in everything. The others are what each point over or under 5 adds.",
+  cols: ["Id", "Name", "Ordinary", "Strength", "Agility", "Stamina", "Wits", "Nerve"], rows: [
+  ["guns","Shooting",3.5,0.4,0.4,0.4,0,0.4],
+  ["quiet","Stealth",3,0,0.7,0,0.3,0],
+  ["tech","Tech work",2,0,0,0,0.7,0],
+  ["medic","First aid",1,0,0,0,0.5,0]
 ]},
 People: { note: "Everyone you might meet. A game uses about half of them. Flaws: one of the two is picked each game.",
-  cols: ["Id", "Name", "Guns", "Quiet", "Tech", "Medic", "Wage", "Sign-on", "Good trait", "Flaw A", "Flaw B", "Likes", "Can't stand", "Home", "Strength", "Agility", "Stamina", "Brains", "Charm"], rows: [
-  ["marrow","Marrow",2,2,1,5,140,450,"fieldmedic","drinker","nerves","pike","sable","stacks",4,4,5,7,4],
-  ["pike","Odile Pike",6,1,1,1,160,550,"packmule","hothead","reckless","marrow","fenn","harbor",8,5,7,3,3],
-  ["fenn","Fenn",1,4,5,1,150,500,"fixer","nerves","nightblind","wick","pike","foundry",3,5,5,8,4],
-  ["wick","Little Wick",2,5,2,1,130,400,"lucky","reckless","greedy","fenn","brandt","stacks",3,8,4,5,6],
-  ["brandt","Sergeant Brandt",5,2,1,2,170,650,"mentor","conscience","slowheal","teodor","wick","blocks",6,5,5,5,6],
-  ["sable","Sable",3,6,2,1,190,750,"ironlungs","greedy","hothead","ivo","marrow","harbor",4,8,5,6,5],
-  ["ivo","Ivo Tarn",2,3,6,1,190,700,"haggler","drinker","greedy","sable","juna","foundry",3,4,6,9,7],
-  ["juna","Juna Reyl",3,2,2,5,180,680,"fieldmedic","conscience","nightblind","osk","ivo","blocks",4,5,4,8,7],
-  ["osk","Big Osk",6,1,1,1,160,560,"packmule","slowheal","drinker","juna","vesper","spill",9,3,8,3,5],
-  ["vesper","Vesper",2,5,4,1,200,800,"fixer","nerves","conscience","rook","osk","blocks",3,6,4,8,7],
-  ["rook","Rook",5,4,1,1,200,820,"ironlungs","hothead","greedy","vesper","teodor","spill",6,8,6,5,2],
-  ["teodor","Old Teodor",4,2,2,3,140,420,"mentor","slowheal","nightblind","brandt","rook","blocks",5,3,4,6,7],
-  ["cass","Cass Lund",4,3,1,1,120,320,"local","reckless","drinker","nim","hale","harbor",5,6,5,4,7],
-  ["nim","Nim",1,4,4,1,130,350,"lucky","nerves","slowheal","cass","dox","stacks",2,6,5,8,3],
-  ["hale","Hale",3,1,2,4,150,480,"local","greedy","conscience","dox","cass","foundry",4,4,4,8,6],
-  ["dox","Dox",4,1,4,1,160,500,"packmule","hothead","nightblind","hale","nim","foundry",5,5,7,7,4],
-  ["mirelle","Mirelle",3,4,1,3,160,540,"haggler","conscience","nerves","anselm","cass","spill",5,6,5,5,6],
-  ["anselm","Anselm Kray",7,2,1,1,230,1100,"ironlungs","reckless","greedy","mirelle","brandt","harbor",7,8,8,6,4]
+  cols: ["Id", "Name", "Background", "Wage", "Sign-on", "Good trait", "Flaw A", "Flaw B", "Likes", "Can't stand", "Home", "Strength", "Agility", "Stamina", "Wits", "Nerve"], rows: [
+  ["marrow","Marrow","medic",140,450,"fieldmedic","drinker","nerves","pike","sable","stacks",4,4,5,7,4],
+  ["pike","Odile Pike","soldier",160,550,"packmule","hothead","reckless","marrow","fenn","harbor",8,5,7,3,7],
+  ["fenn","Fenn","mechanic",150,500,"fixer","nerves","nightblind","wick","pike","foundry",3,5,5,8,3],
+  ["wick","Little Wick","thief",130,400,"lucky","reckless","greedy","fenn","brandt","stacks",3,8,4,5,5],
+  ["brandt","Sergeant Brandt","soldier",170,650,"mentor","conscience","slowheal","teodor","wick","blocks",6,5,5,5,8],
+  ["sable","Sable","thief",190,750,"ironlungs","greedy","hothead","ivo","marrow","harbor",4,8,5,6,7],
+  ["ivo","Ivo Tarn","mechanic",190,700,"haggler","drinker","greedy","sable","juna","foundry",3,4,6,9,6],
+  ["juna","Juna Reyl","medic",180,680,"fieldmedic","conscience","nightblind","osk","ivo","blocks",4,5,4,8,6],
+  ["osk","Big Osk","drifter",160,560,"packmule","slowheal","drinker","juna","vesper","spill",9,3,8,3,6],
+  ["vesper","Vesper","clerk",200,800,"fixer","nerves","conscience","rook","osk","blocks",3,6,4,8,5],
+  ["rook","Rook","soldier",200,820,"ironlungs","hothead","greedy","vesper","teodor","spill",6,8,6,5,8],
+  ["teodor","Old Teodor","soldier",140,420,"mentor","slowheal","nightblind","brandt","rook","blocks",5,3,4,6,8],
+  ["cass","Cass Lund","drifter",120,320,"local","reckless","drinker","nim","hale","harbor",5,6,5,4,5],
+  ["nim","Nim","thief",130,350,"lucky","nerves","slowheal","cass","dox","stacks",2,6,5,8,3],
+  ["hale","Hale","medic",150,480,"local","greedy","conscience","dox","cass","foundry",4,4,4,8,6],
+  ["dox","Dox","mechanic",160,500,"packmule","hothead","nightblind","hale","nim","foundry",5,5,7,7,5],
+  ["mirelle","Mirelle","drifter",160,540,"haggler","conscience","nerves","anselm","cass","spill",5,6,5,5,5],
+  ["anselm","Anselm Kray","soldier",230,1100,"ironlungs","reckless","greedy","mirelle","brandt","harbor",7,8,8,6,8]
 ]},
 Traits: { note: "Strengths and flaws. Amount is how strong it is. A flaw that turns becomes the strength on the right.",
   cols: ["Id", "Name", "Kind", "Amount", "Turns into", "What it does"], rows: [
@@ -286,7 +310,7 @@ Traits: { note: "Strengths and flaws. Amount is how strong it is. A flaw that tu
   ["mentor","Mentor","strength",0.5,"","Helps the rest of the squad learn faster"],
   ["ironlungs","Iron lungs","strength",0.4,"","Gets tired more slowly"],
   ["haggler","Haggler","strength",1,"","Gives you one more negotiating point"],
-  ["local","Local","strength",1,"","Knows their home area. Jobs there need no scouting, and all their skills are better"],
+  ["local","Local","strength",1,"","Knows their home area. Jobs there need no scouting, and they're better at everything"],
   ["drinker","Drinker","flaw",0.5,"sober","Recovers slowly from being tired"],
   ["hothead","Hothead","flaw",0.14,"firstin","Might open fire on a stealth mission"],
   ["reckless","Reckless","flaw",1,"hardtokill","Gets hit twice as often"],
@@ -298,13 +322,41 @@ Traits: { note: "Strengths and flaws. Amount is how strong it is. A flaw that tu
   ["burnout","Burned out","flaw",0.5,"rested","Too many stims. Recovers slowly from being tired"],
   ["rested","Well rested","turned",0.3,"","Recovers quickly from being tired"],
   ["sober","Sober","turned",0.3,"","Recovers quickly from being tired"],
-  ["firstin","First through the door","turned",1.5,"","Better with guns at the start of a loud job"],
+  ["firstin","First through the door","turned",1.5,"","Shoots better at the start of a loud job"],
   ["hardtokill","Hard to kill","turned",0.15,"","Takes less damage when hit"],
   ["sharpeye","Eye for value","turned",0.25,"","Finds more loot"],
   ["nighteyes","Good in the dark","turned",1,"","Better at night"],
   ["steady","Steady","turned",0.5,"","Bad news hardly affects them"],
   ["compass","Moral compass","turned",3,"","Lifts everyone's mood when you do the decent thing"],
   ["tough","Tough","turned",0.4,"","Heals fast"]
+]},
+Body: { note: "Where a shot lands. Often: how many hits out of 100 land there. Survive: the chance of living after going down, if you get them out and nobody can help. 0.1 is 10 in 100.",
+  cols: ["Id", "Name", "Often", "Survive", "What it means"], rows: [
+  ["head","Head",12,0.1,"Few people survive that"],
+  ["body","Body",48,0.4,"Many people don't survive that"],
+  ["arm","Arm",20,1,"Nobody dies from that if you get them out"],
+  ["leg","Leg",20,1,"Nobody dies from that if you get them out"]
+]},
+Scars: { note: "What a bad wound or a bad day can leave behind. Amount is how strong it is. An implant that replaces the same part undoes the harm.",
+  cols: ["Id", "Name", "Kind", "Part", "Amount", "What it does"], rows: [
+  ["blurred","Blurred vision","harm","head",0.2,"Gets hit 20% more often"],
+  ["badlung","Bad lung","harm","body",0.2,"Missions tire them 20% more"],
+  ["shaky","Shaky hand","harm","arm",1,"-1 shooting"],
+  ["limp","Limp","harm","leg",1,"-1 stealth, and slower to reach the exit"],
+  ["trauma","Trauma","harm","",0,"More likely to panic when someone goes down"],
+  ["grit","Grit","good","",1,"+1 shooting, and never panics when someone goes down"]
+]},
+Protection: { note: "What armor and implants do for the body. The Armor column on the Gear sheet is how much they soften a hit. Survive is added to the chance of living after going down.",
+  cols: ["Id", "Part it covers", "What stops the shot", "Survive", "Part it replaces"], rows: [
+  ["vest","body","the armor",0,""],
+  ["plate","body","the armor",0,""],
+  ["helmet","head","the helmet",0,""],
+  ["creditarm","arm","the metal",0,"arm"],
+  ["breaker","arm","the metal",0,"arm"],
+  ["steelleg","leg","the metal",0,"leg"],
+  ["usedeye","","",0,"head"],
+  ["nighteye","","",0,"head"],
+  ["steellung","","",0.15,"body"]
 ]},
 Factions: { note: "Careful: 1 means they only trust you if you stay hidden and nobody dies. Pays: 1 is normal.",
   cols: ["Id", "Name", "Kind", "Color", "Start trust", "Pays", "Careful", "Home", "Main rival", "Dark edge"], rows: [
@@ -324,7 +376,7 @@ Areas: { note: "Whoever holds an area decides who gets its perk.",
   ["harbor","The Harbor","pay",0.1,"Better pay for work in the Harbor"],
   ["spill","The Spill","loot",0.3,"More loot from the Spill"]
 ]},
-Jobs: { note: "Three steps for each job. Skills are listed for stealth, then for loud. Time: night, day or any.",
+Jobs: { note: "Three steps for each job. What each step needs is listed for stealth, then for loud. Time: night, day or any.",
   cols: ["Id", "Name", "Time", "Best", "Pay", "Hard", "Heat", "Loot", "Quiet steps", "Loud steps", "Dirty", "From week"], rows: [
   ["steal","Steal","night","quiet",1200,6.6,3,250,"quiet,tech,quiet","guns,tech,guns",0,1],
   ["sabotage","Sabotage","any","quiet",1400,7.2,6,300,"quiet,tech,quiet","guns,tech,guns",0,1],
@@ -335,19 +387,22 @@ Jobs: { note: "Three steps for each job. Skills are listed for stealth, then for
   ["recover","Recovery","any","quiet",1250,7.0,2,150,"quiet,medic,tech","guns,medic,guns",1,1],
   ["landing","Big landing","any","loud",1500,9.4,10,1200,"","guns,medic,guns",0,2]
 ]},
-Gear: { note: "Slot: gun, armor or implant. One gun and one armor each, and as many implants as the body can take. Trust is what the seller needs from you first.",
+Gear: { note: "Slot: gun, armor, helmet or implant. One gun, one armor and one helmet each, and as many implants as the body can take. Trust is what the seller needs from you first.",
   cols: ["Id", "Name", "Seller", "Trust", "Price", "Slot", "Guns", "Quiet", "Tech", "Medic", "Armor", "Special", "What to know", "Load"], rows: [
   ["carbine","Decent carbine","any",0,340,"gun",1,0,0,0,0,"","Plain and reliable",0],
-  ["vest","Padded vest","any",0,260,"armor",0,0,0,0,0.1,"","Better than nothing",0],
-  ["creditarm","Arm on credit","corvane",0,220,"implant",2,0,1,0,0,"credit","Cheap now, $110 a week after. Miss a payment and they take it back",3],
-  ["plate","Fitted plate","corvane",18,680,"armor",0,-1,0,0,0.2,"","Strong protection, but noisy",0],
+  ["vest","Padded vest","any",0,260,"armor",0,0,0,0,0.16,"","Better than nothing",0],
+  ["helmet","Steel helmet","any",0,280,"helmet",0,0,0,0,0.3,"","Heavy and scratched, but it works",0],
+  ["creditarm","Arm on credit","corvane",0,220,"implant",2,0,1,0,0.15,"credit","Cheap now, $110 a week after. Miss a payment and they take it back",3],
+  ["plate","Fitted plate","corvane",18,680,"armor",0,-1,0,0,0.3,"","Strong protection, but noisy",0],
   ["spine","Quick spine","corvane",40,1650,"implant",2,2,0,0,0,"","Costs $40 a week in upkeep",4],
   ["heavy","Heavy rifle","orrin",18,710,"gun",3,-1,0,0,0,"loud","Powerful, but loud",0],
-  ["breaker","Breaker arms","orrin",40,1420,"implant",3,-2,0,0,0.05,"","Strong enough to smash through doors",5],
+  ["breaker","Breaker arms","orrin",40,1420,"implant",3,-2,0,0,0.3,"","Strong enough to smash through doors",5],
+  ["steelleg","Steel leg","orrin",10,620,"implant",0,0,0,0,0.3,"","Made for factory workers. It never gets sore",2],
   ["usedeye","Secondhand eye","choir",0,380,"implant",1,1,1,0,0,"fails","It belonged to someone else, and it could fail",2],
   ["heart","Second heart","choir",30,1120,"implant",0,0,0,0,0,"heart","Saves their life once",3],
   ["suppressed","Quiet carbine","pier",18,600,"gun",1,2,0,0,0,"","Stolen from a ship",0],
   ["doctorkit","Surgeon's kit","lazaret",15,450,"gun",0,0,0,3,0,"","Carried instead of a gun",0],
+  ["steellung","Steel lung","lazaret",10,740,"implant",0,0,0,0,0,"","Keeps them breathing when their own lungs can't",2],
   ["nighteye","Night eyes","lazaret",35,1280,"implant",0,3,1,0,0,"night","Lets them see in the dark. They were tested on people who didn't agree to it",3],
   ["lace","Nerve lace","lazaret",60,2100,"implant",2,2,2,2,0,"","Makes them better at everything",5],
   ["badge","City rifle","city",35,900,"gun",2,1,0,0,0,"","Standard issue for the Curfew",0]
@@ -368,6 +423,15 @@ if (typeof module !== "undefined") module.exports = SHEETS; else root.SHEETS = S
 // The words: people's voices, job stories, twists, events and goals.
 (function (root) {
 const C = {};
+// How each scar shows up: first for one of your people, then for you.
+C.scars = {
+blurred: ["{name} can see again, but not as well as before.", "You can see again, but not as well as before."],
+badlung: ["{name}'s wound has healed, but one lung never fully recovered.", "Your wound has healed, but one lung never fully recovered."],
+shaky: ["{name}'s arm has healed, but the hand still shakes.", "Your arm has healed, but your hand still shakes."],
+limp: ["{name}'s leg has healed, but it left a limp.", "Your leg has healed, but it left a limp."],
+trauma: ["{name} can't stop thinking about what happened."],
+grit: ["{name} came through it steadier than before."]
+};
 C.voices = {
 marrow:{hire:"I'll keep them breathing. Don't ask me to like them.",clean:"Nobody bleeding. Do it like that every time.",good:"Everybody's still got a pulse. I'll take it.",hurt:"I know exactly how bad this is. That's the trouble.",last:"Tell them I tried. Every time.",grief:"I'm the medic. This is the part I'm meant to stop."},
 pike:{hire:"Point me at the door. I'll be the reason it's open.",clean:"No alarm, no shooting. I hate it. It worked.",good:"That's how it's done.",hurt:"It's only a leg. I've got a spare.",last:"Don't you dare carry me.",grief:"Who do I hit? Someone tell me who I hit."},
@@ -565,9 +629,10 @@ function build(SHEETS, C) {
   const N = { R: {} };
   SHEETS.Rules.rows.forEach(r => N.R[r[0]] = +r[1]);
   const table = (name, map) => { const o = {}; SHEETS[name].rows.forEach(r => { const x = map(r); o[x.id] = x; }); return o; };
-  N.P = table("People", r => ({ id: r[0], name: r[1], guns: +r[2], quiet: +r[3], tech: +r[4], medic: +r[5], wage: +r[6], fee: +r[7], strength: r[8], flaws: [r[9], r[10]], likes: r[11], hates: r[12], home: r[13], st: { str: +r[14], ref: +r[15], sta: +r[16], brn: +r[17], chm: +r[18] } }));
+  N.P = table("People", r => ({ id: r[0], name: r[1], bg: r[2], wage: +r[3], fee: +r[4], strength: r[5], flaws: [r[6], r[7]], likes: r[8], hates: r[9], home: r[10], st: { str: +r[11], ref: +r[12], sta: +r[13], brn: +r[14], chm: +r[15] } }));
   N.H = table("Bases", r => ({ id: r[0], name: r[1], rent: +r[2], perk: r[3], n: +r[4], text: r[5] }));
-  N.B = table("Backgrounds", r => ({ id: r[0], name: r[1], guns: +r[2], quiet: +r[3], tech: +r[4], medic: +r[5], text: r[6] }));
+  N.B = table("Backgrounds", r => ({ id: r[0], name: r[1], guns: +r[2], quiet: +r[3], tech: +r[4], medic: +r[5], text: r[6], was: r[7] }));
+  N.Y = table("Abilities", r => ({ id: r[0], name: r[1], base: +r[2], str: +r[3], ref: +r[4], sta: +r[5], brn: +r[6], chm: +r[7] }));
   N.S = table("Stats", r => ({ id: r[0], name: r[1], text: r[2] }));
   N.T = table("Traits", r => ({ id: r[0], name: r[1], kind: r[2], n: +r[3], turns: r[4], text: r[5] }));
   N.F = table("Factions", r => ({ id: r[0], name: r[1], kind: r[2], color: r[3], start: +r[4], pays: +r[5], careful: +r[6], home: r[7], rival: r[8], edge: r[9] }));
@@ -575,8 +640,11 @@ function build(SHEETS, C) {
   N.J = table("Jobs", r => ({ id: r[0], name: r[1], time: r[2], best: r[3], pay: +r[4], hard: +r[5], heat: +r[6], loot: +r[7], quiet: r[8] ? String(r[8]).split(",") : null, loud: String(r[9]).split(","), dirty: +r[10], week: +r[11] }));
   N.G = table("Gear", r => ({ id: r[0], name: r[1], seller: r[2], trust: +r[3], price: +r[4], slot: r[5] === "implant" ? "augment" : r[5], guns: +r[6], quiet: +r[7], tech: +r[8], medic: +r[9], armor: +r[10], special: r[11], text: r[12], load: +r[13] }));
   N.K = table("Perks", r => ({ id: r[0], f: r[1], trust: +r[2], n: +r[3], text: r[4] }));
-  const R = N.R, FI = Object.keys(N.F), AI = Object.keys(N.A), SK = ["guns", "quiet", "tech", "medic"], ST = Object.keys(N.S);
-  const SKN = { guns: "gun skill", quiet: "stealth", tech: "tech skill", medic: "medical skill" };
+  N.X = table("Body", r => ({ id: r[0], name: r[1], often: +r[2], live: +r[3], text: r[4] }));
+  N.Z = table("Scars", r => ({ id: r[0], name: r[1], kind: r[2], part: r[3], n: +r[4], text: r[5] }));
+  N.V = table("Protection", r => ({ id: r[0], covers: r[1], stops: r[2], live: +r[3], fixes: r[4] }));
+  const R = N.R, FI = Object.keys(N.F), AI = Object.keys(N.A), SK = Object.keys(N.Y), ST = Object.keys(N.S);
+  const SKN = {}; SK.forEach(s => SKN[s] = N.Y[s].name.toLowerCase());
 
   C = JSON.parse(JSON.stringify(C));
   SHEETS.Goals.rows.forEach(r => { const g = C.goals.find(x => x.id === r[0]); g.day = +r[2]; g.target = +r[3]; g.cash = +r[4]; });
@@ -604,16 +672,30 @@ function build(SHEETS, C) {
   const has = (p, t) => p.strength === t || p.turned === t || (p.flaw === t);
   const amt = t => N.T[t].n;
   const over5 = (p, k) => p.st[k] - 5, wears = (p, id) => !!p.gear["aug_" + id], parts = p => Object.keys(p.gear).filter(k => k.startsWith("aug_") && p.gear[k]).map(k => p.gear[k]);
+  // Armor and implants each look after one part of the body. A scar stops doing harm once an implant has replaced that part.
+  const PARTS = Object.keys(N.X), guard = p => Object.keys(p.gear).map(k => p.gear[k]).filter(id => id && N.V[id]).map(id => N.V[id]);
+  const fixed = (p, part) => !!part && guard(p).some(v => v.fixes === part), harm = c => N.Z[c.id].kind === "harm";
+  const scar = (p, id) => (p.scars || []).find(c => c.id === id && !fixed(p, N.Z[id].part)), scarAmt = (p, id) => scar(p, id) ? N.Z[id].n : 0;
+  const scarSkill = (p, s) => s === "guns" ? scarAmt(p, "grit") - scarAmt(p, "shaky") : s === "quiet" ? -scarAmt(p, "limp") : 0;
+  // Nobody has a gun stat, or any other skill. How good someone is at a part of a mission comes from their five stats, what they used to be, what they carry and their scars.
+  const gives = (p, s, k) => over5(p, k) * N.Y[s][k];
+  function able(p, s) {
+    let x = N.Y[s].base + scarSkill(p, s) + (N.B[p.bg] ? N.B[p.bg][s] : 0); ST.forEach(k => { x += gives(p, s, k); });
+    for (const k in p.gear) if (p.gear[k]) { const g = N.G[p.gear[k]][s]; x += s === "quiet" && g < 0 && !k.startsWith("aug_") && p.st.str >= 7 ? 0 : g; } return x;
+  }
+  const tires = p => clamp(1 - over5(p, "sta") * R.toughRests, 0.6, 1.4) + scarAmt(p, "badlung"), speed = p => over5(p, "sta") * R.speedHelps - scarAmt(p, "limp") * 0.15, exposed = p => clamp(1 - over5(p, "ref") * R.dodges, 0.5, 1.5) + scarAmt(p, "blurred");
+  const record = (S, p, t, k) => { (p.rec = p.rec || []).push({ d: S.day, t: tidy(t), k: k || "" }); };
   // The five main stats each drive several others. These are the numbers the rules use, and the same ones the page shows.
   const health = p => 100 + over5(p, "str") * R.healthPerPoint, cyber = p => p.st.sta;
-  const DRIVES = { guns: "str", quiet: "ref", tech: "brn", medic: "brn" };
+  const sharp = p => clamp(1 + over5(p, "brn") * R.brainsLearn, 0.5, 1.6);
   function derived(S, p) {
-    const pc = x => Math.round(x * 100) ? (x > 0 ? "+" : "") + Math.round(x * 100) + "%" : "normal", skill = s => { let x = p[s] + over5(p, DRIVES[s]) * R.statHelps; for (const k in p.gear) if (p.gear[k]) { const g = N.G[p.gear[k]][s]; x += s === "quiet" && g < 0 && !k.startsWith("aug_") && p.st.str >= 7 ? 0 : g; } return String(Math.max(0, Math.round(x))); };
-    const rest = clamp(over5(p, "sta") * R.toughRests, -0.4, 0.4), best = (p.st.chm - 5) * R.charmMood;
-    return { str: [["Guns", skill("guns")], ["Health", String(health(p))], ["Carrying", pc(over5(p, "str") * R.strengthLoot)]], ref: [["Stealth", skill("quiet")], ["Dodging", pc(clamp(over5(p, "ref") * R.dodges, -0.5, 0.5))]],
-      sta: [["Endurance", pc(rest)], ["Speed", pc(over5(p, "sta") * R.speedHelps)], ["Healing", pc(rest)], ["Cyber capacity", (load(p) ? load(p) + " of " : "") + cyber(p) + (load(p) ? " used" : "")]],
-      brn: [["Tech", skill("tech")], ["Medic", skill("medic")], ["Learning", pc(clamp(over5(p, "brn") * R.brainsLearn, -0.5, 0.6))]],
-      chm: [["Negotiating", p.st.chm >= R.talker ? "+1 point" : "no extra points"], ["Mood", best > 0 ? "+" + Math.round(best * 10) / 10 + " a day" : "no effect"]].concat(p.cap ? [["Hiring cost", pc(clamp(-over5(p, "chm") * R.charmFee, -0.4, 0.3))]] : []) };
+    const pc = x => Math.round(x * 100) ? (x > 0 ? "+" : "") + Math.round(x * 100) + "%" : "normal", at = nerve(p);
+    const rest = clamp(over5(p, "sta") * R.toughRests, -0.4, 0.4), best = over5(p, "chm") * R.charmMood;
+    const helps = k => SK.filter(s => N.Y[s][k]).map(s => { const v = Math.round(gives(p, s, k) * 10) / 10; return [N.Y[s].name, v ? (v > 0 ? "+" : "") + v : "normal"]; });
+    return { str: helps("str").concat([["Toughness", pc((health(p) - 100) * R.healthHelps)], ["Carrying", pc(over5(p, "str") * R.strengthLoot)]]), ref: helps("ref").concat([["Dodging", pc(1 - exposed(p))]]),
+      sta: helps("sta").concat([["Endurance", pc(1 - tires(p))], ["Reaching the exit", pc(speed(p))], ["Healing", pc(rest)], ["Cyber capacity", (load(p) ? load(p) + " of " : "") + cyber(p) + (load(p) ? " used" : "")]]),
+      brn: helps("brn").concat([["Learning", pc(sharp(p) - 1)]]),
+      chm: helps("chm").concat(p.cap ? [] : [["Might panic", at < 0 ? "never" : "below " + Math.round(at) + " mood"]], [["Negotiating", p.st.chm >= R.talker ? "+1 point" : "no extra points"], ["Everyone's mood", best > 0 ? "+" + Math.round(best * 10) / 10 + " a day" : "no effect"]], p.cap ? [["Hiring cost", pc(clamp(-over5(p, "chm") * R.charmFee, -0.4, 0.3))]] : []) };
   }
   const load = p => parts(p).reduce((s, id) => s + N.G[id].load, 0), needXp = p => R.levelFirst + (p.level - 1) * R.levelMore;
   // "an Orrin-Vask", "a Low Choir", and "Wick, Juna and Fenn". Used wherever names go into a sentence.
@@ -650,15 +732,15 @@ function build(SHEETS, C) {
 
   // ---------- new game ----------
   function person(S, id) {
-    const b = N.P[id], v = () => next(S) < 0.3 ? 1 : 0, flaw = b.flaws[next(S) < 0.5 ? 0 : 1];
-    const p = { id, name: b.name, guns: b.guns, quiet: b.quiet, tech: b.tech, medic: b.medic, st: Object.assign({}, b.st), level: 1, xp: 0, points: 0, wage: Math.round(b.wage * (flaw === "greedy" ? 1 + amt("greedy") : 1) / 10) * 10, fee: b.fee, strength: b.strength, flaw, flawSet: false, turned: "", mood: 60, why: [], tired: 0, wound: 0, gear: {}, away: 0, gone: "", jobs: 0, since: 0, lucky: b.strength === "lucky" ? 1 : 0, stims: 0, crash: 0, missed: 0, angry: 0 };
-    p[pick(S, SK)] += v(); ST.forEach(k => { const r = next(S); p.st[k] = clamp(p.st[k] + (r < 0.2 ? -1 : r > 0.8 ? 1 : 0), 1, R.statMost); }); return p;
+    const b = N.P[id], flaw = b.flaws[next(S) < 0.5 ? 0 : 1];
+    const p = { id, name: b.name, bg: b.bg, prac: {}, st: Object.assign({}, b.st), level: 1, xp: 0, points: 0, wage: Math.round(b.wage * (flaw === "greedy" ? 1 + amt("greedy") : 1) / 10) * 10, fee: b.fee, strength: b.strength, flaw, flawSet: false, turned: "", mood: 60, why: [], tired: 0, wound: 0, gear: {}, away: 0, gone: "", jobs: 0, since: 0, lucky: b.strength === "lucky" ? 1 : 0, stims: 0, crash: 0, missed: 0, angry: 0, scars: [], rec: [], healing: [], shot: 0, downs: 0 };
+    ST.forEach(k => { const r = next(S); p.st[k] = clamp(p.st[k] + (r < 0.2 ? -1 : r > 0.8 ? 1 : 0), 1, R.statMost); }); return p;
   }
   function newGame(seed) {
     const S = { v: 4, seed: seed >>> 0, rng: seed | 0, day: 1, half: 0, actions: R.actions, cash: R.startCash, debt: R.finalDebt, people: [], pool: [], candidates: [], jobs: [], trust: {}, rivals: {}, areas: {}, out: {}, backing: {}, heat: 5, signed: "", goal: null, goals: [], base: "blocks", grow: 1, floods: [], flood: null, dryUntil: 0, event: null, seen: [], mission: null, bills: null, last: null, lastUsed: false, loans: 0, rentMissed: 0, flags: {}, stash: {}, log: [], news: [], books: [], graves: [], over: null, extra: false, nextId: 1, stats: { jobs: 0, failed: 0, called: 0, earned: 0, spent: 0, deaths: 0, choices: 0, byType: {}, colors: [] } };
     for (let i = 0; i < 5; i++) next(S);
     S.larder = { rng: S.seed ^ 0x5f0d1e, now: {}, have: { food: 0, water: 0 }, owed: { food: 0, water: 0 }, short: false, hungry: 0 };
-    S.people.push({ id: "you", name: "You", cap: true, guns: 4, quiet: 3, tech: 2, medic: 1, st: { str: 5, ref: 5, sta: 5, brn: 5, chm: 5 }, level: 1, xp: 0, points: R.captainPoints, wage: 0, fee: 0, strength: "", flaw: "", turned: "", mood: 60, why: [], tired: 0, wound: 0, gear: {}, away: 0, gone: "", jobs: 0, since: 1, lucky: 0, stims: 0, crash: 0 });
+    S.people.push({ id: "you", name: "You", cap: true, bg: "drifter", prac: {}, st: { str: 5, ref: 5, sta: 5, brn: 5, chm: 5 }, level: 1, xp: 0, points: R.captainPoints, wage: 0, fee: 0, strength: "", flaw: "", turned: "", mood: 60, why: [], tired: 0, wound: 0, gear: {}, away: 0, gone: "", jobs: 0, since: 1, lucky: 0, stims: 0, crash: 0, scars: [], rec: [], healing: [], shot: 0, downs: 0 });
     FI.forEach(f => { S.trust[f] = N.F[f].start; S.backing[f] = 0; const o = FI.filter(x => x !== f); S.rivals[f] = next(S) < 0.65 ? N.F[f].rival : pick(S, o); });
     AI.forEach(a => {
       const w = {}; let s = 0;
@@ -763,9 +845,7 @@ function build(SHEETS, C) {
 
   // ---------- a mission ----------
   function effective(S, p, s, j) {
-    let x = p[s]; const night = S.half === 1;
-    for (const k in p.gear) if (p.gear[k]) { const g = N.G[p.gear[k]][s]; x += s === "quiet" && g < 0 && !k.startsWith("aug_") && p.st.str >= 7 ? 0 : g; }
-    x += over5(p, s === "guns" ? "str" : s === "quiet" ? "ref" : "brn") * R.statHelps;
+    let x = able(p, s); const night = S.half === 1;
     if (p.tired >= R.tiredAwful) x -= R.awfulLoses; else if (p.tired >= R.tiredBad) x -= R.badLoses;
     if (p.wound > 0) x -= 1; if (!p.cap && p.mood < 30) x -= 1;
     if (night) { if (p.flaw === "nightblind" && !wears(p, "nighteye")) x -= amt("nightblind") * (p.flawSet ? 1.5 : 1); if (p.turned === "nighteyes") x += amt("nighteyes"); if (s === "quiet") x += R.nightQuiet; }
@@ -773,9 +853,13 @@ function build(SHEETS, C) {
     if (p.strength === "local" && j && N.P[p.id].home === j.area) x += 1;
     return Math.max(0, x);
   }
+  // How much each part of the body is protected, and what the shot hits first there.
+  function shield(p) { const o = {}; guard(p).forEach(v => { if (v.covers) { const c = o[v.covers] = o[v.covers] || { n: 0, by: v.stops }; c.n += N.G[v.id].armor; } }); return o; }
+  // Below this mood, someone might panic when a squadmate goes down.
+  const nerve = p => { const t = scar(p, "trauma"); return scar(p, "grit") ? -1 : Math.max(0, (t ? (t.eased ? R.traumaEased : R.traumaPanics) : R.panicMood) - over5(p, "chm") * R.nerveSteadies); };
   function makeMission(S, j, team, plan, terms) {
     const c = team.map(id => {
-      const p = who(S, id), o = { id, cap: !!p.cap, up: 1, dead: 0, hurt: 0, tire: 0, mood: p.cap ? 60 : p.mood, crack: 0, w: (p.flaw === "reckless" ? 1 + amt("reckless") : 1) * clamp(1 - over5(p, "ref") * R.dodges, 0.5, 1.5), tough: (p.gear.armor ? N.G[p.gear.armor].armor : 0) + parts(p).reduce((s, id) => s + N.G[id].armor, 0) + (health(p) - 100) * R.healthHelps + (p.turned === "hardtokill" ? amt("hardtokill") : 0) - (p.wound > 0 ? 0.1 : 0) - (p.tired >= R.tiredAwful ? 0.06 : 0), speed: over5(p, "sta") * R.speedHelps, lucky: p.lucky ? 1 : 0, save: (p.lucky ? 1 : 0) + (wears(p, "heart") ? 1 : 0), hot: p.flaw === "hothead" ? amt("hothead") * (p.flawSet ? 1.6 : 1) : 0, field: p.strength === "fieldmedic" ? amt("fieldmedic") : 0, first: p.turned === "firstin" ? amt("firstin") : 0 };
+      const p = who(S, id), o = { id, cap: !!p.cap, up: 1, dead: 0, hurt: 0, tire: 0, mood: p.cap ? 60 : p.mood, crack: 0, w: (p.flaw === "reckless" ? 1 + amt("reckless") : 1) * exposed(p), cover: shield(p), live: guard(p).reduce((s, v) => s + v.live, 0), nerve: nerve(p), shots: [], tough: (health(p) - 100) * R.healthHelps + (p.turned === "hardtokill" ? amt("hardtokill") : 0) - (p.wound > 0 ? 0.1 : 0) - (p.tired >= R.tiredAwful ? 0.06 : 0), speed: speed(p), lucky: p.lucky ? 1 : 0, save: (p.lucky ? 1 : 0) + (wears(p, "heart") ? 1 : 0), hot: p.flaw === "hothead" ? amt("hothead") * (p.flawSet ? 1.6 : 1) : 0, field: p.strength === "fieldmedic" ? amt("fieldmedic") : 0, first: p.turned === "firstin" ? amt("firstin") : 0 };
       SK.forEach(s => o[s] = effective(S, p, s, j)); return o;
     });
     // people who can't stand each other get in each other's way, friends help
@@ -795,21 +879,26 @@ function build(SHEETS, C) {
   const nm = id => id === "you" ? "You" : N.P[id].name;
   function bleed(M, mode) {
     let help = 0; up(M).forEach(x => { if (x.id !== M.down) help = Math.max(help, x.medic * 0.045 + x.field); });
-    return clamp((R.bleedOut - help) * (mode === "press" ? R.pressOnRisk : 1), 0.03, 0.95);
+    // The part that was hit sets the odds. Help shifts them, but the head always stays the worst, and arms and legs the best.
+    const x = M.c.find(y => y.id === M.down), base = 1 - N.X[M.part || "body"].live, press = mode === "press", die = base || !press ? base : R.limbBleeds;
+    return Math.min(0.97, Math.max(die - help - ((x && x.live) || 0), die * (1 - R.helpMost)) * (press && base ? R.pressOnRisk : 1));
   }
   function hit(M, o) {
     const live = up(M); if (!live.length) return;
     const x = weighted(o, live, y => y.w * (y.cap ? 0.7 : 1));
-    const r = next(o) + clamp((M.hard + M.off + M.extra - power(M, "guns")) * 0.025, 0, 0.12) - x.tough;
-    if (r < R.graze) { x.tire += 10; tell(M, "A bullet grazes " + (x.cap ? "you" : nm(x.id)) + ".", "graze"); return; }
-    if (r < R.graze + R.wound) { x.hurt += 1; SK.forEach(s => x[s] = Math.max(0, x[s] - 1)); tell(M, x.cap ? "You're hit, but still on your feet." : nm(x.id) + " is hit, but still standing.", "hurt"); return; }
-    x.up = 0; x.hurt += 2; tell(M, x.cap ? "You go down. The mission is over." : nm(x.id) + " goes down.", "down"); shock(M, o, x);
+    // Where it lands comes first. Armor and metal only soften a hit to the part they cover, and never make anyone completely safe.
+    const part = weighted(o, PARTS, k => N.X[k].often), cover = x.cover && x.cover[part], u = next(o), bare = u + clamp((M.hard + M.off + M.extra - power(M, "guns")) * 0.025, 0, 0.12) - x.tough, r = u > 1 - R.neverSafe ? 1 : bare - (cover ? cover.n : 0);
+    x.lastHit = { part, down: r >= R.graze + R.wound ? 1 : 0 };
+    if (r < R.graze) { x.tire += 10; tell(M, bare >= R.graze ? "A bullet hits " + (x.cap ? "you" : nm(x.id)) + " in the " + part + ", but " + cover.by + " stops it." : "A bullet grazes " + (x.cap ? "your " : nm(x.id) + "'s ") + (part === "body" ? "side" : part) + ".", "graze"); return; }
+    x.shots = (x.shots || []).concat({ part, down: x.lastHit.down }); // a new list, because the secret runs that work out the danger start from copies
+    if (!x.lastHit.down) { x.hurt += 1; SK.forEach(s => x[s] = Math.max(0, x[s] - 1)); tell(M, x.cap ? "You're hit in the " + part + ", but still on your feet." : nm(x.id) + " is hit in the " + part + ", but still standing.", "hurt"); return; }
+    x.up = 0; x.hurt += 2; M.part = part; tell(M, x.cap ? "You're hit in the " + part + " and go down. The mission is over." : nm(x.id) + " is hit in the " + part + " and goes down.", "down"); shock(M, o, x);
     if (x.cap) { M.phase = "end"; M.failed = "captain"; extraction(M, o); }
     else { M.phase = "down"; M.down = x.id; }
   }
   function shock(M, o, victim) {
     up(M).forEach(y => {
-      if (y.cap || y.mood >= 25 || y.crack || y === victim || y.rose) return;
+      if (y.cap || y.mood >= (y.nerve === undefined ? R.panicMood : y.nerve) || y.crack || y === victim || y.rose) return;
       if (next(o) < 0.25) { y.rose = 1; SK.forEach(s => y[s] += 2); tell(M, nm(y.id) + " was about to panic, but holds on and fights harder than before.", "rise"); }
       else { y.crack = 1; tell(M, nm(y.id) + " panics and stops following orders.", "crack"); }
     });
@@ -858,8 +947,8 @@ function build(SHEETS, C) {
   }
   function down(M, mode, o) {
     const id = M.down;
-    if (mode === "carry" && lastStep(M)) { const p = bleed(M, "carry"); M.down = ""; if (M.after) tell(M, M.after, M.afterKind || ""); M.after = ""; if (next(o) < p) { if (kill(M, id, "died before you could get them out")) shock(M, o); } else tell(M, nm(id) + " barely makes it back alive.", ""); M.step++; M.phase = "end"; return; }
-    if (mode === "carry") { const p = bleed(M, "carry"); M.down = ""; if (next(o) < p) { if (kill(M, id, "died before you could get them out")) shock(M, o); } else tell(M, nm(id) + " barely makes it back alive.", ""); M.phase = "end"; M.failed = "called"; return; }
+    if (mode === "carry" && lastStep(M)) { const p = bleed(M, "carry"); M.down = ""; if (M.after) tell(M, M.after, M.afterKind || ""); M.after = ""; if (next(o) < p) { if (kill(M, id, "died before you could get them out")) shock(M, o); } else tell(M, nm(id) + (p ? " barely makes" : " makes") + " it back alive.", ""); M.step++; M.phase = "end"; return; }
+    if (mode === "carry") { const p = bleed(M, "carry"); M.down = ""; if (next(o) < p) { if (kill(M, id, "died before you could get them out")) shock(M, o); } else tell(M, nm(id) + (p ? " barely makes" : " makes") + " it back alive.", ""); M.phase = "end"; M.failed = "called"; return; }
     if (mode === "press") { const p = bleed(M, "press"); M.down = ""; if (next(o) < p) { if (kill(M, id, "died after you pressed on")) shock(M, o); } else tell(M, nm(id) + " is patched up, but has to be carried.", ""); M.extra += 0.8; }
     if (mode === "leave") { M.down = ""; const x = M.c.find(y => y.id === id); x.dead = 1; x.how = "was left behind"; x.left = 1; tell(M, "You leave " + nm(id) + " behind.", "dead"); M.dMood -= 14; if (M.leaving) { M.phase = "end"; M.failed = "called"; return; } }
     if (M.afterDown === "stuck") stick(M); else advance(M);
@@ -893,13 +982,14 @@ function build(SHEETS, C) {
   function reasons(S, j, team, plan, D) {
     const out = [], M = D.M, ps = team.map(id => who(S, id)), hard = M.hard + (D.known ? M.off : 0) + M.extra;
     const skills = [...new Set(M.steps)];
-    skills.forEach(s => { M.step = M.steps.indexOf(s); const gap = power(M, s) - hard; if (gap < -1.5) out.push(["bad", "Not nearly enough " + SKN[s]]); else if (gap < 0.5) out.push(["bad", "A little short on " + SKN[s]]); else if (gap > 2.5) out.push(["good", "Strong on " + SKN[s]]); }); M.step = 0;
+    skills.forEach(s => { M.step = M.steps.indexOf(s); const gap = power(M, s) - hard; if (gap < -1.5) out.push(["bad", "Not nearly good enough at " + SKN[s]]); else if (gap < 0.5) out.push(["bad", "Not quite good enough at " + SKN[s]]); else if (gap > 2.5) out.push(["good", "Very good at " + SKN[s]]); }); M.step = 0;
     if (team.length < 3) out.push(["bad", team.length === 1 ? "You'd be alone, and captured if you go down" : "Only two of you"]);
-    if (team.length > 1 && !ps.some(p => effective(S, p, "medic", j) >= 3)) out.push(["bad", "No medic if someone goes down"]);
+    if (team.length > 1 && !ps.some(p => effective(S, p, "medic", j) >= 3)) out.push(["bad", "Nobody good at first aid if someone goes down"]);
     ps.forEach(p => {
       if (p.wound > 0) out.push(["bad", p.name + (p.cap ? " are" : " is") + " still hurt"]);
       if (p.tired >= R.tiredBad) out.push(["bad", p.name + (p.cap ? " are" : " is") + (p.tired >= R.tiredAwful ? " worn out" : " tired")]);
-      if (!p.cap && p.mood < 25) out.push(["bad", p.name + " is close to breaking down"]);
+      if (!p.cap && p.mood < 25) out.push(["bad", p.name + " is close to breaking down"]); else if (!p.cap && team.length > 2 && p.mood < nerve(p)) out.push(["bad", p.name + " might panic if someone goes down"]);
+      if (scar(p, "blurred")) out.push(["bad", (p.cap ? "Your" : p.name + "'s") + " vision is blurred"]);
       if (p.flaw === "nightblind" && S.half === 1 && !wears(p, "nighteye")) out.push(["bad", p.name + " can't see at night"]);
       if (p.flaw === "hothead" && plan === "quiet") out.push(["bad", p.name + " might start shooting"]);
       if (p.flaw === "conscience" && j.dirty) out.push(["bad", p.name + " will hate this job"]);
@@ -927,14 +1017,15 @@ function build(SHEETS, C) {
     // people
     M.c.forEach(x => {
       const p = who(S, x.id); if (x.dead) return;
-      p.tired = clamp(p.tired + (R.missionTired + x.tire) * (short(S) ? 1 + R.shortTires : 1) * (p.strength === "ironlungs" ? 1 - amt("ironlungs") : 1) * clamp(1 - over5(p, "sta") * R.toughRests, 0.6, 1.4), 0, 100); p.jobs++; S.worked[p.id] = 1;
-      if (x.hurt) { const m = p.flaw === "slowheal" ? 1 + amt("slowheal") * (p.flawSet ? 1.4 : 1) : p.turned === "tough" ? amt("tough") : 1; p.wound = Math.min(R.woundMost, Math.round((p.wound + R.woundDays * (x.hurt > 1 ? 1.75 : 1) * m * clamp(1 - over5(p, "sta") * R.toughRests, 0.6, 1.4)) * 2) / 2); res.hurt.push(p.id); if (!p.cap) mood(S, p, -5, "Got hurt"); }
+      p.tired = clamp(p.tired + (R.missionTired + x.tire) * (short(S) ? 1 + R.shortTires : 1) * (p.strength === "ironlungs" ? 1 - amt("ironlungs") : 1) * tires(p), 0, 100); p.jobs++; S.worked[p.id] = 1;
+      if (x.hurt) { const m = p.flaw === "slowheal" ? 1 + amt("slowheal") * (p.flawSet ? 1.4 : 1) : p.turned === "tough" ? amt("tough") : 1; p.wound = Math.min(R.woundMost, Math.round((p.wound + R.woundDays * (x.hurt > 1 ? 1.75 : 1) * m * clamp(1 - over5(p, "sta") * R.toughRests, 0.6, 1.4)) * 2) / 2); res.hurt.push(p.id); if (!p.cap) mood(S, p, -5, "Got hurt"); marks(S, M, p, x); }
       if (x.saved && p.lucky) p.lucky = 0; else if (x.saved) { p.gear.aug_heart = ""; }
-      const smart = clamp(1 + over5(p, "brn") * R.brainsLearn, 0.5, 1.6), mentor = smart * (team.some(q => q !== p && q.strength === "mentor") ? 1 + amt("mentor") : 1);
-      M.steps.forEach(s => p[s] = Math.min(9, p[s] + 0.09 * mentor)); learn(S, p, (res.ok ? R.xpJob : R.xpFail) * mentor, line);
+      const smart = sharp(p), mentor = smart * (team.some(q => q !== p && q.strength === "mentor") ? 1 + amt("mentor") : 1);
+      learn(S, p, (res.ok ? R.xpJob : R.xpFail) * mentor, line);
       if (x.rose && p.flaw && !p.turned) turn(S, p); else if (x.crack && p.flaw && !p.flawSet) { p.flawSet = true; line(p.name + "'s flaw has gotten worse: " + N.T[p.flaw].name + ".", "bad"); }
     });
     M.c.filter(x => x.dead).forEach(x => { bury(S, who(S, x.id), x.how || "died", x.left); res.dead.push(x.id); });
+    M.c.forEach(x => { if (!x.dead) after(S, M, who(S, x.id), x, line); });
     if (res.hurt.length || res.dead.length) { const c = Math.min(1, M.terms.cover * R.coverPerPoint) * (M.sold ? 0 : 1); res.cover = round(c * (res.hurt.length * R.clinicCost + res.dead.reduce((s, id) => s + R.graveCost + who(S, id).fee, 0))); }
     if (res.pay) cash(S, res.pay, M.sold ? N.F[target].name + " paid you to walk away" : j.title);
     if (res.loot) cash(S, res.loot, "Loot"); if (res.cover) cash(S, res.cover, "Cover for losses");
@@ -969,6 +1060,32 @@ function build(SHEETS, C) {
     say(S, [(res.ok ? "Mission complete" : M.sold ? "Sold out the client" : M.failed === "called" ? "Left the mission" : M.failed === "released" ? "Gave up the job" : "Mission failed") + ": " + j.title + (client ? " (client: " + N.F[client].name + ")" : "") + ".", res.pay ? "Paid " + usd(res.pay) + "." : "", res.loot ? "Loot worth " + usd(res.loot) + "." : "", res.cover ? "The client covered " + usd(res.cover) + " of your losses." : ""].filter(Boolean).join(" "), res.ok ? "good" : "bad");
     if (j.last) { if (!res.ok) end(S, false, "You failed the job that could have saved the company."); else { S.lastWon = true; if (S.extra) settle(S); } }
     checkGoal(S); return res;
+  }
+  // ---------- wounds, scars and the service record ----------
+  // Every shot goes on the record, and waits there until the wound has healed.
+  function marks(S, M, p, x) {
+    const job = M.job.title.replace(/[.!?]$/, "");
+    (x.shots || []).forEach(h => { p.shot = (p.shot || 0) + 1; if (h.down) p.downs = (p.downs || 0) + 1; (p.healing = p.healing || []).push({ part: h.part, down: h.down }); record(S, p, "Shot in the " + h.part + (h.down ? ", went down, and survived" : "") + ". Mission: " + job + ".", "bad"); }); p.cared = 0;
+  }
+  function addScar(S, p, id, how, line) {
+    p.scars = p.scars || []; const Z = N.Z[id]; if (p.scars.some(c => c.id === id) || (Z.kind === "harm" && p.scars.filter(harm).length >= R.scarMost)) return false;
+    p.scars.push({ id, d: S.day, how }); const k = Z.kind === "harm" ? "bad" : "good", t = fill(C.scars[id][p.cap ? 1 : 0], { name: p.name }) + " New scar: " + Z.name + ".";
+    record(S, p, "New scar: " + Z.name + ". " + how + ".", k); say(S, t, k); if (line) line(t, k); return true;
+  }
+  // Could a wound they have now still leave a scar?
+  const mayScar = p => (p.scars || []).filter(harm).length < R.scarMost && (p.healing || []).some(h => !fixed(p, h.part) && Object.values(N.Z).some(z => z.part === h.part && !(p.scars || []).some(c => c.id === z.id)));
+  // What the mission did to their nerves. Being good at the job never causes it: only going down, or seeing someone die.
+  function after(S, M, p, x, line) {
+    const lost = M.c.filter(y => y.dead && y !== x).map(y => nm(y.id)), fell = (x.shots || []).some(h => h.down); lost.forEach(n => record(S, p, (M.c.find(y => nm(y.id) === n).left ? "Had to leave " + n + " behind" : "Was there when " + n + " died") + ".", "bad"));
+    if (p.cap || (!fell && !lost.length)) return; const has = id => (p.scars || []).some(c => c.id === id), r = next(S); if (has("trauma") || has("grit")) return;
+    if (fell && r < R.gritDown) addScar(S, p, "grit", "Went down on a mission, and survived", line);
+    else if (r > 1 - (fell ? R.traumaDown : R.traumaSaw)) addScar(S, p, "trauma", fell ? "Went down on a mission" : "Saw " + lost[0] + " die", line);
+  }
+  // Once a wound has healed, it might leave a scar. A doctor makes that less likely, and a part made of metal can't scar.
+  function healed(S, p) {
+    const l = p.healing || []; p.healing = [];
+    PARTS.forEach(part => { const h = l.filter(x => x.part === part), z = Object.values(N.Z).find(q => q.part === part); if (!h.length || !z || fixed(p, part)) return; const down = h.some(x => x.down); if (next(S) < (down ? R.scarDown : R.scarWound) * (p.cared ? R.scarDoctor : 1)) addScar(S, p, z.id, "Shot in the " + part); });
+    p.cared = 0;
   }
   function learn(S, p, n, line) { p.xp += n; while (p.xp >= needXp(p) && p.level < 20) { p.xp -= needXp(p); p.level++; p.points++; if (!p.cap) p.wage = round(p.wage * (1 + R.levelWage)); const t = (p.cap ? "You reach" : p.name + " reaches") + " level " + p.level + ". One point to spend."; if (line) line(t, "good"); say(S, t, "good"); } }
   function turn(S, p) { const t = N.T[p.flaw].turns; say(S, p.name + " has overcome a flaw: " + N.T[p.flaw].name + " is now " + N.T[t].name + ".", "good"); if (p.flaw === "greedy") p.wage = round(p.wage / (1 + amt("greedy"))); p.turned = t; p.flaw = ""; mood(S, p, 25, "Overcame their flaw"); }
@@ -1046,7 +1163,7 @@ function build(SHEETS, C) {
   function endHalf(S) {
     alive(S).forEach(p => {
       if (!S.worked[p.id]) { let r = R.restPerHalfDay * (S.half === 1 ? R.nightRest || 1.4 : 1); if (p.flaw === "drinker" || p.flaw === "burnout") r *= 1 - amt(p.flaw) * (p.flawSet ? 1.3 : 1); if (p.turned === "sober" || p.turned === "rested") r *= 1 + amt(p.turned); if (p.strength === "ironlungs") r *= 1.2; if (S.half === 1 && short(S)) r *= 1 - R.shortSleep; p.tired = clamp(p.tired - r, 0, 100); }
-      if (p.wound > 0) p.wound = Math.max(0, p.wound - 0.5);
+      if (p.wound > 0) { p.wound = Math.max(0, p.wound - 0.5); if (!p.wound) healed(S, p); }
       if (p.away > 0) { p.away = Math.max(0, p.away - 0.5); if (!p.away && p.back) { if (p.back === "flaw") { turnOff(S, p); } p.back = ""; } }
       if (p.crash && --p.crash === 0) { p.tired = clamp(p.tired + R.stimLater * (1 - perk(S, "cleanstims")) , 0, 100); say(S, "The stim wears off, and " + (p.cap ? "you crash" : p.name + " crashes") + ".", "bad"); }
     });
@@ -1064,7 +1181,7 @@ function build(SHEETS, C) {
       if (p.mood < 58) p.mood = Math.min(58, p.mood + 1.5 + cheer); else if (p.mood > 72) p.mood -= 1;
       if (p.flaw && !p.flawSet && !p.away && S.day - p.since >= R.flawSetsIn) { p.flawSet = true; say(S, p.name + "'s flaw has gotten worse: " + N.T[p.flaw].name + ". It will cost a lot more to treat now.", "bad"); }
       if (p.mood < 18) { p.angry++; if (p.angry === 1) say(S, p.name + " is thinking about quitting. Raise their mood, or they'll leave in two days.", "bad"); else if (p.angry >= 3) { p.gone = "left"; say(S, p.name + " has quit.", "dead"); crew(S).forEach(q => mood(S, q, -4, p.name + " quit")); } } else p.angry = 0;
-      if (wears(p, "usedeye") && next(S) < 0.03) { p.gear.aug_usedeye = ""; p.wound = Math.max(p.wound, 2); say(S, (p.cap ? "Your" : p.name + "'s") + " secondhand eye has failed, and " + (p.cap ? "you're" : "they're") + " hurt.", "bad"); }
+      if (wears(p, "usedeye") && next(S) < 0.03) { p.gear.aug_usedeye = ""; p.wound = Math.max(p.wound, 2); record(S, p, "Hurt when a secondhand eye failed.", "bad"); say(S, (p.cap ? "Your" : p.name + "'s") + " secondhand eye has failed, and " + (p.cap ? "you're" : "they're") + " hurt.", "bad"); }
     });
     alive(S).forEach(p => { const n = load(p) - cyber(p); if (n > 0) { if (p.cap) p.tired = clamp(p.tired + n * R.overMood, 0, 100); else mood(S, p, -n * R.overMood, "Over their cyber capacity"); } });
     cityMoves(S);
@@ -1099,7 +1216,7 @@ function build(SHEETS, C) {
     if (S.rentMissed >= 2) broke(S, "rent"); else if (late) say(S, "You have one week to pay the landlord. If you miss the rent again, you could lose the company.", "bad");
     if (!S.last && !S.over) event(S);
   }
-  function repossess(S) { alive(S).forEach(p => { if (wears(p, "creditarm")) { p.gear.aug_creditarm = ""; p.wound = Math.max(p.wound, 3); say(S, N.F.corvane.name + " has repossessed " + (p.cap ? "your" : p.name + "'s") + " arm. " + (p.cap ? "You're hurt." : "They're too hurt to work for now."), "bad"); mood(S, p, -15, "Their arm was repossessed"); } }); }
+  function repossess(S) { alive(S).forEach(p => { if (wears(p, "creditarm")) { p.gear.aug_creditarm = ""; p.wound = Math.max(p.wound, 3); record(S, p, "Hurt when " + N.F.corvane.name + " took back an arm.", "bad"); say(S, N.F.corvane.name + " has repossessed " + (p.cap ? "your" : p.name + "'s") + " arm. " + (p.cap ? "You're hurt." : "They're too hurt to work for now."), "bad"); mood(S, p, -15, "Their arm was repossessed"); } }); }
   function broke(S, why) { if (S.lastUsed) end(S, false, why === "debt" ? "You couldn't pay the debt." : "The company couldn't pay its rent."); else { S.last = { why }; say(S, (why === "debt" ? "You can't pay the debt." : "You've missed the rent twice in a row.") + " You have one last chance to save the company.", "big"); } }
   const lastJob = (S, area) => ({ id: 0, type: "raid", v: 0, size: 2, client: "", target: "city", area, title: "The job nobody else will take", text: "The client won't give a name. A lot of armed people are expecting you, which is why everyone else said no. It pays well.", time: "any", until: S.day + 2, pay: R.lastJobPay, loot: 300, heat: 14, dirty: 0, hard: 9.2 + week(S) * 0.4, off: 0, known: true, last: true, twist: "" });
   function lastChance(S, how) {
@@ -1169,7 +1286,7 @@ function build(SHEETS, C) {
     if (f.gear) S.stash[f.gear] = (S.stash[f.gear] || 0) + 1; if (f.shift) f.shift > 0 ? push(S, x.area, x.holder, x.rival, f.shift, true) : push(S, x.area, x.rival, x.holder, -f.shift, true); if (f.scoutAll) S.jobs.forEach(j => j.known = true); if (f.tiredCap) who(S, "you").tired = clamp(who(S, "you").tired + f.tiredCap, 0, 100);
     if (f.moodA) mood(S, a, f.moodA, "You chose: " + v.choices[i].label); if (f.moodB) mood(S, b, f.moodB, "You chose: " + v.choices[i].label); if (f.raiseA) a.wage = round(a.wage * f.raiseA); if (f.tiredA) a.tired = clamp(a.tired + f.tiredA, 0, 100); if (f.awayA) a.away = f.awayA; if (f.leaveA) { a.gone = "left"; told.push([a.name + " shakes your hand and leaves.", ""]); }
     if (f.arrest) { const p = pick(S, crew(S).filter(q => !q.away)); p.away = f.arrest; mood(S, p, -12, "You let the Curfew arrest them"); told.push(["The Curfew arrests " + p.name + ".", "bad"]); }
-    if (f.risk && next(S) < f.risk) { const p = f.riskWho === "a" ? a : pick(S, crew(S).length ? crew(S) : alive(S)); if (p && !p.cap && next(S) < 0.6) bury(S, p, f.died || "died in the City's raid", false, true); else if (p) { p.wound = Math.max(p.wound, 5); told.push([f.hurt ? fill(f.hurt, tx) : "You fight them off, but " + (p.cap ? "you're" : p.name + " is") + " badly hurt.", "bad"]); } } else if (f.risk) told.push([f.good ? fill(f.good, tx) : "You fight them off.", "good"]);
+    if (f.risk && next(S) < f.risk) { const p = f.riskWho === "a" ? a : pick(S, crew(S).length ? crew(S) : alive(S)); if (p && !p.cap && next(S) < 0.6) bury(S, p, f.died || "died in the City's raid", false, true); else if (p) { p.wound = Math.max(p.wound, 5); record(S, p, "Badly hurt, but not on a mission.", "bad"); told.push([f.hurt ? fill(f.hurt, tx) : "You fight them off, but " + (p.cap ? "you're" : p.name + " is") + " badly hurt.", "bad"]); } } else if (f.risk) told.push([f.good ? fill(f.good, tx) : "You fight them off.", "good"]);
     told.forEach(l => say(S, l[0], l[1])); const dead = S.graves[S.graves.length - 1]; if (dead && dead.day === S.day && !dead.out && !dead.shown) { dead.shown = 1; told.push([dead.name + " " + dead.how + ".", "dead"]); }
     S.outcome = told.length ? { ask: v.text, chose: v.choices[i].label, lines: told.map(l => tidy(l[0])), kinds: told.map(l => l[1]), dead: dead && !dead.out && dead.day === S.day && dead.shown === 1 ? dead.id : "" } : null; if (dead && dead.shown) dead.shown = 2;
     return true;
@@ -1212,7 +1329,7 @@ function build(SHEETS, C) {
       const c = who(S, "you"), b = N.B[x.bg], pts = x.st || {}; if (S.made || S.day > 1) return no("Too late for that."); if (!b) return no("Pick a background.");
       const used = ST.reduce((s, k) => s + (pts[k] || 0), 0); if (used > c.points || ST.some(k => (pts[k] || 0) < 0 || !Number.isInteger(pts[k] || 0) || c.st[k] + (pts[k] || 0) > R.statMost)) return no("You don't have that many points.");
       if (x.base !== undefined) { if (!N.H[x.base]) return no("Pick a base."); S.base = x.base; }
-      S.made = true; c.call = String(x.name || "").replace(/\s+/g, " ").trim().slice(0, 20); c.look = x.look || null; c.bg = b.id; SK.forEach(k => c[k] = b[k]); ST.forEach(k => c.st[k] += pts[k] || 0); c.points -= used; return yes();
+      S.made = true; c.call = String(x.name || "").replace(/\s+/g, " ").trim().slice(0, 20); c.look = x.look || null; c.bg = b.id; ST.forEach(k => c.st[k] += pts[k] || 0); c.points -= used; return yes();
     }
     if (what === "goal") { const g = S.goals[x.i]; if (!g) return no("Pick a challenge."); const c = goalBlocked(S, g); if (c) return no(c + "."); S.tried = S.tried || {}; S.tried[g.id] = 1; S.goal = { id: g.id, target: g.target, day: S.day + g.days, from: { jobs: S.stats.jobs, graves: S.graves.length, metal: metal(S) } }; say(S, "Challenge accepted: " + C.goals.find(q => q.id === g.id).name + ".", ""); return yes(); }
     if (what === "dropgoal") { if (!S.goal || S.goal.done) return no("You haven't taken on a challenge."); missGoal(S, "Challenge given up"); return yes(); }
@@ -1233,22 +1350,36 @@ function build(SHEETS, C) {
     if (what === "odd") { const n = S.actions; cash(S, R.oddJobPay * n, "Odd work"); who(S, "you").tired = clamp(who(S, "you").tired + 6 * n, 0, 100); S.actions = 0; return yes(); }
     if (what === "low") { heat(S, -R.lieLowHeat * S.actions * (perk(S, "safehouse") || 1)); S.actions = 0; return yes(); }
     if (what === "night") { const n = crew(S).filter(p => !p.away), c = 45 * n.length; if (!n.length) return no("You have nobody to give a night off."); if (S.cash < c) return no("You can't afford it."); cash(S, -c, "A night off for everyone"); n.forEach(p => { mood(S, p, 9, "You gave them a night off"); p.tired = clamp(p.tired - 8, 0, 100); }); S.actions--; return yes(); }
-    if (what === "clinic") { const p = who(S, x.id); if (!p || p.gone || p.wound <= 0) return no("They're not hurt."); const c = clinicCost(S); if (S.cash < c) return no("You can't afford it."); cash(S, -c, "Doctor for " + (p.cap ? "you" : p.name)); p.wound = Math.floor(p.wound) / 2; S.actions--; if (!p.cap) mood(S, p, 4, "You paid for the doctor"); return yes(); }
+    if (what === "clinic") { const p = who(S, x.id); if (!p || p.gone || p.wound <= 0) return no("They're not hurt."); const c = clinicCost(S); if (S.cash < c) return no("You can't afford it."); cash(S, -c, "Doctor for " + (p.cap ? "you" : p.name)); p.wound = Math.floor(p.wound) / 2; p.cared = 1; if (!p.wound) healed(S, p); S.actions--; if (!p.cap) mood(S, p, 4, "You paid for the doctor"); return yes(); }
     if (what === "treat") { const p = who(S, x.id); if (!p || p.gone || !p.flaw || p.away) return no("There's nothing to treat."); const c = p.flawSet ? R.treatFlawLate : R.treatFlawEarly; if (S.cash < c) return no("You can't afford it."); cash(S, -c, "Flaw treatment for " + p.name); p.away = p.flawSet ? 4 : 2; p.back = "flaw"; S.actions--; return yes(); }
-    if (what === "train") { const t = (x.team || []).map(id => who(S, id)); if (!t.length || t.length > 4 || !SK.includes(x.skill) || !t.every(p => p && ready(p))) return no("Pick up to four people who are fit."); const c = R.trainCost * t.filter(p => !p.cap).length; if (S.cash < c) return no("You can't afford it."); cash(S, -c, "Training"); const m = t.some(p => p.strength === "mentor"); t.forEach(p => { p[x.skill] = Math.min(9, p[x.skill] + 0.35 * clamp(1 + over5(p, "brn") * R.brainsLearn, 0.5, 1.6) * (m && p.strength !== "mentor" ? 1 + amt("mentor") : 1)); p.tired = clamp(p.tired + R.trainTired, 0, 100); }); S.actions--; return yes(); }
+    if (what === "ease") { const p = who(S, x.id), c = p && !p.gone && (p.scars || []).find(q => q.id === "trauma"); if (!c || c.eased) return no("There's nothing to treat."); if (S.cash < R.traumaCost) return no("You can't afford it."); cash(S, -R.traumaCost, "Trauma treatment for " + p.name); c.eased = 1; S.actions--; record(S, p, "Got treatment for trauma.", "good"); mood(S, p, 4, "You paid for treatment"); return yes(); }
+    // Training raises the five main stats and nothing else. Each round gets someone part of the way to the next point.
+    if (what === "train") {
+      const t = (x.team || []).map(id => who(S, id)), k = x.stat; if (!t.length || t.length > 4 || new Set(t).size !== t.length || !t.every(p => p && ready(p))) return no("Pick up to four people who are fit."); if (!ST.includes(k)) return no("Pick a stat.");
+      const top = t.find(p => p.st[k] >= R.statMost); if (top) return no(top.name + (top.cap ? " are" : " is") + " already at " + R.statMost + ".");
+      const c = R.trainCost * t.filter(p => !p.cap).length; if (S.cash < c) return no("You can't afford it."); cash(S, -c, "Training"); const m = t.some(p => p.strength === "mentor"), rose = [];
+      t.forEach(p => { p.prac = Object.assign({}, p.prac); p.prac[k] = (p.prac[k] || 0) + R.trainGain * sharp(p) * (m && p.strength !== "mentor" ? 1 + amt("mentor") : 1); if (p.prac[k] >= 0.999) { p.prac[k] = Math.max(0, p.prac[k] - 1); p.st[k]++; if (p.st[k] >= R.statMost) p.prac[k] = 0; rose.push(p); record(S, p, "Trained " + N.S[k].name + " up to " + p.st[k] + ".", "good"); } p.tired = clamp(p.tired + R.trainTired, 0, 100); });
+      S.actions--; return yes(rose.length ? "Training raised " + N.S[k].name + " for " + list(rose.map(p => p.cap ? "you" : p.name)) + "." : "");
+    }
     return no("I don't know how to do that.");
   }
   const noFit = (p, g) => wears(p, g.id) ? "Already equipped" : load(p) + g.load > cyber(p) + R.overMost ? "No room for another implant" : "";
   const clinicCost = S => round(R.clinicCost * (1 - basePerk(S, "clinic")) * (1 - areaPerk(S, "blocks")) * (perk(S, "streetdoc") ? 1 - perk(S, "streetdoc") : 1));
   const amendsCost = (S, f) => round(300 + Math.abs(S.trust[f]) * 14);
   function canBuy(S, g) { if (g.seller === "any") return ""; if (S.out[g.seller]) return N.F[g.seller].name + " has gone into hiding"; const need = g.trust - (S.signed === g.seller ? 15 : 0); return S.trust[g.seller] < need ? "Needs " + need + " trust with " + N.F[g.seller].name + ". You have " + S.trust[g.seller] : ""; }
+  // A game saved when people still had four skills: the skills go, everyone gets a background, and every two points a skill had grown become a stat point to spend.
+  const STARTED = { marrow: 10, pike: 9, fenn: 11, wick: 10, brandt: 10, sable: 12, ivo: 12, juna: 12, osk: 9, vesper: 12, rook: 11, teodor: 11, cass: 9, nim: 10, hale: 10, dox: 10, mirelle: 11, anselm: 11 }, BEGAN = { soldier: 10, thief: 10, mechanic: 12, medic: 12 };
+  function unskill(p) {
+    if (!p.prac) p.prac = {}; if (!p.bg) p.bg = p.cap ? "drifter" : N.P[p.id].bg; if (p.guns === undefined) return;
+    const grown = p.guns + p.quiet + p.tech + p.medic - (p.cap ? BEGAN[p.bg] || 10 : STARTED[p.id] + 1); p.points = (p.points || 0) + Math.max(0, Math.floor(grown / 2)); ["guns", "quiet", "tech", "medic"].forEach(k => delete p[k]);
+  }
   // A game saved with the older six stats: Toughness and Cyber capacity become Stamina, and nothing already spent is lost.
-  function convert(S) { S.people.concat(S.candidates || []).forEach(p => { if (p.st && p.st.sta === undefined) { p.st.sta = Math.max(1, Math.round(((p.st.tgh || 5) + (p.st.cyb || 5)) / 2)); delete p.st.tgh; delete p.st.cyb; delete p.st.nrv; } }); if (!S.base) S.base = "blocks"; if (!S.floods) S.floods = []; if (S.flood === undefined) S.flood = null; if (!S.dryUntil) S.dryUntil = 0; return S; }
+  function convert(S) { S.people.concat(S.candidates || []).forEach(p => { if (p.st && p.st.sta === undefined) { p.st.sta = Math.max(1, Math.round(((p.st.tgh || 5) + (p.st.cyb || 5)) / 2)); delete p.st.tgh; delete p.st.cyb; delete p.st.nrv; } }); S.people.concat(S.candidates || []).forEach(p => { ["scars", "rec", "healing"].forEach(k => { if (!p[k]) p[k] = []; }); p.shot = p.shot || 0; p.downs = p.downs || 0; unskill(p); }); if (!S.base) S.base = "blocks"; if (!S.floods) S.floods = []; if (S.flood === undefined) S.flood = null; if (!S.dryUntil) S.dryUntil = 0; return S; }
   function newWrapped(seed) { const S = newGame(seed); S.worked = {}; S.drive = {}; FI.forEach(f => S.drive[f] = 0.4 + Math.pow(next(S), 2) * 2.4);
     // When the water comes. Early enough to matter, and never too late to recover from.
     const mid = Math.round(R.days * 0.3), kind = () => next(S) < R.floodStorm ? "storm" : "tide"; if (next(S) < R.floodFirst) S.floods.push({ day: mid + Math.floor(next(S) * 6), kind: kind() }); if (next(S) < R.floodSecond) S.floods.push({ day: Math.round(R.days * 0.66) + Math.floor(next(S) * 5), kind: kind() });
     return S; }
-  return { GOODS, cantFeed, market, larder, short, daysHeld, weekCost, full, keep, nextBill, home, wet, floodName, soaked, N, C, newGame: newWrapped, act, blocked, danger, reasons, odds, bleed, color, points, eventView, billList, billTotal, feeOf, priceOf, canBuy, clinicCost, amendsCost, goalNow, trustWord, heatWord, effective, who, crew, alive, ready, isKnown, canGoNow, holds, cityShare, enemies, perk, areaPerk, week, clone, tidy, usd, article, list, served, mission0: C, ST, load, cyber, derived, parts, wears, needXp, noFit, leave, canSlipOut, goalBlocked, lastJob, convert, lastStep, words, kindWords: j => C.lines[C.kinds[j.type]], power, chance, skillNow, SKN, SK, FI, AI, nm, fill, makeMission, auto, next, twistOf: id => C.twists.find(t => t.id === id) };
+  return { mayScar, nerve, PARTS, hit, tires, scar, fixed, harm, GOODS, cantFeed, market, larder, short, daysHeld, weekCost, full, keep, nextBill, home, wet, floodName, soaked, N, C, newGame: newWrapped, act, blocked, danger, reasons, odds, bleed, color, points, eventView, billList, billTotal, feeOf, priceOf, canBuy, clinicCost, amendsCost, goalNow, trustWord, heatWord, effective, who, crew, alive, ready, isKnown, canGoNow, holds, cityShare, enemies, perk, areaPerk, week, clone, tidy, usd, article, list, served, mission0: C, ST, load, cyber, derived, parts, wears, needXp, noFit, able, sharp, leave, canSlipOut, goalBlocked, lastJob, convert, lastStep, words, kindWords: j => C.lines[C.kinds[j.type]], power, chance, skillNow, SKN, SK, FI, AI, nm, fill, makeMission, auto, next, twistOf: id => C.twists.find(t => t.id === id) };
 }
 build.addSheets = addSheets;
 if (typeof module !== "undefined") module.exports = build; else root.buildEngine = build;
@@ -1309,11 +1440,11 @@ async function read(buf) {
     out[name] = rows;
   } return out;
 }
-// Puts a loaded file's values over ours, by Id. Anything that doesn't fit is reported, never guessed.
+// Puts a loaded file's values over ours, by Id and column name. A column we no longer have is left out. Anything that doesn't fit is reported, never guessed.
 function merge(SHEETS, got) {
   const N = JSON.parse(JSON.stringify(SHEETS)), bad = []; let changed = 0;
-  for (const n in N) { if (!got[n]) { bad.push("There's no sheet called " + n); continue; } const two = n === "Events" || n === "Twists", key = r => two ? r[0] + "|" + r[1] : String(r[0]), by = {}; got[n].forEach(r => { if (r.length) by[key(r)] = r; });
-    N[n].rows.forEach(r => { const g = by[key(r)]; if (!g) { bad.push(n + ": " + r[0] + " is missing"); return; } r.forEach((v, k) => { if (k === 0 || g[k] === undefined) return; if (typeof v === "number") { const q = g[k] === "" ? 0 : Number(g[k]); if (!Number.isFinite(q)) bad.push(n + ": " + r[0] + ", " + N[n].cols[k] + " isn't a number"); else if (q !== v) { r[k] = q; changed++; } } }); }); }
+  for (const n in N) { if (!got[n]) { bad.push("There's no sheet called " + n); continue; } const two = n === "Events" || n === "Twists", key = r => two ? r[0] + "|" + r[1] : String(r[0]), by = {}, cols = N[n].cols, head = got[n].find(r => String(r[0]) === cols[0]) || cols, at = cols.map(c => head.indexOf(c)); got[n].forEach(r => { if (r.length) by[key(r)] = r; });
+    N[n].rows.forEach(r => { const g = by[key(r)]; if (!g) { bad.push(n + ": " + r[0] + " is missing"); return; } r.forEach((v, k) => { const i = at[k]; if (k === 0 || i < 0 || g[i] === undefined) return; if (typeof v === "number") { const q = g[i] === "" ? 0 : Number(g[i]); if (!Number.isFinite(q)) bad.push(n + ": " + r[0] + ", " + N[n].cols[k] + " isn't a number"); else if (q !== v) { r[k] = q; changed++; } } }); }); }
   return { sheets: N, bad, changed };
 }
 const X = { write, read, merge }; if (typeof module !== "undefined") module.exports = X; else root.XLSX = X;
@@ -1470,7 +1601,7 @@ const BEFORE = { days: 21, startCash: 2200, finalDebt: 13500, upkeepPerPerson: 4
 // Factions that were renamed. An older save has the old names written in its reports, so they change when it opens. The ids stay the same.
 const RENAMED = { "Corvane Mutual's": "Vantry's", "Corvane Mutual": "Vantry Systems" }, rename = o => { if (!o) return o; let t = JSON.stringify(o); for (const k in RENAMED) t = t.split(k).join(RENAMED[k]); return JSON.parse(t); };
 let nums = store.get("numbers"); if (nums && nums.Rules && !nums.Bases) { nums.Rules.rows = nums.Rules.rows.filter(r => BEFORE[r[0]] !== r[1]); delete nums.People; delete nums.Gear; } if (!fits(nums)) nums = copy(ORIGINAL); let saved = rename(store.get("save")), E, S = null, rec = null, D = null;
-const ui = { cr: null, tab: "jobs", job: 0, team: ["you"], plan: "quiet", terms: { pay: 0, loot: 0, cover: 0 }, who: "", fac: "", skill: "guns", train: [], sheet: "Rules", view: "start", toast: "", result: null, tell: 0 };
+const ui = { cr: null, tab: "jobs", job: 0, team: ["you"], plan: "quiet", terms: { pay: 0, loot: 0, cover: 0 }, who: "", fac: "", stat: "str", train: [], sheet: "Rules", view: "start", toast: "", result: null, tell: 0 };
 function engine(n) { try { E = buildEngine(copy(n), CONTENT); return true; } catch (e) { console.error(e); return false; } }
 if (!engine(nums)) { nums = copy(ORIGINAL); engine(nums); }
 function keep() { store.set("save", S ? { S, rec, nums: rec.nums, result: ui.result, out: ui.out } : null); }
@@ -1493,12 +1624,12 @@ function face(id, dead) {
 const newLook = () => { const n = k => Math.floor(Math.random() * k); return { skin: n(6), color: n(6), coat: n(6), hair: n(6), face: n(5) }; };
 const needsCaptain = () => !S.made && !S.goal && S.day === 1 && !S.stats.choices;
 function creator() {
-  const c = ui.cr; if (!c.base) c.base = "blocks"; const cap = E.who(S, "you"), used = E.ST.reduce((s, k) => s + (c.st[k] || 0), 0), left = cap.points - used, shown = Object.assign({}, cap, E.N.B[c.bg], { id: "you", cap: true, gear: {}, st: Object.fromEntries(E.ST.map(k => [k, cap.st[k] + (c.st[k] || 0)])) }), on = b => b ? 'aria-pressed="true"' : 'aria-pressed="false"';
+  const c = ui.cr; if (!c.base) c.base = "blocks"; const cap = E.who(S, "you"), used = E.ST.reduce((s, k) => s + (c.st[k] || 0), 0), left = cap.points - used, shown = Object.assign({}, cap, { bg: c.bg, gear: {}, st: Object.fromEntries(E.ST.map(k => [k, cap.st[k] + (c.st[k] || 0)])) }), on = b => b ? 'aria-pressed="true"' : 'aria-pressed="false"';
   const sw = (k, label) => `<div class="pickrow"><span>${label}</span><div class="wrap">${LOOK[k].map((v, i) => btn("cr", k === "hair" || k === "face" ? v : `<i style="background:${v}"></i>`, { k, v: i }, k === "hair" || k === "face" ? "" : "sw").replace("<button", `<button ${on(c.look[k] === i)} aria-label="${label} ${k === "hair" || k === "face" ? v : i + 1}"`)).join("")}</div></div>`;
   return `<div class="stack"><h2>Create your captain</h2><div class="maker"><div class="pic">${draw(c.look)}${btn("crand", "Random look")}</div><div class="stack"><label class="pickrow"><span>Name</span><input id="capname" type="text" maxlength="20" value="${esc(c.name)}" placeholder="Captain" autocomplete="off"></label>${sw("skin", "Skin")}${sw("hair", "Hair")}${sw("color", "Hair color")}${sw("face", "Face")}${sw("coat", "Coat")}</div></div>
-  <h2>Background</h2><div class="wrap">${Object.values(E.N.B).map(b => btn("crbg", `${esc(b.name)}<small style="display:block">${esc(b.text)}. ${E.SK.map(k => SKW[k] + " " + b[k]).join(", ")}</small>`, { id: b.id }).replace("<button", `<button ${on(c.bg === b.id)}`)).join("")}</div>
+  <h2>Background</h2><p class="dim">What you did before you started the company.</p><div class="wrap">${Object.values(E.N.B).map(b => btn("crbg", `${esc(b.name)}<small style="display:block">${esc(b.text)}</small>`, { id: b.id }).replace("<button", `<button ${on(c.bg === b.id)}`)).join("")}</div>
   <h2>Base</h2><p class="dim">Where your company lives. You can't move later.</p><div class="wrap">${Object.values(E.N.H).map(b => btn("crbase", `${esc(b.name)}<small style="display:block">${money(b.rent)} rent a week. ${esc(b.text)}.</small>`, { id: b.id }).replace("<button", `<button ${on(c.base === b.id)}`)).join("")}</div>
-  <h2>Stats: ${plural(left, "point")} left</h2><p class="dim">Each main stat drives everything listed under it.</p><div class="stats wide">${E.ST.map(k => `<div class="st"><span title="${esc(E.N.S[k].text)}">${esc(E.N.S[k].name)} <b>${cap.st[k] + (c.st[k] || 0)}</b></span><span class="pm">${btn("crst", "-", { k, d: -1 }, "", c.st[k] ? "" : "None added").replace("<button", `<button aria-label="One less ${esc(E.N.S[k].name)}"`)}${btn("crst", "+", { k, d: 1 }, "", left < 1 ? "No points left" : "").replace("<button", `<button aria-label="One more ${esc(E.N.S[k].name)}"`)}</span>${drives(shown, k)}</div>`).join("")}</div>
+  <h2>Stats: ${plural(left, "point")} left</h2><p class="dim">Each stat affects everything listed under it.</p><p>With this captain:</p>${skills(shown)}<div class="stats wide">${E.ST.map(k => `<div class="st"><span title="${esc(E.N.S[k].text)}">${esc(E.N.S[k].name)} <b>${cap.st[k] + (c.st[k] || 0)}</b></span><span class="pm">${btn("crst", "-", { k, d: -1 }, "", c.st[k] ? "" : "None added").replace("<button", `<button aria-label="One less ${esc(E.N.S[k].name)}"`)}${btn("crst", "+", { k, d: 1 }, "", left < 1 ? "No points left" : "").replace("<button", `<button aria-label="One more ${esc(E.N.S[k].name)}"`)}</span>${drives(shown, k)}</div>`).join("")}</div>
   <div class="gobar">${btn("create", "Start with this captain", null, "go")}${left ? ` <span class="dim">${left === 1 ? "You can spend your last point later." : "You can spend the " + left + " points you have left later."}</span>` : ""}</div></div>`;
 }
 // The city, as it is right now. city.js draws it, and everything it shows comes from the rules.
@@ -1545,27 +1676,32 @@ const col = c => `<span class="c-${c}">${SIGN[c]} ${WORD[c]}</span>`, colors = (
 // What a choice does to you, one effect on a line: [text, 1 good, -1 bad, 0 could go either way]. The sign is for anyone who can't tell the colors apart.
 const TONE = v => v > 0 ? "green" : v < 0 ? "red" : "yellow", eff = l => l.filter(Boolean).map(([t, v]) => `<span class="ef e-${TONE(v)}"><i aria-hidden="true">${SIGN[TONE(v)]}</i>${esc(t)}</span>`).join(""), tint = (t, v) => `<span class="e-${TONE(v)}">${t}</span>`;
 const btn = (act, label, x, cls, off) => `<button data-act="${act}"${x ? ` data-x="${esc(JSON.stringify(x))}"` : ""} class="${cls || ""}"${off ? ` disabled title="${esc(off)}"` : ""}>${label}</button>`;
-const SKW = { guns: "Guns", quiet: "Stealth", tech: "Tech", medic: "Medic" };
+const SKW = Object.fromEntries(E.SK.map(s => [s, E.N.Y[s].name]));
 const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
-function gearSum(p, s) { let n = 0; for (const k in p.gear) if (p.gear[k]) n += E.N.G[p.gear[k]][s]; return n; }
-const skills = p => `<div class="skills">${E.SK.map(s => { const g = gearSum(p, s); return `<span>${SKW[s]} <b>${E.derived(S, p)[{ guns: "str", quiet: "ref", tech: "brn", medic: "brn" }[s]].find(d => d[0] === SKW[s])[1]}</b></span>`; }).join("")}</div>`;
+// How good someone is at each part of a mission. It comes from their stats, what they used to be, their gear and their scars.
+const skills = p => `<div class="skills">${E.SK.map(s => `<span>${SKW[s]} <b>${Math.max(0, Math.round(E.able(p, s)))}</b></span>`).join("")}</div>`;
+const past = p => { const b = E.N.B[p.bg]; return b ? `<p><b>${p.cap ? "You used" : "Used"} to ${esc(b.was)}.</b> <span class="dim">${esc(b.text)}.</span></p>` : ""; };
 // Five main stats, each with everything it drives right under it. "add" is what the captain creator has added so far.
 const drives = (p, k) => `<small>${E.derived(S, p)[k].map(d => `<span class="dv">${esc(d[0])} <b>${esc(d[1])}</b></span>`).join("")}</small>`;
 const stats = (p, plus) => `<div class="stats">${E.ST.map(k => `<div class="st"><span title="${esc(E.N.S[k].text)}">${esc(E.N.S[k].name)} <b>${p.st[k]}</b></span>${plus ? btn("level", "+", { id: p.id, k }, "", p.st[k] >= E.N.R.statMost ? "As high as it goes" : "").replace("<button", `<button aria-label="One more ${esc(E.N.S[k].name)}"`) : ""}${drives(p, k)}</div>`).join("")}</div>`;
-const level = p => `<div>${p.points ? `<p class="note"><b>${plural(p.points, "point")} to spend.</b> A point you spend can't be taken back. Skills grow by doing jobs and training.</p>` : ""}<p style="margin-top:6px"><b>Level ${p.level}</b> <span class="dim">${Math.floor(p.xp)} of ${E.needXp(p)} to the next</span></p>${stats(p, p.points > 0)}</div>`;
+const level = p => `<div>${p.points ? `<p class="note"><b>${plural(p.points, "point")} to spend.</b> A point you spend can't be taken back.</p>` : ""}<p style="margin-top:6px"><b>Level ${p.level}</b> <span class="dim">${Math.floor(p.xp)} of ${E.needXp(p)} to the next</span></p>${past(p)}${stats(p, p.points > 0)}</div>`;
 const tired = p => p.tired >= E.N.R.tiredAwful ? "Worn out" : p.tired >= E.N.R.tiredBad ? "Tired" : "";
-function state(p) { const l = []; if (p.away && !p.cap) l.push("Away " + plural(Math.ceil(p.away), "day")); if (p.wound > 0) l.push((p.wound >= 3 && !p.cap ? "Too hurt to go, " : "Hurt, ") + plural(Math.ceil(p.wound), "day") + " left"); if (tired(p)) l.push(tired(p)); if (!p.cap && p.mood < 18) l.push("About to quit"); else if (!p.cap && p.mood < 30) l.push("Close to breaking down"); if (p.crash) l.push("On a stim"); if (E.load(p) > E.cyber(p)) l.push("Over cyber capacity"); return l; }
+function state(p) { const l = []; if (p.away && !p.cap) l.push("Away " + plural(Math.ceil(p.away), "day")); if (p.wound > 0) l.push((p.wound >= 3 && !p.cap ? "Too hurt to go" : "Hurt") + ((l => l.length ? " (" + l.join(", ") + ")" : "")([...new Set((p.healing || []).map(h => h.part))])) + ", " + plural(Math.ceil(p.wound), "day") + " left"); if (tired(p)) l.push(tired(p)); if (!p.cap && p.mood < 18) l.push("About to quit"); else if (!p.cap && p.mood < 30) l.push("Close to breaking down"); if (p.crash) l.push("On a stim"); if (E.load(p) > E.cyber(p)) l.push("Over cyber capacity"); return l; }
 function traits(p) { return [p.strength, p.turned, p.flaw].filter(Boolean).map(t => { const T = E.N.T[t]; return `<p><b class="${T.kind === "flaw" ? "bad" : "good"}">${esc(T.name)}</b>${t === p.flaw && p.flawSet ? " (worse)" : ""}. <span class="dim">${esc(t === "lucky" && !p.lucky ? "Has already cheated death" : T.text)}.</span></p>`; }).join(""); }
+// Lasting scars, each with what it does, and everything that has happened to them. An implant that replaces the part undoes the harm.
+const scars = p => (p.scars || []).map(c => { const Z = E.N.Z[c.id], off = E.fixed(p, Z.part), good = Z.kind !== "harm"; return `<div class="scar"><b>${esc(Z.name)}.</b> <span class="dim">${esc(c.how)}, day ${c.d}.</span>${eff([off ? ["An implant has replaced the damaged part, so it does no harm", 1] : [Z.text, good ? 1 : -1], c.eased && ["Treated, so panic is less likely than before", 1]])}</div>`; }).join("");
+const totals = p => [p.jobs ? plural(p.jobs, "mission") : "no missions yet", p.shot ? "shot " + (p.shot === 1 ? "once" : p.shot === 2 ? "twice" : p.shot + " times") : "never shot", p.downs ? "went down " + (p.downs === 1 ? "once" : p.downs === 2 ? "twice" : p.downs + " times") : ""].filter(Boolean).join(", ");
+const service = p => { const t = (p.scars || []).find(c => c.id === "trauma"), c = E.N.R.traumaCost; return `<div class="record"><p><b>Service record</b></p><p>${p.cap ? "In charge since day 1" : "Joined on day " + p.since}. ${totals(p).replace(/^./, x => x.toUpperCase())}.</p>${scars(p) || `<p class="dim">No lasting scars.</p>`}${t && !t.eased && !S.over ? btn("ease", `Treat trauma (${money(c)}, 1 action)<small>${eff([["Panic becomes less likely", 1], ["It never goes away completely", -1]])}</small>`, { id: p.id }, "", S.actions < 1 ? "No actions left" : S.cash < c ? "You can't afford it" : "") : ""}${(p.rec || []).length ? `<div class="log">${p.rec.slice().reverse().map(r => `<p class="${r.k}"><span class="dim">Day ${r.d}:</span> ${esc(r.t)}</p>`).join("")}</div>` : ""}</div>`; };
 function person(p) {
   const open = ui.who === p.id, st = state(p), R = E.N.R; let m = "";
   if (open) {
-    const g = Object.values(p.gear).filter(Boolean).map(k => esc(E.N.G[k].name)); m = `<div class="more stack">${level(p)}${p.cap ? `<p class="dim">You lead every job. Too much fatigue costs you an action in the morning and lowers your skills.</p>` : traits(p) + `<p class="dim">Likes ${esc(E.nm(E.N.P[p.id].likes))}. Can't stand ${esc(E.nm(E.N.P[p.id].hates))}. From ${esc(E.N.A[E.N.P[p.id].home].name)}. ${money(p.wage)} a week.</p>`}<p>Gear: ${g.length ? g.join(", ") : "none"}.</p>${p.cap ? "" : `<div><b>What's affecting their mood</b>${p.why.length ? p.why.map(w => `<p class="${w.n > 0 ? "good" : "bad"}">${w.n > 0 ? "+" : ""}${w.n} ${esc(w.t)}, day ${w.d}</p>`).join("") : `<p class="dim">Nothing has happened yet.</p>`}</div>`}<div class="wrap">${p.flaw && !p.away ? btn("treat", `Treat flaw: ${esc(E.N.T[p.flaw].name)} (${money(p.flawSet ? R.treatFlawLate : R.treatFlawEarly)}, 1 action, away ${p.flawSet ? 4 : 2} days)`, { id: p.id }, "", S.cash < (p.flawSet ? R.treatFlawLate : R.treatFlawEarly) ? "You can't afford it" : "") : ""}${p.crash ? "" : btn("stim", "Take a stim (" + money(R.stimCost) + "): " + tint("less tired now", 1) + ", but " + tint("a crash tomorrow", -1), { id: p.id }, "", S.cash < R.stimCost ? "You can't afford it" : "")}</div><div class="wrap">${btn("who", "Done", { id: p.id }, "go")}</div>${p.cap ? "" : ui.firing === p.id ? `<div class="firing"><p><b>Fire ${esc(p.name)}?</b> ${tint("They'll leave the company for good.", -1)}</p><div class="wrap">${btn("askfire", "Keep " + esc(p.name), { id: "" })}${btn("fire", "Yes, fire " + esc(p.name), { id: p.id }, "danger")}</div></div>` : `<div class="firing">${btn("askfire", "Fire " + esc(p.name), { id: p.id }, "danger")}</div>`}</div>`;
+    const g = Object.values(p.gear).filter(Boolean).map(k => esc(E.N.G[k].name)); m = `<div class="more stack">${level(p)}${p.cap ? `<p class="dim">You lead every job. Too much fatigue costs you an action in the morning and makes you worse at everything.</p>` : traits(p) + `<p class="dim">Likes ${esc(E.nm(E.N.P[p.id].likes))}. Can't stand ${esc(E.nm(E.N.P[p.id].hates))}. From ${esc(E.N.A[E.N.P[p.id].home].name)}. ${money(p.wage)} a week.</p>`}<p>Gear: ${g.length ? g.join(", ") : "none"}.</p>${service(p)}${p.cap ? "" : `<div><b>What's affecting their mood</b>${p.why.length ? p.why.map(w => `<p class="${w.n > 0 ? "good" : "bad"}">${w.n > 0 ? "+" : ""}${w.n} ${esc(w.t)}, day ${w.d}</p>`).join("") : `<p class="dim">Nothing has happened yet.</p>`}</div>`}<div class="wrap">${p.flaw && !p.away ? btn("treat", `Treat flaw: ${esc(E.N.T[p.flaw].name)} (${money(p.flawSet ? R.treatFlawLate : R.treatFlawEarly)}, 1 action, away ${p.flawSet ? 4 : 2} days)`, { id: p.id }, "", S.cash < (p.flawSet ? R.treatFlawLate : R.treatFlawEarly) ? "You can't afford it" : "") : ""}${p.crash ? "" : btn("stim", "Take a stim (" + money(R.stimCost) + "): " + tint("less tired now", 1) + ", but " + tint("a crash tomorrow", -1), { id: p.id }, "", S.cash < R.stimCost ? "You can't afford it" : "")}</div><div class="wrap">${btn("who", "Done", { id: p.id }, "go")}</div>${p.cap ? "" : ui.firing === p.id ? `<div class="firing"><p><b>Fire ${esc(p.name)}?</b> ${tint("They'll leave the company for good.", -1)}</p><div class="wrap">${btn("askfire", "Keep " + esc(p.name), { id: "" })}${btn("fire", "Yes, fire " + esc(p.name), { id: p.id }, "danger")}</div></div>` : `<div class="firing">${btn("askfire", "Fire " + esc(p.name), { id: p.id }, "danger")}</div>`}</div>`;
   }
-  return `<div class="person">${face(p.id)}<div><div class="row"><button class="name" data-act="who" data-x='${JSON.stringify({ id: p.id })}' aria-expanded="${open}">${esc(p.cap && p.call ? p.call + " (you)" : p.name)}</button>${p.cap ? "" : `<span class="dim">${esc(E.N.T[p.flaw || p.turned || p.strength].name)}</span>`}</div>${skills(p)}${p.points && !needsCaptain() ? `<button class="name lvl" data-act="who" data-x='${JSON.stringify({ id: p.id })}'>${plural(p.points, "point")} to spend</button>` : ""}${st.length ? `<p class="bad">${st.join(". ")}</p>` : ""}${p.wound > 0 && !S.over ? `<div class="heal"><p class="dim">Wounds heal with time. A doctor cuts the days left in half.</p>${btn("clinic", "See a doctor (" + money(E.clinicCost(S)) + ", 1 action)", { id: p.id }, "", S.actions < 1 ? "No actions left" : S.cash < E.clinicCost(S) ? "You can't afford it" : "")}</div>` : ""}${p.cap ? "" : `<div class="lb"><span>Mood</span><div class="bar"><i style="width:${p.mood}%;background:var(--mood)"></i></div></div>`}<div class="lb"><span>Fatigue</span><div class="bar"><i style="width:${p.tired}%;background:var(--tired)"></i></div></div></div>${m}</div>`;
+  return `<div class="person">${face(p.id)}<div><div class="row"><button class="name" data-act="who" data-x='${JSON.stringify({ id: p.id })}' aria-expanded="${open}">${esc(p.cap && p.call ? p.call + " (you)" : p.name)}</button>${p.cap ? "" : `<span class="dim">${esc(E.N.T[p.flaw || p.turned || p.strength].name)}</span>`}</div>${skills(p)}${p.points && !needsCaptain() ? `<button class="name lvl" data-act="who" data-x='${JSON.stringify({ id: p.id })}'>${plural(p.points, "point")} to spend</button>` : ""}${st.length ? `<p class="bad">${st.join(". ")}</p>` : ""}${p.wound > 0 && !S.over ? `<div class="heal"><p class="dim">Wounds heal with time. A doctor cuts the days left in half${E.mayScar(p) ? ", and makes a lasting scar less likely" : ""}.</p>${btn("clinic", "See a doctor (" + money(E.clinicCost(S)) + ", 1 action)", { id: p.id }, "", S.actions < 1 ? "No actions left" : S.cash < E.clinicCost(S) ? "You can't afford it" : "")}</div>` : ""}${p.cap ? "" : `<div class="lb"><span>Mood</span><div class="bar"><i style="width:${p.mood}%;background:var(--mood)"></i></div></div>`}<div class="lb"><span>Fatigue</span><div class="bar"><i style="width:${p.tired}%;background:var(--tired)"></i></div></div></div>${m}</div>`;
 }
 
 // ---------- the middle ----------
-const cache = {}; function danger(j, team, plan) { const k = [S.day, S.half, j.id, j.known, team.join(), plan, S.heat, S.flags.blackout, team.map(id => { const p = E.who(S, id); return [p.tired, p.wound, p.mood | 0, JSON.stringify(p.gear), p.guns, p.quiet, p.tech, p.medic, p.flaw, p.turned].join(); }).join("/")].join("|"); if (!cache.k || cache.k !== S.day * 2 + S.half) { for (const q in cache) delete cache[q]; cache.k = S.day * 2 + S.half; } return cache[k] || (cache[k] = E.danger(S, j, team, plan, 900)); }
+const cache = {}; function danger(j, team, plan) { const k = [S.day, S.half, j.id, j.known, team.join(), plan, S.heat, S.flags.blackout, team.map(id => { const p = E.who(S, id); return [p.tired, p.wound, p.mood | 0, JSON.stringify(p.gear), JSON.stringify(p.st), p.bg, p.flaw, p.turned, JSON.stringify(p.scars)].join(); }).join("/")].join("|"); if (!cache.k || cache.k !== S.day * 2 + S.half) { for (const q in cache) delete cache[q]; cache.k = S.day * 2 + S.half; } return cache[k] || (cache[k] = E.danger(S, j, team, plan, 900)); }
 const when = j => j.time === "any" ? "Day or night" : j.time === "night" ? "Night only" : "Day only";
 const left = j => { const d = j.until - S.day; return d <= 0 ? "last chance today" : d === 1 ? "until tomorrow" : d + " days left"; };
 const best3 = (j, plan) => { const st = E.N.J[j.type][plan] || E.N.J[j.type].loud, sc = p => st.reduce((s, k) => s + E.effective(S, p, k, j), 0); return ["you", ...E.crew(S).filter(p => E.ready(p)).sort((a, b) => sc(b) - sc(a)).slice(0, 3).map(p => p.id)]; };
@@ -1613,26 +1749,29 @@ function pantry() {
   ${broke ? `<p class="bad">You couldn't pay for all the food and water, so everyone is on short rations until day ${L.hungry}. They tire faster, sleep badly, and lose mood every night. You can still raise their mood, such as with a night off.</p>` : L.short ? `<p class="bad">Everyone is on short rations. They tire faster, sleep badly, and lose mood every night.</p>${btn("rations", "Go back to full meals", { short: false })}` : btn("rations", `Put everyone on short rations<small>${eff([[`They eat and drink ${pc(1 - R.shortEats)} less`, 1], [`A night's rest takes away ${pc(R.shortSleep)} less fatigue`, -1], [`Missions tire everyone ${pc(R.shortTires)} more`, -1], ["Everyone's mood drops every night", -1]])}</small>`, { short: true }, "choice")}`;
 }
 function jobs() { const a = S.actions < 1 ? "No actions left" : "", R = E.N.R, cs = E.crew(S).filter(p => !p.away).length; return `<div class="stack">${halfNote()}${whatsNew()}${flood()}${S.jobs.length ? S.jobs.map(jobCard).join("") : `<p>No jobs on offer${S.day >= R.days ? ", and no more are coming" : " right now. You can rest until one comes in"}.</p>`}${S.grow === undefined ? "" : debt()}${nextBills()}${pantry()}<h2 style="margin-top:18px">Other actions</h2><div class="wrap">${btn("odd", "Do odd jobs for the rest of the " + (S.half ? "night" : "day") + " (" + tint("+" + money(R.oddJobPay * S.actions), 1) + ")", null, "", a)}${btn("low", "Lie low for the rest of the " + (S.half ? "night" : "day") + " (" + tint("-" + Math.min(Math.round(S.heat), Math.round(R.lieLowHeat * S.actions * (E.perk(S, "safehouse") || 1))) + " heat", 1) + ")", null, "", a || (S.heat < 1 ? "You have no heat to lose" : ""))}${btn("night", "Give everyone a night off (" + money(45 * cs) + ", 1 action)", null, "", a || (!cs ? "There's nobody to give it to" : S.cash < 45 * cs ? "You can't afford it" : ""))}</div><p class="dim">These don't use up an action:</p><div class="wrap">${btn("borrow", "Borrow $1,000 from the Tally (" + tint("adds $1,400 to your debt", -1) + ")", null, "", S.loans >= 3 ? "They won't lend you any more" : S.trust.tally <= -40 || S.out.tally ? "They refuse to deal with you" : "")}${S.heat >= 1 ? btn("bribe", "Bribe an official (" + money(Math.min(R.bribeHeat, S.heat) * R.bribeCost) + ", " + tint("-" + Math.round(Math.min(R.bribeHeat, S.heat)) + " heat", 1) + ")", null, "", S.cash < Math.min(R.bribeHeat, S.heat) * R.bribeCost ? "You can't afford it" : "") : ""}</div></div>`; }
-function hire() { return `<div class="stack">${S.candidates.length ? S.candidates.map(p => { const f = E.feeOf(S, p); return `<div class="job"><div class="person" style="border:0;padding:0">${face(p.id)}<div class="stack"><div class="row"><h3>${esc(p.name)}</h3><span>${money(f)} now, ${money(p.wage)} a week</span></div><p>"${esc(CONTENT.voices[p.id].hire)}"</p>${skills(p)}${stats(p)}${traits(p)}<p class="dim">Likes ${esc(E.nm(E.N.P[p.id].likes))}. Can't stand ${esc(E.nm(E.N.P[p.id].hates))}. From ${esc(E.N.A[E.N.P[p.id].home].name)}.</p>${btn("hire", "Hire", { id: p.id }, "go", S.cash < f ? "You can't afford it" : E.crew(S).length >= 7 ? "No room" : "")}</div></div></div>`; }).join("") : "<p>No recruits available right now.</p>"}${btn("look", S.candidates.length ? "Replace these with other recruits (1 action)" : "Look for recruits (1 action)", null, "", S.actions < 1 ? "No actions left" : !S.pool.length ? "There's nobody new" : "")}<p class="dim">New recruits arrive every week.</p></div>`; }
-const bonus = g => E.SK.filter(s => g[s]).map(s => tint((g[s] > 0 ? "+" : "") + g[s] + " " + SKW[s].toLowerCase(), g[s])).concat(g.armor ? [tint("makes hits less serious", 1)] : [], g.load ? ["takes " + g.load + " cyber capacity"] : []).join(", ");
+function hire() { return `<div class="stack">${S.candidates.length ? S.candidates.map(p => { const f = E.feeOf(S, p); return `<div class="job"><div class="person" style="border:0;padding:0">${face(p.id)}<div class="stack"><div class="row"><h3>${esc(p.name)}</h3><span>${money(f)} now, ${money(p.wage)} a week</span></div><p>"${esc(CONTENT.voices[p.id].hire)}"</p>${skills(p)}${past(p)}${stats(p)}${traits(p)}<p class="dim">Likes ${esc(E.nm(E.N.P[p.id].likes))}. Can't stand ${esc(E.nm(E.N.P[p.id].hates))}. From ${esc(E.N.A[E.N.P[p.id].home].name)}.</p>${btn("hire", "Hire", { id: p.id }, "go", S.cash < f ? "You can't afford it" : E.crew(S).length >= 7 ? "No room" : "")}</div></div></div>`; }).join("") : "<p>No recruits available right now.</p>"}${btn("look", S.candidates.length ? "Replace these with other recruits (1 action)" : "Look for recruits (1 action)", null, "", S.actions < 1 ? "No actions left" : !S.pool.length ? "There's nobody new" : "")}<p class="dim">New recruits arrive every week.</p></div>`; }
+const bonus = g => E.SK.filter(s => g[s]).map(s => tint((g[s] > 0 ? "+" : "") + g[s] + " " + SKW[s].toLowerCase(), g[s])).concat(g.armor ? [tint(E.N.V[g.id] ? "makes " + E.N.V[g.id].covers + " hits less serious" : "makes hits less serious", 1)] : [], E.N.V[g.id] && E.N.V[g.id].live ? [tint("better odds of surviving if they go down", 1)] : [], E.N.V[g.id] && E.N.V[g.id].fixes ? [tint("undoes the harm from " + Object.values(E.N.Z).filter(z => z.part === E.N.V[g.id].fixes).map(z => ({ blurred: "blurred vision", badlung: "a bad lung", shaky: "a shaky hand", limp: "a limp" })[z.id]).join(" or "), 1)] : [], g.load ? ["takes " + g.load + " cyber capacity"] : []).join(", ");
 function shop() {
   const st = Object.keys(S.stash).filter(k => S.stash[k] > 0), row = (g, free) => { const no = free ? "" : E.canBuy(S, g), pr = free ? 0 : E.priceOf(S, g); return `<div class="term"><div><b>${esc(g.name)}</b> ${free ? "" : money(pr)} <span class="dim">${bonus(g)}. ${esc(g.text)}.</span>${no ? `<br><span class="dim">Locked: ${esc(no)}.</span>` : ""}</div><div class="wrap">${no ? "" : E.alive(S).map(p => btn("buy", esc(p.name) + (g.slot === "augment" ? (E.load(p) + g.load > E.cyber(p) ? " (" + tint("too much for " + (p.cap ? "you" : "them"), -1) + ")" : "") : p.gear[g.slot] && p.gear[g.slot] !== g.id ? " (replaces " + esc(E.N.G[p.gear[g.slot]].name.toLowerCase()) + ")" : ""), { gear: g.id, id: p.id }, "", g.slot === "augment" && E.noFit(p, g) ? E.noFit(p, g) : S.cash < pr ? "You can't afford it" : p.gear[g.slot] === g.id ? "Already equipped" : "")).join("")}</div></div>`; };
-  const G = Object.values(E.N.G), sell = ["any", ...E.FI]; return `<div class="stack"><p class="dim">Pick who gets each item. An implant can't be taken out again. Your people need a day to recover from getting one, but you don't.</p><p class="dim">New guns and armor replace the old ones, and you don't get the old ones back.</p><p class="dim">You can go up to ${E.N.R.overMost} over someone's cyber capacity, but their mood drops every day. If it's your own, you get more tired every day.</p>${st.length ? `<h2>In storage</h2>${st.map(k => row(E.N.G[k], true)).join("")}` : ""}${sell.map(f => { const l = G.filter(g => g.seller === f); return l.length ? `<h2>${f === "any" ? "The market" : esc(E.N.F[f].name)}</h2>${l.map(g => row(g)).join("")}` : ""; }).join("")}</div>`;
+  const G = Object.values(E.N.G), sell = ["any", ...E.FI]; return `<div class="stack"><p class="dim">Pick who gets each item. An implant can't be taken out again. Your people need a day to recover from getting one, but you don't.</p><p class="dim">New guns, armor and helmets replace the old ones, and you don't get the old ones back.</p><p class="dim">You can go up to ${E.N.R.overMost} over someone's cyber capacity, but their mood drops every day. If it's your own, you get more tired every day.</p>${st.length ? `<h2>In storage</h2>${st.map(k => row(E.N.G[k], true)).join("")}` : ""}${sell.map(f => { const l = G.filter(g => g.seller === f); return l.length ? `<h2>${f === "any" ? "The market" : esc(E.N.F[f].name)}</h2>${l.map(g => row(g)).join("")}` : ""; }).join("")}</div>`;
 }
-function train() { const c = E.N.R.trainCost * ui.train.filter(i => i !== "you").length; return `<div class="stack"><p>Pick a skill and up to four people. Training makes them tired.</p><div class="wrap">${E.SK.map(s => btn("skill", SKW[s], { s }).replace("<button", `<button aria-pressed="${ui.skill === s}"`)).join("")}</div><div class="wrap">${E.alive(S).map(p => btn("tr", esc(p.name), { id: p.id }, "", E.ready(p) ? "" : "Can't train").replace("<button", `<button aria-pressed="${ui.train.includes(p.id)}"`)).join("")}</div>${btn("train", `Train (${money(c)}, 1 action)`, null, "go", S.actions < 1 ? "No actions left" : !ui.train.length ? "Pick someone" : S.cash < c ? "You can't afford it" : "")}</div>`; }
-function book() { return `<div class="stack">${S.graves.length ? `<h2>Memorial</h2>${S.graves.map(g => `<div class="person gone">${face(g.id, true)}<div><h3>${esc(g.name)}</h3><p class="dim">${esc(g.how.charAt(0).toUpperCase() + g.how.slice(1))}. Day ${g.day}, ${E.served(g.jobs, g.out !== false)}.</p>${g.out === false ? "" : `<p>"${esc(CONTENT.voices[g.id].last)}"</p>`}</div></div>`).join("")}` : ""}<h2>What's happened</h2><div class="log">${S.log.slice().reverse().map(l => `<p class="${l.k === "good" ? "good" : l.k === "bad" || l.k === "dead" ? "bad" : ""}"><span class="dim">Day ${l.d}${l.h ? ", night" : ""}:</span> ${esc(l.t)}</p>`).join("")}</div><h2>Money</h2><div class="log">${S.books.slice(-40).reverse().map(b => `<p class="row"><span>${esc(b.t)}, day ${b.d}</span><b class="${b.n > 0 ? "good" : "bad"}">${b.n > 0 ? "+" : ""}${money(b.n)}</b></p>`).join("")}</div></div>`; }
+function train() {
+  const k = ui.stat, R = E.N.R, name = E.N.S[k].name, top = p => p.st[k] >= R.statMost; ui.train = ui.train.filter(i => { const p = E.who(S, i); return p && E.ready(p) && !top(p); }); const c = R.trainCost * ui.train.filter(i => i !== "you").length;
+  return `<div class="stack"><p>Pick a stat and up to four people. Training moves each of them closer to the next point, and makes them tired. People with more ${esc(E.N.S.brn.name)} learn faster.</p><div class="wrap">${E.ST.map(s => btn("stat", esc(E.N.S[s].name), { s }).replace("<button", `<button aria-pressed="${k === s}"`)).join("")}</div><p class="dim">${esc(E.N.S[k].text)}.</p><div class="wrap">${E.alive(S).map(p => btn("tr", `${esc(p.name)}<small style="display:block">${esc(name)} ${p.st[k]}${top(p) ? ", as high as it goes" : `, ${Math.floor((p.prac[k] || 0) * 100)}% of the way to ${p.st[k] + 1}`}</small>`, { id: p.id }, "", !E.ready(p) ? "Can't train" : top(p) ? "As high as it goes" : "").replace("<button", `<button aria-pressed="${ui.train.includes(p.id)}"`)).join("")}</div>${btn("train", `Train ${esc(name)} (${money(c)}, 1 action)`, null, "go", S.actions < 1 ? "No actions left" : !ui.train.length ? "Pick someone" : S.cash < c ? "You can't afford it" : "")}</div>`;
+}
+function book() { return `<div class="stack">${S.graves.length ? `<h2>Memorial</h2>${S.graves.map(g => `<div class="person gone">${face(g.id, true)}<div><h3>${esc(g.name)}</h3><p class="dim">${esc(g.how.charAt(0).toUpperCase() + g.how.slice(1))}. Day ${g.day}, ${E.served(g.jobs, g.out !== false)}.</p>${(q => q && q.shot ? `<p class="dim">Service record: ${totals(q)}.${q.scars.length ? " Scars: " + esc(q.scars.map(c => E.N.Z[c.id].name.toLowerCase()).join(", ")) + "." : ""}</p>` : "")(E.who(S, g.id))}${g.out === false ? "" : `<p>"${esc(CONTENT.voices[g.id].last)}"</p>`}</div></div>`).join("")}` : ""}<h2>What's happened</h2><div class="log">${S.log.slice().reverse().map(l => `<p class="${l.k === "good" ? "good" : l.k === "bad" || l.k === "dead" ? "bad" : ""}"><span class="dim">Day ${l.d}${l.h ? ", night" : ""}:</span> ${esc(l.t)}</p>`).join("")}</div><h2>Money</h2><div class="log">${S.books.slice(-40).reverse().map(b => `<p class="row"><span>${esc(b.t)}, day ${b.d}</span><b class="${b.n > 0 ? "good" : "bad"}">${b.n > 0 ? "+" : ""}${money(b.n)}</b></p>`).join("")}</div></div>`; }
 const tells = l => `<div class="tell">${l.map(t => `<p class="${t.k}">${esc(t.t)}</p>`).join("")}</div>`;
 function leaving(M) { const o = E.canSlipOut(M) ? 0 : E.odds(M, 900, undefined, (m, r) => E.leave(m, r)).death, c = M.job.client; return btn("calloff", `Leave the mission<small>${E.canSlipOut(M) ? "" : `<span class="ef">Danger on the way out: ${col(E.color(o))}</span>`}${eff([E.canSlipOut(M) && [(M.step ? "Nobody has raised the alarm" : "It hasn't started yet") + ", so you can leave safely", 1], c && ["You won't be paid", -1], c ? [E.N.F[c].name + " will trust you less", -1] : ["You lose the company", -1]])}</small>`, null, "choice"); }
 function mission() {
   const M = S.mission, j = M.job, up = M.c.filter(c => c.up).length, F = { client: j.client ? E.N.F[j.client].name : "", target: E.N.F[j.target].name }; let h = scene(j.area, up, S.half === 1, M.plan === "loud" && M.step + (M.found ? 1 : 0) > 0, Math.min(2, M.step)) + `<div class="stack" style="margin-top:14px"><div class="row"><h2>${esc(j.title)}</h2><span class="dim">Step ${Math.min(3, M.step + 1)} of 3: ${E.words(M).steps[Math.min(2, M.step)]}</span></div>${tells(M.tell)}`;
   if (M.phase === "twist") { const t = E.twistOf(M.twist), ef = e => { const b = []; if (e.sellout) b.push(["You get paid more", 1]); if (e.pay === 0) b.push(["No pay", -1]); else if (e.pay) b.push(e.pay > 1 ? ["Pays more", 1] : ["Pays less", -1]); if (e.loot) b.push(["About " + money(e.loot) + " in loot", 1]); if (e.hard) b.push(e.hard > 0 ? ["Makes the rest harder", -1] : ["Makes the rest easier", 1]); if (e.client) b.push([F.client + (e.client > 0 ? " trusts you more" : " trusts you less"), e.client]); if (e.target) b.push([F.target + (e.target > 0 ? " trusts you more" : " trusts you less"), e.target]); if (e.heat) b.push(["More heat", -1]); if (e.mood && M.c.length > 1) b.push(e.mood > 0 ? ["Your squad will feel better about it", 1] : ["Your squad won't like it", -1]); if (e.tired) b.push(["Everyone gets more tired", -1]); return b.length ? eff(b) : "Nothing changes."; };
     return h + `<p class="note" style="font-size:18px">${esc(E.fill(t.text, F))}</p>${["a", "b"].map(k => btn("twist", `${esc(E.fill(t[k][0], F))}<small>${ef(E.C.twists.find(q => q.id === M.twist)[k][1])}</small>`, { side: k }, "choice")).join("")}${leaving(M)}</div>`; }
-  if (M.phase === "down") { const pa = E.bleed(M, "carry"), pb = E.bleed(M, "press"), a = E.color(pa), b = E.color(pb), n = esc(E.nm(M.down)), w = p => n + (p < E.N.R.greenUnder ? " should make it" : p < E.N.R.yellowUnder ? " will probably make it" : p < 0.42 ? " might not make it" : p < 0.58 ? " has about an even chance" : p < 0.8 ? " probably won't make it" : " almost surely won't make it"); return h + `<p style="font-size:18px">${n} is on the ground.${M.c.some(x => x.up && x.medic >= 3) ? "" : " You have no medic to help."}</p>${btn("down", `Get ${n} out${E.lastStep(M) ? "" : " now"}<small><span class="ef">${col(a)}, ${w(pa)}</span>${eff([E.lastStep(M) ? M.release ? ["You're already on your way out", 1] : ["The job is done, so you keep the pay", 1] : j.last ? ["You lose the company", -1] : ["You lose the pay", -1]])}</small>`, { mode: "carry" }, "choice")}${M.leaving || E.lastStep(M) ? "" : btn("down", `Patch ${n} up and press on<small><span class="ef">${col(b)}, ${w(pb)}</span>${eff([["Riskier for them than getting out now", -1], ["You can still finish the job", 1]])}</small>`, { mode: "press" }, "choice")}${btn("down", `Leave ${n}<small>${eff([["They won't survive", -1], ["Everyone's mood will drop", -1]])}</small>`, { mode: "leave" }, "choice")}</div>`; }
+  if (M.phase === "down") { const pa = E.bleed(M, "carry"), pb = E.bleed(M, "press"), a = E.color(pa), b = E.color(pb), n = esc(E.nm(M.down)), w = p => n + (!p ? " will make it" : p < E.N.R.greenUnder ? " should make it" : p < E.N.R.yellowUnder ? " will probably make it" : p < 0.42 ? " might not make it" : p < 0.58 ? " has about an even chance" : p < 0.8 ? " probably won't make it" : " almost surely won't make it"); return h + `<p style="font-size:18px">${n} is on the ground${M.part ? ", shot in the " + M.part + ". " + esc(E.N.X[M.part].text) : ""}.${M.c.some(x => x.up && x.medic >= 3) ? "" : " Nobody there is good at first aid."}</p>${btn("down", `Get ${n} out${E.lastStep(M) ? "" : " now"}<small><span class="ef">${col(a)}, ${w(pa)}</span>${eff([E.lastStep(M) ? M.release ? ["You're already on your way out", 1] : ["The job is done, so you keep the pay", 1] : j.last ? ["You lose the company", -1] : ["You lose the pay", -1]])}</small>`, { mode: "carry" }, "choice")}${M.leaving || E.lastStep(M) ? "" : btn("down", `Patch ${n} up and press on<small><span class="ef">${col(b)}, ${w(pb)}</span>${eff([["Riskier for them than getting out now", -1], ["You can still finish the job", 1]])}</small>`, { mode: "press" }, "choice")}${btn("down", `Leave ${n}<small>${eff([["They won't survive", -1], ["Everyone's mood will drop", -1]])}</small>`, { mode: "leave" }, "choice")}</div>`; }
   const o = E.odds(M, 900), s = E.skillNow(M), c = E.chance(M), stuck = M.phase === "stuck";
-  return h + `<p>${stuck ? E.words(M).retry : `Next: <b>${E.words(M).steps[M.step]}</b>.`} This step uses ${E.SKN[s]}, and it ${c > 0.8 ? "should go smoothly" : c > 0.55 ? "will probably go smoothly" : c > 0.35 ? "could get messy" : "will probably get messy"}.</p>${M.found ? `<p class="bad">They know you're here.</p>` : ""}${btn("step", `${stuck ? E.words(M).again : M.step ? E.words(M).on : E.words(M).go}<small>Danger from here on: ${col(E.color(o.death))}. ${M.release ? chanceWord(1 - o.cap).replace("success", "getting away") : chanceWord(o.ok)}.</small>`, null, "choice main")}${M.release ? "" : leaving(M)}</div>`;
+  return h + `<p>${stuck ? E.words(M).retry : `Next: <b>${E.words(M).steps[M.step]}</b>.`} This step depends on ${E.SKN[s]}, and it ${c > 0.8 ? "should go smoothly" : c > 0.55 ? "will probably go smoothly" : c > 0.35 ? "could get messy" : "will probably get messy"}.</p>${M.found ? `<p class="bad">They know you're here.</p>` : ""}${btn("step", `${stuck ? E.words(M).again : M.step ? E.words(M).on : E.words(M).go}<small>Danger from here on: ${col(E.color(o.death))}. ${M.release ? chanceWord(1 - o.cap).replace("success", "getting away") : chanceWord(o.ok)}.</small>`, null, "choice main")}${M.release ? "" : leaving(M)}</div>`;
 }
 function result() {
-  const r = ui.result, n = x => esc(E.nm(x)); return scene(r.job.area, 1 + r.hurt.length, S.half === 1, false, 2) + `<div class="stack" style="margin-top:14px">${tells(r.tell || [])}<h2>${r.ok ? "Mission complete" : r.pay ? "You sold them out" : r.why === "released" ? "You gave up the job" : r.why === "called" ? "You left the mission" : "Mission failed"}</h2><p>${r.pay ? tint("You were paid " + money(r.pay) + ".", 1) + " " : ""}${r.loot ? tint("The loot is worth " + money(r.loot) + ".", 1) + " " : ""}${r.cover ? tint("The client covered " + money(r.cover) + " of your losses.", 1) + " " : ""}${r.ok && r.found ? (E.N.J[r.job.type].best === "quiet" ? tint("You were spotted, so your pay was cut.", -1) + " " : "You were spotted. ") : r.ok && r.asked === "loud" && E.N.J[r.job.type].best === "quiet" ? tint("You went in loud, so your pay was cut.", -1) + " " : ""}${r.heat ? (r.heat > 0 ? tint("Heat went up " + r.heat + ".", -1) : tint("Heat went down " + -r.heat + ".", 1)) : ""}</p>${r.dead.map(id => { const g = S.graves.find(q => q.id === id); return `<div class="person gone">${face(id, true)}<div><h3 class="bad">${n(id)} ${esc(g ? g.how : "died")}.</h3><p>"${esc(CONTENT.voices[id].last)}"</p><p class="dim">The danger was ${colors(r.color[0], r.color[1])}.</p></div></div>`; }).join("")}${r.hurt.length ? `<p class="bad">Hurt: ${E.list(r.hurt.map(x => x === "you" ? "you" : n(x)))}.</p><p class="dim">Wounds heal with time. To speed it up, see a doctor under "Your people".</p>` : ""}${r.lines.map(l => `<p class="${l.k}">${esc(l.t)}</p>`).join("")}${r.quote ? `<p>${esc(r.quote[0])}: "${esc(r.quote[1])}"</p>` : ""}${btn("close", "Back to the desk", null, "go")}</div>`;
+  const r = ui.result, n = x => esc(E.nm(x)); return scene(r.job.area, 1 + r.hurt.length, S.half === 1, false, 2) + `<div class="stack" style="margin-top:14px">${tells(r.tell || [])}<h2>${r.ok ? "Mission complete" : r.pay ? "You sold them out" : r.why === "released" ? "You gave up the job" : r.why === "called" ? "You left the mission" : "Mission failed"}</h2><p>${r.pay ? tint("You were paid " + money(r.pay) + ".", 1) + " " : ""}${r.loot ? tint("The loot is worth " + money(r.loot) + ".", 1) + " " : ""}${r.cover ? tint("The client covered " + money(r.cover) + " of your losses.", 1) + " " : ""}${r.ok && r.found ? (E.N.J[r.job.type].best === "quiet" ? tint("You were spotted, so your pay was cut.", -1) + " " : "You were spotted. ") : r.ok && r.asked === "loud" && E.N.J[r.job.type].best === "quiet" ? tint("You went in loud, so your pay was cut.", -1) + " " : ""}${r.heat ? (r.heat > 0 ? tint("Heat went up " + r.heat + ".", -1) : tint("Heat went down " + -r.heat + ".", 1)) : ""}</p>${r.dead.map(id => { const g = S.graves.find(q => q.id === id); return `<div class="person gone">${face(id, true)}<div><h3 class="bad">${n(id)} ${esc(g ? g.how : "died")}.</h3><p>"${esc(CONTENT.voices[id].last)}"</p><p class="dim">The danger was ${colors(r.color[0], r.color[1])}.</p></div></div>`; }).join("")}${r.hurt.length ? `<p class="bad">Hurt: ${E.list(r.hurt.map(x => (x === "you" ? "you" : n(x)) + (l => l.length ? " (" + E.list(l) + ")" : "")([...new Set((E.who(S, x).healing || []).map(h => h.part))])))}.</p><p class="dim">Wounds heal with time. To speed it up, see a doctor under "Your people".${r.hurt.some(x => E.mayScar(E.who(S, x))) ? " That also makes a lasting scar less likely." : ""}</p>` : ""}${r.lines.map(l => `<p class="${l.k}">${esc(l.t)}</p>`).join("")}${r.quote ? `<p>${esc(r.quote[0])}: "${esc(r.quote[1])}"</p>` : ""}${btn("close", "Back to the desk", null, "go")}</div>`;
 }
 function outcome() { const o = ui.out; return `<div class="stack"><h2>What happened</h2><p class="dim">${esc(o.ask)} You chose: ${esc(o.chose)}${/[.!?]$/.test(o.chose) ? "" : "."}</p>${o.lines.map((l, i) => `<p style="font-size:20px" class="${o.kinds[i] === "good" ? "good" : o.kinds[i] ? "bad" : ""}">${esc(l)}</p>`).join("")}${o.dead ? `<div class="person gone">${face(o.dead, true)}<div></div></div>` : ""}${btn("ack", "Back to the desk", null, "go")}</div>`; }
 // What changed since the last half of the day, so nothing important hides in the log.
@@ -1671,7 +1810,7 @@ function render() {
 }
 let tm; function toast(t) { ui.toast = t; clearTimeout(tm); tm = setTimeout(() => { ui.toast = ""; const q = document.querySelector(".toast"); if (q) q.remove(); }, 3500); }
 // The number sheet keeps its old column names, so older saves and Excel files still load. The page shows today's words.
-const SHOWN = { Quiet: "Stealth", "Everybody's mood": "Everyone's mood", "Sign-on": "Hiring cost", "Quiet steps": "Stealth steps", Hard: "How hard", "Dark edge": "About them" }, shown = (s, v) => s === "Jobs" && typeof v === "string" ? v.replace(/\bquiet\b/g, "stealth").replace(/,(?=\w)/g, ", ") : v;
+const SHOWN = { Guns: "Shooting", Quiet: "Stealth", Tech: "Tech work", Medic: "First aid", "Everybody's mood": "Everyone's mood", "Sign-on": "Hiring cost", "Quiet steps": "Stealth steps", Hard: "How hard", "Dark edge": "About them" }, shown = (s, v) => s === "Jobs" && typeof v === "string" ? v.replace(/\bquiet\b/g, "stealth").replace(/,(?=\w)/g, ", ") : v;
 // The start screen describes a new company, so it reads the numbers a new one would use.
 const rule = k => nums.Rules.rows.find(r => r[0] === k)[1];
 function startView() {
@@ -1690,14 +1829,14 @@ let lastT = Date.now(); function note(what, x) { const n = Date.now(), d = n - l
 function fresh() { ui.cr = { name: "", look: newLook(), bg: "drifter", base: "blocks", st: {} }; rec = { at: new Date().toLocaleString("en-US"), ms: 0, acts: [], nums: copy(nums) }; engine(nums); S = E.newGame((Math.random() * 1e9) | 0); Object.assign(ui, { tab: "jobs", job: 0, view: "game", result: null, out: null, sure: false, who: "", fac: "", train: [], top: true }); lastT = Date.now(); keep(); }
 function jump(id) { ui.tab = "jobs"; ui.job = 0; setTimeout(() => { const d = document.getElementById(id); if (d) d.scrollIntoView({ block: "start" }); }, 0); }
 function go(act, x) {
-  const local = { tab: () => { ui.tab = x.t; ui.top = true; }, who: () => { ui.who = ui.who === x.id ? "" : x.id; ui.firing = ""; }, askfire: () => { ui.firing = x.id; }, fac: () => ui.fac = ui.fac === x.f ? "" : x.f, sheet: () => ui.sheet = x.s, skill: () => ui.skill = x.s, close: () => { ui.result = null; ui.top = true; if (S.back && !S.extra && !E.blocked(S)) { E.act(S, "home"); ui.tab = "jobs"; ui.job = 0; ui.train = ui.train.filter(i => { const p = E.who(S, i); return p && E.ready(p); }); note("home"); } keep(); }, ack: () => { ui.out = null; ui.top = true; keep(); }, todebt: () => jump("debt"), tobills: () => jump("bills"), record,
+  const local = { tab: () => { ui.tab = x.t; ui.top = true; }, who: () => { ui.who = ui.who === x.id ? "" : x.id; ui.firing = ""; }, askfire: () => { ui.firing = x.id; }, fac: () => ui.fac = ui.fac === x.f ? "" : x.f, sheet: () => ui.sheet = x.s, stat: () => ui.stat = x.s, close: () => { ui.result = null; ui.top = true; if (S.back && !S.extra && !E.blocked(S)) { E.act(S, "home"); ui.tab = "jobs"; ui.job = 0; ui.train = ui.train.filter(i => { const p = E.who(S, i); return p && E.ready(p); }); note("home"); } keep(); }, ack: () => { ui.out = null; ui.top = true; keep(); }, todebt: () => jump("debt"), tobills: () => jump("bills"), record,
     view: () => { ui.view = x.v; ui.sure = false; ui.about = false; if (x.v === "map") { ui.place = ""; CITY.start(); } }, about: () => { ui.about = x.on; }, place: () => { ui.place = x.a; }, openjob: () => { ui.view = "game"; ui.tab = "jobs"; ui.top = true; local.open(); setTimeout(() => { const j = document.querySelector(".job .gobar"), m = document.querySelector("#phonebar [data-pane=\"1\"]"); if (m) m.click(); if (j) j.closest(".job").scrollIntoView({ block: "start" }); }, 0); }, askquit: () => ui.quit = x.on, fresh: () => { if (S && !S.over && !(x && x.yes)) ui.sure = true; else fresh(); },
     open: () => { const j = S.jobs.find(q => q.id === x.id); ui.job = j ? j.id : 0; if (j) { const T = E.N.J[j.type]; ui.plan = T.best === "loud" || !T.quiet ? "loud" : "quiet"; ui.team = best3(j, ui.plan); ui.terms = { pay: 0, loot: 0, cover: 0 }; } },
     team: () => { if (ui.team.includes(x.id)) ui.team = ui.team.filter(i => i !== x.id); else if (ui.team.length < 4) ui.team.push(x.id); else toast("Four people is a full squad."); fit(); }, plan: () => ui.plan = x.p, term: () => ui.terms[x.k] = Math.max(0, ui.terms[x.k] + x.d),
     cr: () => ui.cr.look[x.k] = x.v, crand: () => ui.cr.look = newLook(), crbg: () => ui.cr.bg = x.id, crbase: () => { ui.cr.base = x.id; if (needsCaptain()) { S.base = x.id; keep(); } }, crst: () => ui.cr.st[x.k] = Math.max(0, (ui.cr.st[x.k] || 0) + x.d),
     tr: () => { if (ui.train.includes(x.id)) ui.train = ui.train.filter(i => i !== x.id); else if (ui.train.length < 4) ui.train.push(x.id); else toast("Four at a time."); }, xsave: () => { save("Company numbers.xlsx", XLSX.write(nums), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); toast("Saved to your Downloads folder."); }, xreset: () => { nums = copy(ORIGINAL); store.set("numbers", null); if (!S) engine(nums); toast("All the numbers are back to the originals."); } };
   if (local[act]) { local[act](); return render(); }
-  let a = x; if (act === "go") a = { job: ui.job, team: ui.team, plan: ui.plan, terms: ui.terms, fast: 900 }; if (act === "create") a = copy(ui.cr); if (act === "train") a = { team: ui.train, skill: ui.skill };
+  let a = x; if (act === "go") a = { job: ui.job, team: ui.team, plan: ui.plan, terms: ui.terms, fast: 900 }; if (act === "create") a = copy(ui.cr); if (act === "train") a = { team: ui.train, stat: ui.stat };
   const M = S.mission, colr = M && M.color, h0 = S.half + S.day * 2, r = E.act(S, act, a); if (!r.ok) toast(r.msg); else {
     note(act, a); ui.firing = ""; ui.quit = false; if (r.msg) toast(r.msg); if (act === "go") { ui.job = 0; ui.top = true; } if (["step", "twist", "down", "calloff"].includes(act)) ui.top = true;
     if (M && !S.mission) { ui.result = S.result; ui.result.color = colr; } if (act === "event" && S.outcome) { ui.out = S.outcome; S.outcome = null; } if (act === "create") { ui.top = true; ui.who = "you"; } if (act === "event" || act === "bills" || act === "last") ui.top = true; if (h0 !== S.half + S.day * 2) { ui.top = true; ui.tab = "jobs"; ui.job = 0; }
