@@ -67,7 +67,12 @@ button.map{display:block;width:100%;padding:0;margin:8px 0;background:var(--deep
 .start{max-width:760px;margin:0 auto;padding:34px 20px;width:100%}.logo{display:block;width:100%;height:auto;aspect-ratio:320/150;object-fit:cover;object-position:50% 8%;image-rendering:pixelated;margin-bottom:20px}
 .nums{padding:14px 18px;overflow:auto;flex:1}.nums table{border-collapse:collapse;margin-top:10px}.nums th{position:sticky;top:0;background:var(--deep);text-align:left;padding:6px 8px;border:1px solid var(--line);font-weight:600}.nums td{border:1px solid var(--line);padding:0 8px;height:36px}.nums td.n{padding:0}.nums input[type=text]{width:92px;border:0;border-radius:0;background:var(--panel);text-align:right;padding:7px 8px}.nums input.ch{background:var(--lamp);color:#1b1d27}.nums input.err{background:var(--red);color:#1b1d27}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--lamp);color:#1b1d27;padding:10px 18px;border-radius:3px;max-width:90vw}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* weather over the map: ordinary rain is thin, a storm is thick and slanted */
+.map{position:relative;overflow:hidden}.map>span{position:relative;z-index:1;background:var(--deep)}.sky-rain,.sky-storm{position:absolute;inset:0;overflow:hidden;pointer-events:none}.sky-rain::before,.sky-storm::before{content:"";position:absolute;inset:-480px -160px;animation:rain 1.7s linear infinite}
+.sky-rain::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='480'%3E%3Cpath d='M-1 130l-5 15M159 130l-5 15M91 407l-5 15M135 14l-5 15M119 397l-5 15M63 332l-5 15M13 461l-5 15M40 57l-5 15M95 240l-5 15M63 194l-5 15M139 52l-5 15M146 127l-5 15M3 374l-5 15M163 374l-5 15M55 208l-5 15M71 93l-5 15M99 81l-5 15M18 71l-5 15M-2 316l-5 15M158 316l-5 15M113 64l-5 15M33 0l-5 15M33 480l-5 15M1 107l-5 15M161 107l-5 15M55 84l-5 15M42 148l-5 15M80 101l-5 15M138 448l-5 15M52 93l-5 15M50 457l-5 15M98 152l-5 15M5 184l-5 15M165 184l-5 15M106 84l-5 15M37 135l-5 15' stroke='%23d5e4f2' stroke-opacity='0.42' stroke-width='1.1' fill='none'/%3E%3C/svg%3E")}
+.sky-storm::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='320'%3E%3Cpath d='M118 -7l-15 30M118 313l-15 30M95 136l-15 30M35 95l-15 30M1 173l-15 30M161 173l-15 30M128 237l-15 30M-6 41l-15 30M154 41l-15 30M85 283l-15 30M-3 20l-15 30M157 20l-15 30M97 86l-15 30M115 216l-15 30M40 86l-15 30M60 26l-15 30M28 67l-15 30M129 -18l-15 30M129 302l-15 30M16 196l-15 30M26 149l-15 30M52 114l-15 30M107 44l-15 30M68 107l-15 30M101 143l-15 30M87 22l-15 30M51 2l-15 30M105 28l-15 30M96 251l-15 30M35 12l-15 30M60 217l-15 30M28 -15l-15 30M28 305l-15 30M0 62l-15 30M160 62l-15 30M-12 101l-15 30M148 101l-15 30M51 169l-15 30M2 42l-15 30M162 42l-15 30M34 276l-15 30M4 256l-15 30M164 256l-15 30M21 -27l-15 30M21 293l-15 30M127 275l-15 30M50 215l-15 30M17 203l-15 30M49 47l-15 30M-12 74l-15 30M148 74l-15 30M44 -9l-15 30M44 311l-15 30M10 27l-15 30M170 27l-15 30M69 284l-15 30M-5 76l-15 30M155 76l-15 30M68 -26l-15 30M68 294l-15 30M8 62l-15 30M168 62l-15 30M103 121l-15 30M41 -8l-15 30M41 312l-15 30M129 22l-15 30M93 267l-15 30M-9 289l-15 30M151 289l-15 30M22 177l-15 30M28 -21l-15 30M28 299l-15 30' stroke='%23d5e4f2' stroke-opacity='0.5' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");animation:storm .7s linear infinite}
+@keyframes rain{to{transform:translate(-160px,480px)}}@keyframes storm{to{transform:translate(-160px,320px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.sky-rain::before,.sky-storm::before{animation:none}}
 .record { border-top: 1px solid var(--line); padding-top: 8px; }
 .scar { margin: 6px 0; }
 /* Phone layout only. Added after style.css by build-phone.js. The computer version doesn't use this file. */
@@ -264,8 +269,8 @@ Backgrounds: { note: "What someone did before they joined you. Everyone has one,
 ]},
 Bases: { note: "Where your company can live. You pick one at the start.", cols: ["Id", "Name", "Rent", "Perk", "Amount", "What it means"], rows: [
   ["stacks","The Stacks",300,"hire",0.15,"Cheap rent, and recruits ask for less. It floods"],
-  ["blocks","The Blocks",450,"clinic",0.2,"Dry, and close to the doctors. Treatment costs less"],
-  ["foundry","The Foundry",450,"gear",0.12,"Dry, and close to the factories. Gear costs less"]
+  ["blocks","The Blocks",450,"clinic",0.2,"It doesn't flood, and it's close to the doctors. Treatment costs less"],
+  ["foundry","The Foundry",450,"gear",0.12,"It doesn't flood, and it's close to the factories. Gear costs less"]
 ]},
 Stats: { note: "The five main stats. They're the only thing you can put points into or train, and each one affects several things. 5 is ordinary. How strongly each one works is on the Abilities and Rules sheets.", cols: ["Id", "Name", "What it does"], rows: [
   ["str","Strength","Helps with shooting, taking hits and carrying loot. At 7, heavy gear stops hurting stealth"],
@@ -595,6 +600,7 @@ floodwarn: ["You put mattresses down in the hallway. One of them fixes your kitc
 gate: ["You open the gate. The river drops away from the Foundry, and the water in the Stacks rises.", "You stand at the gate until Orrin-Vask's people give up and leave.", ""] };
 C.events.forEach(e => e.choices.forEach((c, i) => { if (TOLD[e.id] && TOLD[e.id][i]) c[1].told = TOLD[e.id][i]; }));
 // Why the price of food or water moves: [what it's for, times the usual price, fewest days, most days, what people hear].
+// The id "rain" is an old name: this used to be about full rain tanks. Saved games still ask for it by that id.
 C.prices = [
   { id: "trucks", good: "food", x: 1.5, days: [4, 7], text: "Raiders are robbing the food trucks on the road from the farms." },
   { id: "blight", good: "food", x: 1.35, days: [5, 8], text: "A disease has killed part of the crops outside the city." },
@@ -602,7 +608,7 @@ C.prices = [
   { id: "grain", good: "food", x: 0.75, days: [3, 6], text: "A ship full of grain has docked, and the captain is selling it cheap." },
   { id: "pump", good: "water", x: 1.6, days: [3, 6], text: "The pumps at the biggest water plant have broken down." },
   { id: "waste", good: "water", x: 1.4, days: [4, 7], text: "Toxic waste has leaked into one of the water mains." },
-  { id: "rain", good: "water", x: 0.6, days: [3, 6], text: "Days of rain have filled the city's water tanks." },
+  { id: "rain", good: "water", x: 0.6, days: [3, 6], text: "Two of the city's water sellers are in a price war." },
   { id: "filters", good: "water", x: 0.7, days: [4, 7], text: "The biggest water plant is back at full power, and it's cleaning more water than usual." }
 ];
 if (typeof module !== "undefined") module.exports = C; else root.CONTENT = C;
@@ -1486,7 +1492,14 @@ function water(S) {
   if (F.kind !== "storm") return { sea: 79, wet: 87, d: "flooded", roofs: 0.8, off };
   return F.open ? { sea: 69, wet: 69, d: "almost all underwater", roofs: 0.16, open: 1, off } : { sea: 69, wet: 79, d: "bottom floors underwater", roofs: 0.6, shut: 1, rise: S.day > F.day, off };
 }
-// o: color(area), night, water, base, jobs(area) = how many
+// Rain is the ordinary weather here. A dry day comes about once in twenty, and never while a flood is on or on its way.
+// This is only for the picture. It's worked out from the day, so it uses none of the game's luck and changes no rules.
+function weather(S) {
+  if (S.flood) return S.flood.on && S.flood.kind === "storm" ? "storm" : "rain"; if (S.event && S.event.id === "rain") return "rain";
+  let h = Math.imul((S.seed | 0) ^ Math.imul(S.day, 0x9e3779b1), 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35); return ((h ^ (h >>> 16)) >>> 0) % 20 === 0 ? "dry" : "rain";
+}
+const sky = o => o.sky === "dry" ? "" : `<i class="sky-${o.sky}" aria-hidden="true"></i>`;
+// o: color(area), night, water, sky, base, jobs(area) = how many
 function ground(o) {
   const WATER = o.night ? "#1f4364" : "#3b7299", s = o.water, r = rnd(11), P = (p, c, a) => `<polygon points="${p}" fill="${c}" fill-opacity="${a || (o.night ? 0.36 : 0.72)}" stroke="${c}" stroke-width="4"/>`, land = a => LAND[a].map(p => P(p, o.color(a))).join("");
   let h = R(-2000, -2000, W + 4000, H + 4000, o.night ? "#0f1322" : "#655d52");
@@ -1512,7 +1525,9 @@ function ground(o) {
   // the two walls, the river gate and the pumps
   h += `<path d="M385 600 L1015 600" stroke="#d3d6dd" stroke-width="15"/><path d="M398 600 L436 700 L966 700 L1002 600" stroke="#8d857d" stroke-width="8" fill="none"/><path d="M700 690 L700 712" stroke="${WATER}" stroke-width="44"/><rect x="676" y="586" width="48" height="28" fill="${s.open ? "#74b566" : s.shut ? "#c9594b" : LAMP}" stroke="${INK}" stroke-width="3"/>`;
   if (s.open) h += `<polygon points="700,614 660,700 740,700" fill="#bfe3f5" opacity=".9"/><path d="M648 622 L620 639 L648 656 Z M752 622 L780 639 L752 656 Z" fill="#bfe3f5"/>`;
-  [470, 600, 800, 930].forEach(x => h += `<rect x="${x - 9}" y="668" width="18" height="18" fill="${s.off ? "#c9594b" : "#74b566"}" stroke="${INK}" stroke-width="3"/>`); return h;
+  [470, 600, 800, 930].forEach(x => h += `<rect x="${x - 9}" y="668" width="18" height="18" fill="${s.off ? "#c9594b" : "#74b566"}" stroke="${INK}" stroke-width="3"/>`);
+  // a storm darkens the ground, but never the names, the jobs or the base
+  return h + (o.sky === "storm" ? R(-2000, -2000, W + 4000, H + 4000, "#0c1222", 0.3) : "");
 }
 // Job squares and the house, at a size that stays the same on the screen.
 function marks(o, px) {
@@ -1529,12 +1544,12 @@ function names(o) {
 const words = (l, px, close, big) => l.filter(n => close >= n[4]).map(([x, y, t, z, , c, a]) => { const q = t.split("|"), f = z * px * big; return q.map((w, i) => T(x, (y + f * 0.35 + (i - (q.length - 1) / 2) * f * 1.08).toFixed(1), w, +f.toFixed(2), a, c)).join(""); }).join("");
 const FLOODED = o => o.water.wet ? [[1030, 651, "Flooded", 12, 0, "#d5edf8", "start"]] : o.soon ? [[1160, 651, "Flood on|day " + o.soon, 12, 0, "#d5edf8"]] : [];
 // The small one, beside the desk. It's about 330 wide on every screen.
-const small = o => `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${ground(o)}${marks(o, W / 330)}${words(names(o).concat(FLOODED(o)), W / 330, 1, 1)}</svg>`;
+const small = o => `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${ground(o)}${marks(o, W / 330)}${words(names(o).concat(FLOODED(o)), W / 330, 1, 1)}</svg>${sky(o)}`;
 
 // ---------- the big one: it fills whatever space it's given. Pinch, drag, the wheel, buttons, and tap a place. ----------
 // V.s is how many screen pixels one step on the map is, and (x, y) is the spot in the middle of the screen.
 const V = { s: 0, x: 700, y: 430 }, P = new Map(); let now = null, frame = null, at = "", moved = 0, tell = null;
-const big = (o, place) => { now = o; at = place || ""; return `<div class="cityframe" id="cityframe"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label}">${ground(o)}<g id="citynames"></g></svg></div>`; };
+const big = (o, place) => { now = o; at = place || ""; return `<div class="cityframe" id="cityframe"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label}">${ground(o)}<g id="citynames"></g></svg>${sky(o)}</div>`; };
 const size = () => { const w = frame.clientWidth || 360, h = frame.clientHeight || 500; return { w, h, least: Math.min(w / W, h / H), city: Math.min(w / 680, h / 760), most: Math.max(3.2, w / 330) }; };
 const hold = (v, half, all) => half * 2 >= all ? all / 2 : Math.min(all - half, Math.max(half, v));
 function view() {
@@ -1574,9 +1589,11 @@ if (typeof document !== "undefined") {
 }
 
 // ---------- from the side ----------
-function side(s) {
-  const r = rnd(7), dirt = "#2f2b2c", storm = s.sea < 75, blue = "#3f7ea6"; let o = R(0, 0, 420, 120, storm ? "#23272f" : "#171a24");
-  const rain = rnd(23); if (storm) for (let i = 0; i < 130; i++) o += R(Math.floor(rain() * 418), Math.floor(rain() * 78), 1, 3, "#6f8299", 0.5);
+function side(s, sky) {
+  const r = rnd(7), dirt = "#2f2b2c", storm = sky === "storm", blue = "#3f7ea6"; let o = R(0, 0, 420, 120, storm ? "#23272f" : sky === "dry" ? "#171a24" : "#1b1f29");
+  // ordinary rain is thin and falls straight. A storm is thick, blown sideways, and comes down in front of the buildings too.
+  const rain = rnd(23), fall = (n, a) => { for (let i = 0; i < n; i++) { const x = Math.floor(rain() * 414) + 3, y = Math.floor(rain() * 76); if (storm) o += R(x, y, 1, 3, "#9db4cc", a) + R(x - 1, y + 3, 1, 3, "#9db4cc", a) + R(x - 2, y + 6, 1, 2, "#9db4cc", a); else o += R(x, y, 1, 3, "#6f8299", a); } };
+  if (storm) fall(230, 0.5); else if (sky !== "dry") fall(170, 0.6);
   // ground: harbor, Stacks, city, center, city, Bare Miles, Spill
   o += R(0, 104, 420, 16, dirt) + R(28, 81, 35, 39, dirt) + R(62, 92, 59, 28, dirt) + R(127, 80, 293, 40, dirt); [[160, 76, 128], [170, 71, 108], [178, 66, 92]].forEach(([x, y, a]) => o += R(x, y, a, 120 - y, dirt));
   o += R(6, s.sea - 6, 20, 5, "#54393a") + R(9, s.sea - 10, 6, 4, "#8a8579") + R(38, 58, 2, 23, "#59606f") + R(30, 58, 20, 2, "#59606f") + R(31, 60, 1, 8, "#59606f"); [[44, 77, "#7a463a"], [50, 77, "#3e6270"], [47, 73, "#75683d"]].forEach(([x, y, c]) => o += R(x, y, 6, 4, c));
@@ -1587,10 +1604,11 @@ function side(s) {
   [[384, 6], [391, 10], [399, 5], [407, 9]].forEach(([x, h]) => o += R(x, 80 - h, 8, h, "#3d3a2b")); o += R(380, 40, 40, 40, "#a39a4e", 0.28) + R(386, 72, 5, 2, "#c9594b");
   o += R(121, 48, 7, 72, "#8b8f98") + R(120, 46, 9, 2, "#a9adb5") + R(58, 74, 4, 46, "#77706a") + R(62, 110, 226, 4, "#0b0c11") + R(300, 98, 83, 2, "#8d9436") + R(63, 86, 5, 6, s.off ? "#6b3b36" : "#5c8a62") + R(65, 92, 1, 20, "#5c8a62");
   o += R(0, s.sea, 28, 104 - s.sea, blue, 0.8); if (s.sea < 81) o += R(28, s.sea, 30, 81 - s.sea, blue, 0.75); if (s.wet) o += R(62, s.wet, 59, 92 - s.wet, blue, 0.75) + R(62, 110, 59, 4, blue, 0.8); if (storm) o += R(57, 69, 6, 4, "#b9d6e4") + R(62, 72, 2, 3, "#b9d6e4");
+  if (storm) fall(110, 0.3);
   const t = (x, y, q, a, z) => T(x, y, q, z || 5.6, a, "#ebe6db"); o += t(14, 100, "The sea") + t(43, 54, "The Harbor") + t(92, 104, "The Stacks") + (s.d ? t(92, 109.3, s.d, "", 4.6) : "") + t(124, 42, "New Wall") + t(57, 70, "Old Wall", "end") + t(222, 92, "The Crescent, on the high ground") + t(350, 72, "The Bare Miles") + t(400, 36, "The Spill") + t(344, 107, "waste pipe") + t(200, 118.5, "tunnels");
-  return `<svg viewBox="0 0 420 120" shape-rendering="crispEdges" role="img" aria-label="The city from the side">${o}</svg>`;
+  return `<svg viewBox="0 0 420 120" shape-rendering="crispEdges" role="img" aria-label="The city from the side${{ dry: "", rain: ", in the rain", storm: ", in a storm" }[sky] || ""}">${o}</svg>`;
 }
-const CITY = { small, big, side, water, mount, start, pick };
+const CITY = { small, big, side, water, weather, mount, start, pick };
 if (typeof module !== "undefined") module.exports = CITY; else root.CITY = CITY;
 })(typeof window !== "undefined" ? window : this);
 
@@ -1609,7 +1627,7 @@ let noStore = false; const store = { get(k) { try { return JSON.parse(localStora
 const heal = n => { if (!n) return n; const o = copy(ORIGINAL), two = k => k === "Events" || k === "Twists"; for (const k in o) { const was = n[k]; if (!was || JSON.stringify(was.cols) !== JSON.stringify(o[k].cols)) continue; o[k].rows.forEach(r => { const q = was.rows.find(w => w[0] === r[0] && (!two(k) || w[1] === r[1])); if (q) r.forEach((v, i) => { if (typeof v === "number" && typeof q[i] === "number") r[i] = q[i]; }); }); } for (const k in n) delete n[k]; Object.assign(n, o); return n; }, fits = n => heal(n) && n && Object.keys(ORIGINAL).every(k => n[k] && JSON.stringify(n[k].cols) === JSON.stringify(ORIGINAL[k].cols) && n[k].rows.length === ORIGINAL[k].rows.length && n[k].rows.every((r, i) => r[0] === ORIGINAL[k].rows[i][0]));
 const BEFORE = { days: 21, startCash: 2200, finalDebt: 13500, upkeepPerPerson: 40, stealthEasier: 2.4, lootBase: 0.2, hitsMessy: 1.35, loudAnywayPay: 0.5, eventChance: 0.3, gentleDays: 4, payGrowth: 0.28, hardGrowth: 1.6, levelFirst: 25, levelMore: 12 };
 // Factions that were renamed. An older save has the old names written in its reports, so they change when it opens. The ids stay the same.
-const RENAMED = { "Corvane Mutual's": "Vantry's", "Corvane Mutual": "Vantry Systems" }, rename = o => { if (!o) return o; let t = JSON.stringify(o); for (const k in RENAMED) t = t.split(k).join(RENAMED[k]); return JSON.parse(t); };
+const RENAMED = { "Corvane Mutual's": "Vantry's", "Corvane Mutual": "Vantry Systems", "Days of rain have filled the city's water tanks.": "Two of the city's water sellers are in a price war." }, rename = o => { if (!o) return o; let t = JSON.stringify(o); for (const k in RENAMED) t = t.split(k).join(RENAMED[k]); return JSON.parse(t); };
 let nums = store.get("numbers"); if (nums && nums.Rules && !nums.Bases) { nums.Rules.rows = nums.Rules.rows.filter(r => BEFORE[r[0]] !== r[1]); delete nums.People; delete nums.Gear; } if (!fits(nums)) nums = copy(ORIGINAL); let saved = rename(store.get("save")), E, S = null, rec = null, D = null;
 const ui = { cr: null, tab: "jobs", job: 0, team: ["you"], plan: "quiet", terms: { pay: 0, loot: 0, cover: 0 }, who: "", fac: "", stat: "str", train: [], sheet: "Rules", view: "start", toast: "", result: null, tell: 0 };
 function engine(n) { try { E = buildEngine(copy(n), CONTENT); return true; } catch (e) { console.error(e); return false; } }
@@ -1643,15 +1661,15 @@ function creator() {
   <div class="gobar">${btn("create", "Start with this captain", null, "go")}${left ? ` <span class="dim">${left === 1 ? "You can spend your last point later." : "You can spend the " + left + " points you have left later."}</span>` : ""}</div></div>`;
 }
 // The city, as it is right now. city.js draws it, and everything it shows comes from the rules.
-const look = () => { const n = {}; S.jobs.forEach(j => n[j.area] = (n[j.area] || 0) + 1); return { night: S.half === 1, water: CITY.water(S), base: S.base, soon: S.flood && !S.flood.on ? S.flood.day : 0, color: a => E.N.F[S.areas[a].holder].color, name: a => esc(E.N.A[a].name), jobs: a => n[a] || 0, label: "Map of Blackbend, " + (S.half ? "at night" : "by day") }; };
+const look = () => { const n = {}; S.jobs.forEach(j => n[j.area] = (n[j.area] || 0) + 1); return { night: S.half === 1, water: CITY.water(S), sky: CITY.weather(S), base: S.base, soon: S.flood && !S.flood.on ? S.flood.day : 0, color: a => E.N.F[S.areas[a].holder].color, name: a => esc(E.N.A[a].name), jobs: a => n[a] || 0, label: "Map of Blackbend, " + (S.half ? "at night" : "by day") + { dry: ", with no rain", rain: ", in the rain", storm: ", in a storm" }[CITY.weather(S)] }; };
 const areaRow = a => { const n = S.jobs.filter(j => j.area === a).length, F = E.N.F[S.areas[a].holder], x = [a === S.base ? "your base" : "", n ? plural(n, "job") : "", a === "stacks" && S.flood ? (S.flood.on ? "flooded" : "flood on day " + S.flood.day) : ""].filter(Boolean).join(", "); return `<div class="area"><span class="sw" style="background:${F.color}"></span><span><b>${esc(E.N.A[a].name)}</b>${x ? `<span class="dim">, ${x}</span>` : ""}</span><span class="dim">${esc(F.name)}</span></div>`; };
 // What the water is doing, in words. It has to agree with what's drawn.
 function waterText() {
   const F = S.flood, w = CITY.water(S), pumps = w.off ? " The pumps have stopped." : "", docks = " The docks are wet too, but work there goes on.";
-  if (!F || !F.on) return `The Stacks are dry, but only because the pumps are running. The streets there are lower than the sea.${F ? ` ${E.floodName(F.kind)} will flood them on day ${F.day}.` : ""}`;
+  if (!F || !F.on) return `The Stacks aren't flooded, but only because the pumps are running. The streets there are lower than the sea.${F ? ` ${E.floodName(F.kind)} will flood them on day ${F.day}.` : ""}`;
   if (F.kind !== "storm") return `The sea came over the Old Wall and flooded the Stacks. The water should be gone on day ${F.until}.${docks}${pumps}`;
   if (F.open) return `The river gate is open, and the river has poured into the Stacks. Only the tallest buildings are above the water. It should be gone on day ${F.until}.${docks}${pumps}`;
-  return `The river gate is shut to keep the storm out, but the sea came over the Old Wall. The New Wall is trapping that water in the Stacks.${w.rise ? " The river is rising behind the gate." : ""} The Stacks should be dry on day ${F.until}.${docks}${pumps}`;
+  return `The river gate is shut to keep the storm out, but the sea came over the Old Wall. The New Wall is trapping that water in the Stacks.${w.rise ? " The river is rising behind the gate." : ""} The water in the Stacks should be gone on day ${F.until}.${docks}${pumps}`;
 }
 const PLACES = [["", "The Crescent", "The corporate center, on the highest ground in the city. The river runs around three sides of it. You won't find jobs here."], ["blocks", "", "Apartment blocks across the river from the Crescent."], ["foundry", "", "Factories on a ship canal, beside the New Wall. They make the city's power."], ["stacks", "", "The poorest part of the city, and the lowest. It lies between the Old Wall and the New Wall, so water that gets in has to be pumped out."], ["harbor", "", "The docks and the shipyard. They're outside both walls, because ships need the sea."], ["spill", "", "The poisoned land far outside the city, where the waste pipes end and the armies camp."], ["", "The Bare Miles", "Miles of empty ground between the city and the Spill. Everything there was torn down, so no army can cross without being seen."], ["", "The farmland", "Fields up the river, where the water is cleaner."]];
 function placeCard() {
@@ -1665,7 +1683,7 @@ function cityView() {
   if (!ui.about) return top + `<div class="citymap">${CITY.big(look(), ui.place)}${F ? `<div class="note flood"><b>${F.on ? "The Stacks are flooded" : "Flood warning for the Stacks"}</b><p>${F.on ? `The water should be gone on day ${F.until}.` : `${esc(E.floodName(F.kind))} will flood them on day ${F.day}.`}</p></div>` : ""}<div class="cityfoot">${placeCard() || `<p class="hint">Choose a part of the city to see its jobs and who holds it.</p>`}<div class="citytools"><button data-zoom="-1" aria-label="Zoom out">&minus;</button><button data-zoom="0">Whole city</button><button data-zoom="1" aria-label="Zoom in">+</button></div></div></div>`;
   return top + `<div class="city"><div class="stack"><div class="note"><b>${F && F.on ? "The Stacks are flooded" : F ? "Flood warning for the Stacks" : "No flood"}</b><p>${esc(waterText())}</p></div>
   <h2>Reading the map</h2><p>Each area has the color of the faction that holds it. The Crescent is gray because no faction holds it. Yellow squares are jobs, and the house is your base.</p><p>The box on the New Wall is the river gate. It turns red when it's shut for a storm, and green if someone opens it during one. The small green squares are pumps, and they turn red when they stop. Triangles are army camps. Red marks on the roads are guard posts.</p>
-  <h2>From the side</h2><div class="cityside" tabindex="0">${CITY.side(CITY.water(S))}</div><p class="dim">The sea is on the left and the Spill is on the right. The distances aren't to scale.</p>
+  <h2>From the side</h2><div class="cityside" tabindex="0">${CITY.side(CITY.water(S), CITY.weather(S))}</div><p class="dim">The sea is on the left and the Spill is on the right. The distances aren't to scale.</p>
   <h2>The parts of the city</h2><div class="places">${PLACES.map(([a, n, t]) => `<div><h3>${a ? `<span class="sw" style="background:${E.N.F[S.areas[a].holder].color}"></span>` : ""}${esc(a ? E.N.A[a].name : n)}</h3><p>${esc(t)}</p>${a ? `<p class="dim">Held by ${esc(E.N.F[S.areas[a].holder].name)}.</p>` : ""}</div>`).join("")}</div></div></div>`;
 }
 function scene(area, n, night, loud, step) {
