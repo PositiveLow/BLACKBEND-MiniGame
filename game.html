@@ -181,7 +181,7 @@ Rules: { note: "The main numbers. Change the middle column.", cols: ["Name", "Va
   ["heatWanted", 50, "From here, you're wanted, and jobs get harder"],
   ["watchedHarder", 0.4, "How much harder jobs get while you're watched"],
   ["wantedHarder", 1.3, "How much harder while you're wanted"],
-  ["heatHunted", 75, "From here, the Curfew raids you"],
+  ["heatHunted", 75, "From here, the Breakwater raids you"],
   ["signTrust", 35, "Trust needed to sign with a faction"],
   ["signPay", 350, "What it pays you each week"],
   ["quitTrust", 30, "Trust lost if you quit"],
@@ -372,7 +372,7 @@ Factions: { note: "Careful: 1 means they only trust you if you stay hidden and n
   ["tally","The Tally","gang","#b8895a",0,1.0,0,"stacks","choir","Loan sharks. People who can't pay them back have to work it off, and the debt never gets any smaller."],
   ["pier","Pier Forty","local","#4aa5a0",5,0.9,0,"harbor","orrin","Dock workers who protect each other and run the harbor. They also smuggle people in shipping containers."],
   ["lazaret","The Lazaret","scientists","#d5dbd2",-5,1.0,1,"spill","choir","Scientists who study what toxic waste does to people. Not all of their patients volunteered."],
-  ["city","The City","city","#8a93a0",0,1.0,0,"blocks","tally","The city government. Its soldiers are called the Curfew, and people they arrest tend to disappear."]
+  ["city","The City","city","#8a93a0",0,1.0,0,"blocks","tally","The city government. Its army, the Breakwater, also polices the streets, and the people it arrests tend to disappear."]
 ]},
 Areas: { note: "Whoever holds an area decides who gets its perk.",
   cols: ["Id", "Name", "Perk", "Amount", "What the holder's friends get"], rows: [
@@ -411,7 +411,7 @@ Gear: { note: "Slot: gun, armor, helmet or implant. One gun, one armor and one h
   ["steellung","Steel lung","lazaret",10,740,"implant",0,0,0,0,0,"","Keeps them breathing when their own lungs can't",2],
   ["nighteye","Night eyes","lazaret",35,1280,"implant",0,3,1,0,0,"night","Lets them see in the dark. They were tested on people who didn't agree to it",3],
   ["lace","Nerve lace","lazaret",60,2100,"implant",2,2,2,2,0,"","Makes them better at everything",5],
-  ["badge","City rifle","city",35,900,"gun",2,1,0,0,0,"","Standard issue for the Curfew",0]
+  ["badge","City rifle","city",35,900,"gun",2,1,0,0,0,"","Standard issue for the Breakwater",0]
 ]},
 Perks: { note: "Things trust unlocks that aren't gear.",
   cols: ["Id", "Faction", "Trust", "Amount", "What you get"], rows: [
@@ -455,7 +455,7 @@ cass:{hire:"Harbor born. I'll work for food. Good food, though.",clean:"Not a so
 nim:{hire:"I don't sleep much. Might as well be useful.",clean:"I counted nine guards. None of them counted us.",good:"I counted forty ways that could've gone wrong.",hurt:"I didn't count on that one.",last:"I'm finally tired.",grief:"I keep hearing them on the radio. It isn't switched on."},
 hale:{hire:"I was a doctor, until they took my license. My hands still work.",clean:"No patients. I'll try not to miss them.",good:"I'll send the bill to whoever's left.",hurt:"Physician, heal thyself. Someone hold the light.",last:"Time of death. Go on. Someone say it.",grief:"I've signed so many death certificates. My hand still shook."},
 dox:{hire:"If it's got a wire, I can make it regret it.",clean:"I didn't blow anything up. I want that noted.",good:"Best noise I've made all week.",hurt:"It's fine. There's nothing important in there anyway.",last:"Don't touch the green wire.",grief:"I'm going to break something. Stand back."},
-mirelle:{hire:"I'll go into the Spill when nobody else will. I grew up there.",clean:"The Spill teaches you to walk soft.",good:"Loud places don't scare me. The quiet ones do.",hurt:"The poison took my mother slower than this.",last:"Don't bury me. Just talk to me sometimes.",grief:"We don't bury them, where I'm from. We talk to them."},
+mirelle:{hire:"I'll go into the Spill when nobody else will. I grew up there.",clean:"The Spill teaches you to walk soft.",good:"Loud places don't scare me. The quiet ones do.",hurt:"The long drink took my mother slower than this.",last:"Don't bury me. Just talk to me sometimes.",grief:"We don't bury them, where I'm from. We talk to them."},
 anselm:{hire:"You can't afford me. You need me. Which one wins?",clean:"Nobody even shot at me. You still pay full price.",good:"That's what the money's for.",hurt:"That's extra.",last:"Worth every cent, wasn't I?",grief:"I don't do friends. I didn't do friends."}
 };
 C.jobs = {
@@ -551,7 +551,7 @@ C.goals=[
 // Events. who: the thing it needs. Each choice has effects, and risk is the chance someone is hurt or lost.
 C.events=[
 {id:"blackout",kind:"city",text:"The power is out across the city, and it will be two days before it's back.",choices:[["Use the blackout to go unseen",{flag:["blackout",2]}],["Rent out your generator",{cash:260,moodAll:-3}]]},
-{id:"curfew",kind:"city",need:"heat",text:"The City's soldiers, the Curfew, have a list of people to look for, and you've heard that your name is on it.",choices:[["Pay to be left off it",{cash:-280,heat:-10}],["Let them look",{heat:6}]]},
+{id:"curfew",kind:"city",need:"heat",text:"The Breakwater, the City's army, has a list of people to look for, and you've heard that your name is on it.",choices:[["Pay to be left off it",{cash:-280,heat:-10}],["Let them look",{heat:6}]]},
 {id:"strike",kind:"city",alive:["orrin","pier"],text:"Factory workers in the Foundry have gone on strike, and Pier Forty is backing them. Orrin-Vask offers you money to stand at the factory gates and scare them.",choices:[["Stand at the gates",{cash:420,trust:{orrin:7,pier:-8},moodAll:-5}],["Bring the strikers food",{cash:-150,trust:{orrin:-6,pier:8},moodAll:6}]]},
 {id:"rain",kind:"city",alive:["lazaret"],text:"The rain is coming down yellow, and breathing it wears people out. The Lazaret is handing out filters, and writing down who asks for one.",choices:[["Take the filters",{trust:{lazaret:4},tiredAll:-10,moodAll:-2}],["Stay inside",{actions:-1}]]},
 {id:"feast",kind:"city",text:"It's the Day of Lamps, the one holiday the whole city keeps. Everyone will be out in the streets tonight.",choices:[["Give everyone the night off and some money to spend",{cash:-180,moodAll:14}],["Work through the Day of Lamps",{moodAll:-6,cash:120}]]},
@@ -577,7 +577,7 @@ C.events=[
 // How each answer to an event turned out, shown on screen. An empty one means nothing happens, and the player already knows that.
 const TOLD = {
 blackout: ["The lights and cameras are out, so it's easier to go unseen.", "A clinic takes your generator for two days."],
-curfew: ["The Curfew crosses your name off the list.", "The Curfew goes door to door, asking about you."],
+curfew: ["The Breakwater crosses your name off its list.", "The Breakwater goes door to door, asking about you."],
 strike: ["You stand at the gates, and the strikers keep their distance.", "You hand out food at the gates. Orrin-Vask's guards write down your name."],
 rain: ["Everyone gets a filter. The Lazaret writes down every name.", "You stay inside and watch it come down."],
 feast: ["Your people are out the door before you've finished talking.", "Nobody says much about it."],
@@ -1002,7 +1002,7 @@ function build(SHEETS, C) {
       if (p.flaw === "conscience" && j.dirty) out.push(["bad", p.name + " will hate this job"]);
     });
     ps.forEach(a => ps.forEach(b => { if (!a.cap && !b.cap && a !== b) { if (N.P[a.id].hates === b.id) out.push(["bad", a.name + " can't stand " + b.name]); if (N.P[a.id].likes === b.id) out.push(["good", a.name + " works better with " + b.name]); } }));
-    if (S.heat >= R.heatWanted) out.push(["bad", "The Curfew is looking for you"]); else if (S.heat >= R.heatWatched) out.push(["bad", "You're being watched"]);
+    if (S.heat >= R.heatWanted) out.push(["bad", "The Breakwater is looking for you"]); else if (S.heat >= R.heatWatched) out.push(["bad", "You're being watched"]);
     if (S.half === 1 && plan === "loud") out.push(["bad", "Fighting in the dark"]);
     if (!D.known) out.push(["bad", "Not scouted yet, so this is an estimate"]);
     if (!out.length) out.push(["good", "No obvious problems"]);
@@ -1282,7 +1282,7 @@ function build(SHEETS, C) {
     if (e.need === "feud") { const f = pick(S, feud); x.a = f[0]; x.b = f[1]; } else if (e.need === "tired") x.a = pick(S, tired).id; else if (e.need === "person") x.a = pick(S, cs).id; else if (e.need === "grave") x.dead = pick(S, S.graves).id;
     S.event = { id: e.id, x };
   }
-  const RAID = { id: "raid", kind: "company", text: "Soldiers from the Curfew surround your base before dawn. With this much heat on you, a raid was only a matter of time.", choices: [["Bribe the captain in charge", { cash: -700, heat: -18, told: "The captain takes the money, and they all leave." }], ["Let them arrest one of your people", { arrest: 4, heat: -25, moodAll: -8 }], ["Fight off the raid", { risk: 0.3, riskWho: "any", heat: 6, moodAll: 4 }]] };
+  const RAID = { id: "raid", kind: "company", text: "Soldiers from the Breakwater surround your base before dawn. With this much heat on you, a raid was only a matter of time.", choices: [["Bribe the captain in charge", { cash: -700, heat: -18, told: "The captain takes the money, and they all leave." }], ["Let them arrest one of your people", { arrest: 4, heat: -25, moodAll: -8 }], ["Fight off the raid", { risk: 0.3, riskWho: "any", heat: 6, moodAll: 4 }]] };
   function eventView(S) {
     const e = S.event.id === "raid" ? RAID : C.events.find(q => q.id === S.event.id), x = S.event.x, w = {}; ["a", "b", "dead"].forEach(k => { if (x[k]) w[k] = N.P[x[k]].name; }); if (x.water) w.water = floodName(x.water); w.dry = S.base === "foundry" ? " Your base is still dry." : ""; if (x.area) { w.area = N.A[x.area].name; w.holder = N.F[x.holder].name; w.at = article(N.F[x.holder].name); w.rival = N.F[x.rival].name; }
     // Every effect says whether it's good for you (1), bad for you (-1) or could go either way (0), and the page colors it.
@@ -1290,7 +1290,7 @@ function build(SHEETS, C) {
       if (f.cash) put((f.cash > 0 ? "+" : "-") + usd(Math.abs(f.cash)), f.cash); if (f.trust) for (const k in f.trust) more(N.F[k].name, f.trust[k]); if (f.trustHolder) more(w.holder, f.trustHolder); if (f.trustRival) more(w.rival, f.trustRival); if (f.heat) put(f.heat > 0 ? "More heat" : "Less heat", -f.heat);
       if (f.moodAll) put(f.moodAll > 0 ? "Everyone's mood goes up" : "Everyone's mood goes down", f.moodAll); if (f.moodA) put(w.a + (f.moodA > 0 ? " is pleased" : " won't like it"), f.moodA); if (f.moodB) put(w.b + (f.moodB > 0 ? " is pleased" : " won't like it"), f.moodB); if (f.actions) put("One action fewer today", -1); if (f.tiredCap) put("You get more tired", -1); if (f.awayA) put(w.a + " is away " + f.awayA + " days", -1);
       if (f.ready) { put("Nothing gets ruined", 1); if (f.ready > 1) put("You can work as normal", 1); else if (storm) put(slow, -1); } if (f.leave) { put("You'll lose up to " + usd(R.floodLoss * (S.flood && S.flood.kind === "tide" ? 0.5 : 1)) + ", and everything in storage", -1); if (storm) put(slow, -1); }
-      if (f.gate) put("The Stacks stay flooded " + R.gateDays + " days longer" + (S.base === "stacks" ? ", and your base is down there" : ""), S.base === "stacks" ? -1 : 0); if (f.arrest) put("The Curfew picks someone, who'll be away " + f.arrest + " days", -1); if (f.scoutAll) put("Every job is scouted", 1); if (f.flag) put("Stealth is easier for " + f.flag[1] + " days", 1); if (f.shift) put((f.shift > 0 ? w.holder : w.rival) + " gains ground in " + w.area, 0);
+      if (f.gate) put("The Stacks stay flooded " + R.gateDays + " days longer" + (S.base === "stacks" ? ", and your base is down there" : ""), S.base === "stacks" ? -1 : 0); if (f.arrest) put("The Breakwater picks someone, who'll be away " + f.arrest + " days", -1); if (f.scoutAll) put("Every job is scouted", 1); if (f.flag) put("Stealth is easier for " + f.flag[1] + " days", 1); if (f.shift) put((f.shift > 0 ? w.holder : w.rival) + " gains ground in " + w.area, 0);
       if (f.raiseA) put(w.a + "'s wage goes up", -1); if (f.leaveA) put(w.a + " leaves for good", -1); if (f.gear) put("Goes into storage", 1); if (f.tiredAll) put(f.tiredAll < 0 ? "Everyone feels less tired" : "Everyone gets more tired", -f.tiredAll); if (f.tiredA) put(w.a + (f.tiredA < 0 ? " feels less tired" : " gets more tired"), -f.tiredA);
       return { label: fill(c[0], Object.assign({ cash: usd(Math.abs(f.cash || 0)) }, w)), bits, tones, risk: f.risk ? color(f.risk) : "", can: !(f.cash < 0 && S.cash < -f.cash) && !(f.arrest && !crew(S).some(p => !p.away)), why: f.cash < 0 && S.cash < -f.cash ? "You can't afford it" : "There's nobody to arrest" }; }) };
   }
@@ -1301,7 +1301,7 @@ function build(SHEETS, C) {
     if (f.ready && S.flood) S.flood.ready = f.ready; if (f.gate && S.flood) { S.flood.until += R.gateDays; S.flood.open = 1; S.jobs.forEach(j => { if (j.flood) j.until = S.flood.until - 1; }); news(S, "Someone opened the river gate. The Stacks are under even more water."); }
     if (f.gear) S.stash[f.gear] = (S.stash[f.gear] || 0) + 1; if (f.shift) f.shift > 0 ? push(S, x.area, x.holder, x.rival, f.shift, true) : push(S, x.area, x.rival, x.holder, -f.shift, true); if (f.scoutAll) S.jobs.forEach(j => j.known = true); if (f.tiredCap) who(S, "you").tired = clamp(who(S, "you").tired + f.tiredCap, 0, 100);
     if (f.moodA) mood(S, a, f.moodA, "You chose: " + v.choices[i].label); if (f.moodB) mood(S, b, f.moodB, "You chose: " + v.choices[i].label); if (f.raiseA) a.wage = round(a.wage * f.raiseA); if (f.tiredA) a.tired = clamp(a.tired + f.tiredA, 0, 100); if (f.awayA) a.away = f.awayA; if (f.leaveA) { a.gone = "left"; told.push([a.name + " shakes your hand and leaves.", ""]); }
-    if (f.arrest) { const p = pick(S, crew(S).filter(q => !q.away)); p.away = f.arrest; mood(S, p, -12, "You let the Curfew arrest them"); told.push(["The Curfew arrests " + p.name + ".", "bad"]); }
+    if (f.arrest) { const p = pick(S, crew(S).filter(q => !q.away)); p.away = f.arrest; mood(S, p, -12, "You let the Breakwater arrest them"); told.push(["The Breakwater arrests " + p.name + ".", "bad"]); }
     if (f.risk && next(S) < f.risk) { const p = f.riskWho === "a" ? a : pick(S, crew(S).length ? crew(S) : alive(S)); if (p && !p.cap && next(S) < 0.6) bury(S, p, f.died || "died in the City's raid", false, true); else if (p) { p.wound = Math.max(p.wound, 5); record(S, p, "Badly hurt, but not on a mission.", "bad"); told.push([f.hurt ? fill(f.hurt, tx) : "You fight them off, but " + (p.cap ? "you're" : p.name + " is") + " badly hurt.", "bad"]); } } else if (f.risk) told.push([f.good ? fill(f.good, tx) : "You fight them off.", "good"]);
     told.forEach(l => say(S, l[0], l[1])); const dead = S.graves[S.graves.length - 1]; if (dead && dead.day === S.day && !dead.out && !dead.shown) { dead.shown = 1; told.push([dead.name + " " + dead.how + ".", "dead"]); }
     S.outcome = told.length ? { ask: v.text, chose: v.choices[i].label, lines: told.map(l => tidy(l[0])), kinds: told.map(l => l[1]), dead: dead && !dead.out && dead.day === S.day && dead.shown === 1 ? dead.id : "" } : null; if (dead && dead.shown) dead.shown = 2;
@@ -1505,7 +1505,7 @@ function ground(o) {
   let h = R(-2000, -2000, W + 4000, H + 4000, o.night ? "#0f1322" : "#655d52");
   // the Bare Miles: old street lines and nothing on them
   for (let i = 0; i < 26; i++) { const l = r() < 0.5, x = l ? 165 + r() * 190 : 1030 + r() * 190, y = 60 + r() * 620; h += R(Math.round(x), Math.round(y), r() < 0.5 ? 34 : 2, 2, "#4a4b55"); }
-  h += land("spill"); [[45, 120], [80, 610], [30, 560], [1345, 110], [1320, 350], [1355, 590]].forEach(([x, y]) => h += `<path d="M${x - 14} ${y + 10} L${x} ${y - 11} L${x + 14} ${y + 10} Z" fill="#6f7f5c" stroke="${INK}" stroke-width="2"/>`);
+  h += land("spill");
   // roads, guard posts and the waste pipe
   h += `<path d="M120 330 L400 330 M1000 330 L1275 330" stroke="#777a86" stroke-width="7"/><path d="M985 470 L1280 500" stroke="#b7c24a" stroke-width="4" stroke-dasharray="10 8"/>`; [180, 290, 385, 1012, 1110, 1220].forEach(x => h += R(x - 6, 320, 12, 20, "#c9594b"));
   h += R(-2000, 775, W + 4000, 2085, WATER) + P("520,12 758,12 760,96 526,104", "#8a8a4a", 0.35) + P("825,12 985,12 980,110 824,98", "#8a8a4a", 0.35) + land("blocks") + land("foundry");
@@ -1601,7 +1601,7 @@ function side(s, sky) {
   const block = (x, g) => { const h = 10 + Math.floor(r() * 9); o += R(x, g - h, 7, h, "#3a3f4e"); for (let y = g - h + 2; y < g - 2; y += 4) if (r() > 0.5) o += R(x + 2, y, 1, 2, LAMP); };
   for (let x = 131; x < 158; x += 9) block(x, 80); for (let x = 291; x < 312; x += 9) block(x, 80);
   for (let i = 0; i < 11; i++) { const x = 163 + i * 11, d = Math.abs(i - 5), g = i < 1 || i > 9 ? 76 : i < 2 || i > 8 ? 71 : 66, h = Math.round(56 - d * 6 + r() * 5), top = Math.max(3, g - h); o += R(x, top, 9, g - top, d < 2 ? "#54628a" : "#46506a"); for (let y = top + 2; y < g - 2; y += 3) for (let k = 1; k < 8; k += 2) if (r() > 0.4) o += R(x + k, y, 1, 1, r() > 0.8 ? "#7fd6ea" : LAMP); }
-  [[384, 6], [391, 10], [399, 5], [407, 9]].forEach(([x, h]) => o += R(x, 80 - h, 8, h, "#3d3a2b")); o += R(380, 40, 40, 40, "#a39a4e", 0.28) + R(386, 72, 5, 2, "#c9594b");
+  [[384, 6], [391, 10], [399, 5], [407, 9]].forEach(([x, h]) => o += R(x, 80 - h, 8, h, "#3d3a2b")); o += R(380, 40, 40, 40, "#a39a4e", 0.28);
   o += R(121, 48, 7, 72, "#8b8f98") + R(120, 46, 9, 2, "#a9adb5") + R(58, 74, 4, 46, "#77706a") + R(62, 110, 226, 4, "#0b0c11") + R(300, 98, 83, 2, "#8d9436") + R(63, 86, 5, 6, s.off ? "#6b3b36" : "#5c8a62") + R(65, 92, 1, 20, "#5c8a62");
   o += R(0, s.sea, 28, 104 - s.sea, blue, 0.8); if (s.sea < 81) o += R(28, s.sea, 30, 81 - s.sea, blue, 0.75); if (s.wet) o += R(62, s.wet, 59, 92 - s.wet, blue, 0.75) + R(62, 110, 59, 4, blue, 0.8); if (storm) o += R(57, 69, 6, 4, "#b9d6e4") + R(62, 72, 2, 3, "#b9d6e4");
   if (storm) fall(110, 0.3);
@@ -1627,7 +1627,7 @@ let noStore = false; const store = { get(k) { try { return JSON.parse(localStora
 const heal = n => { if (!n) return n; const o = copy(ORIGINAL), two = k => k === "Events" || k === "Twists"; for (const k in o) { const was = n[k]; if (!was || JSON.stringify(was.cols) !== JSON.stringify(o[k].cols)) continue; o[k].rows.forEach(r => { const q = was.rows.find(w => w[0] === r[0] && (!two(k) || w[1] === r[1])); if (q) r.forEach((v, i) => { if (typeof v === "number" && typeof q[i] === "number") r[i] = q[i]; }); }); } for (const k in n) delete n[k]; Object.assign(n, o); return n; }, fits = n => heal(n) && n && Object.keys(ORIGINAL).every(k => n[k] && JSON.stringify(n[k].cols) === JSON.stringify(ORIGINAL[k].cols) && n[k].rows.length === ORIGINAL[k].rows.length && n[k].rows.every((r, i) => r[0] === ORIGINAL[k].rows[i][0]));
 const BEFORE = { days: 21, startCash: 2200, finalDebt: 13500, upkeepPerPerson: 40, stealthEasier: 2.4, lootBase: 0.2, hitsMessy: 1.35, loudAnywayPay: 0.5, eventChance: 0.3, gentleDays: 4, payGrowth: 0.28, hardGrowth: 1.6, levelFirst: 25, levelMore: 12 };
 // Factions that were renamed. An older save has the old names written in its reports, so they change when it opens. The ids stay the same.
-const RENAMED = { "Corvane Mutual's": "Vantry's", "Corvane Mutual": "Vantry Systems", "Days of rain have filled the city's water tanks.": "Two of the city's water sellers are in a price war." }, rename = o => { if (!o) return o; let t = JSON.stringify(o); for (const k in RENAMED) t = t.split(k).join(RENAMED[k]); return JSON.parse(t); };
+const RENAMED = { "Corvane Mutual's": "Vantry's", "Corvane Mutual": "Vantry Systems", "The City's soldiers, the Curfew, have a list": "The Breakwater, the City's army, has a list", "The Curfew crosses your name off the list.": "The Breakwater crosses your name off its list.", "The Curfew": "The Breakwater", "the Curfew": "the Breakwater", "The poison took my mother": "The long drink took my mother", "Days of rain have filled the city's water tanks.": "Two of the city's water sellers are in a price war." }, rename = o => { if (!o) return o; let t = JSON.stringify(o); for (const k in RENAMED) t = t.split(k).join(RENAMED[k]); return JSON.parse(t); };
 let nums = store.get("numbers"); if (nums && nums.Rules && !nums.Bases) { nums.Rules.rows = nums.Rules.rows.filter(r => BEFORE[r[0]] !== r[1]); delete nums.People; delete nums.Gear; } if (!fits(nums)) nums = copy(ORIGINAL); let saved = rename(store.get("save")), E, S = null, rec = null, D = null;
 const ui = { cr: null, tab: "jobs", job: 0, team: ["you"], plan: "quiet", terms: { pay: 0, loot: 0, cover: 0 }, who: "", fac: "", stat: "str", train: [], sheet: "Rules", view: "start", toast: "", result: null, tell: 0 };
 function engine(n) { try { E = buildEngine(copy(n), CONTENT); return true; } catch (e) { console.error(e); return false; } }
@@ -1671,7 +1671,7 @@ function waterText() {
   if (F.open) return `The river gate is open, and the river has poured into the Stacks. Only the tallest buildings are above the water. It should be gone on day ${F.until}.${docks}${pumps}`;
   return `The river gate is shut to keep the storm out, but the sea came over the Old Wall. The New Wall is trapping that water in the Stacks.${w.rise ? " The river is rising behind the gate." : ""} The water in the Stacks should be gone on day ${F.until}.${docks}${pumps}`;
 }
-const PLACES = [["", "The Crescent", "The corporate center, on the highest ground in the city. The river runs around three sides of it. You won't find jobs here."], ["blocks", "", "Apartment blocks across the river from the Crescent."], ["foundry", "", "Factories on a ship canal, beside the New Wall. They make the city's power."], ["stacks", "", "The poorest part of the city, and the lowest. It lies between the Old Wall and the New Wall, so water that gets in has to be pumped out."], ["harbor", "", "The docks and the shipyard. They're outside both walls, because ships need the sea."], ["spill", "", "The poisoned land far outside the city, where the waste pipes end and the armies camp."], ["", "The Bare Miles", "Miles of empty ground between the city and the Spill. Everything there was torn down, so no army can cross without being seen."], ["", "The farmland", "Fields up the river, where the water is cleaner."]];
+const PLACES = [["", "The Crescent", "The corporate center, on the highest ground in the city. The river runs around three sides of it. You won't find jobs here."], ["blocks", "", "Apartment blocks across the river from the Crescent."], ["foundry", "", "Factories on a ship canal, beside the New Wall. They make the city's power."], ["stacks", "", "The poorest part of the city, and the lowest. It lies between the Old Wall and the New Wall, so water that gets in has to be pumped out."], ["harbor", "", "The docks and the shipyard. They're outside both walls, because ships need the sea."], ["spill", "", "Miles of toxic land outside the city, beyond the Bare Miles. It's where the waste pipes end."], ["", "The Bare Miles", "Miles of empty ground between the city and the Spill. Everything there was torn down, so no army can cross without being seen."], ["", "The farmland", "Fields up the river, where the water is cleaner."]];
 function placeCard() {
   const i = PLACES.findIndex((q, k) => (q[0] || "x" + k) === ui.place); if (i < 0) return ""; const [a, n, t] = PLACES[i], F = a && E.N.F[S.areas[a].holder], l = a ? S.jobs.filter(j => j.area === a) : [], can = !S.over && !E.blocked(S) && !S.extra;
   return `<div class="placecard"><div class="row"><h3>${F ? `<span class="sw" style="background:${F.color}"></span> ` : ""}${esc(a ? E.N.A[a].name : n)}</h3>${btn("place", "Close", { a: "" })}</div>${F ? `<p class="dim">${a === S.base ? "Your base is here. " : ""}Held by ${esc(F.name)}.</p>` : ""}<p>${esc(t)}</p>${l.map(j => { const d = danger(j, best3(j, bestPlan(j)), bestPlan(j)); return `<div class="term"><span><b>${esc(j.title)}</b>, ${money(j.pay)}<br>${colors(d.lo, d.hi)}</span>${can ? btn("openjob", "View job", { id: j.id }) : ""}</div>`; }).join("")}</div>`;
@@ -1682,7 +1682,7 @@ function cityView() {
   const F = S.flood, top = `<header><h2>${ui.about ? "About the city" : "Blackbend"}</h2><span class="sp"></span>${ui.about ? btn("about", "Show the map", { on: false }) : btn("about", "About the city", { on: true })}${btn("view", "Back", { v: "game" }, "go")}</header>`;
   if (!ui.about) return top + `<div class="citymap">${CITY.big(look(), ui.place)}${F ? `<div class="note flood"><b>${F.on ? "The Stacks are flooded" : "Flood warning for the Stacks"}</b><p>${F.on ? `The water should be gone on day ${F.until}.` : `${esc(E.floodName(F.kind))} will flood them on day ${F.day}.`}</p></div>` : ""}<div class="cityfoot">${placeCard() || `<p class="hint">Choose a part of the city to see its jobs and who holds it.</p>`}<div class="citytools"><button data-zoom="-1" aria-label="Zoom out">&minus;</button><button data-zoom="0">Whole city</button><button data-zoom="1" aria-label="Zoom in">+</button></div></div></div>`;
   return top + `<div class="city"><div class="stack"><div class="note"><b>${F && F.on ? "The Stacks are flooded" : F ? "Flood warning for the Stacks" : "No flood"}</b><p>${esc(waterText())}</p></div>
-  <h2>Reading the map</h2><p>Each area has the color of the faction that holds it. The Crescent is gray because no faction holds it. Yellow squares are jobs, and the house is your base.</p><p>The box on the New Wall is the river gate. It turns red when it's shut for a storm, and green if someone opens it during one. The small green squares are pumps, and they turn red when they stop. Triangles are army camps. Red marks on the roads are guard posts.</p>
+  <h2>Reading the map</h2><p>Each area has the color of the faction that holds it. The Crescent is gray because no faction holds it. Yellow squares are jobs, and the house is your base.</p><p>The box on the New Wall is the river gate. It turns red when it's shut for a storm, and green if someone opens it during one. The small green squares are pumps, and they turn red when they stop. Red marks on the roads are guard posts.</p>
   <h2>From the side</h2><div class="cityside" tabindex="0">${CITY.side(CITY.water(S), CITY.weather(S))}</div><p class="dim">The sea is on the left and the Spill is on the right. The distances aren't to scale.</p>
   <h2>The parts of the city</h2><div class="places">${PLACES.map(([a, n, t]) => `<div><h3>${a ? `<span class="sw" style="background:${E.N.F[S.areas[a].holder].color}"></span>` : ""}${esc(a ? E.N.A[a].name : n)}</h3><p>${esc(t)}</p>${a ? `<p class="dim">Held by ${esc(E.N.F[S.areas[a].holder].name)}.</p>` : ""}</div>`).join("")}</div></div></div>`;
 }
